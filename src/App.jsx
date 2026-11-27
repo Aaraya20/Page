@@ -1,0 +1,240 @@
+import React, { useState } from "react";
+import Navbar from "./components/Navbar";
+import HeroSection from "./components/HeroSection";
+import MainSections from "./components/MainSections";
+import ServicesPage from "./components/ServicesPage";
+import NewsPage from "./components/NewsPage";
+import NewsDetailPage from "./components/NewsDetailPage";
+import PartnerPage from "./components/PartnerPage";
+import AboutUsPage from "./components/AboutUsPage";
+import ContactUsPage from "./components/ContactUsPage";
+import PrivacyPolicyPage from "./components/PrivacyPolicyPage";
+import TermsOfServicePage from "./components/TermsOfServicePage";
+import AdminLoginPage from "./components/AdminLoginPage";
+import AdminDashboard from "./components/AdminDashboard";
+import AbcHomeyDetails from "./components/AbcHomeyDetails";
+import CookieConsentBanner from "./components/CookieConsentBanner";
+import Footer from "./components/Footer";
+
+export default function App() {
+  const [currentPage, setCurrentPage] = useState("home");
+  const [previousPage, setPreviousPage] = useState("home");
+  const [selectedNews, setSelectedNews] = useState(null);
+  const [adminUser, setAdminUser] = useState("ศิริพร");
+
+  const navItems = [
+    { label: "Home", href: "#top", id: "home" },
+    { label: "Services", href: "#services", id: "services" },
+    { label: "News", href: "#news", id: "news" },
+    { label: "Partner", href: "#partner", id: "partner" },
+    { label: "About Us", href: "#about", id: "about" },
+    { label: "Contact Us", href: "#contact", id: "contact" },
+    { label: "Privacy Policy", href: "#privacy", id: "privacy" },
+    { label: "Terms of Service", href: "#terms", id: "terms" },
+  ];
+
+  const handleOpenAbcHomeyDetails = () => {
+    setPreviousPage(currentPage);
+    setCurrentPage("abc-homey-detail");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleOpenNewsDetail = (articleItem) => {
+    setPreviousPage(currentPage);
+    setSelectedNews(articleItem);
+    setCurrentPage("news-detail");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackFromDetails = () => {
+    setCurrentPage(previousPage || "home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleOpenAdmin = () => {
+    setCurrentPage("admin-login");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleLoginSuccess = ({ username }) => {
+    if (username && username.trim()) {
+      setAdminUser(username.split("@")[0]);
+    }
+    setCurrentPage("admin-dashboard");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleLogout = () => {
+    setCurrentPage("admin-login");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackHome = () => {
+    setCurrentPage("home");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleNavigate = (e, href, id) => {
+    if (e && e.preventDefault) e.preventDefault();
+
+    if (id === "admin-login" || href === "#admin-login") {
+      setCurrentPage("admin-login");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (id === "contact" || href === "#contact") {
+      setCurrentPage("contact");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (id === "services" || href === "#services") {
+      setCurrentPage("services");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (id === "news" || href === "#news") {
+      setCurrentPage("news");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (id === "partner" || href === "#partner") {
+      setCurrentPage("partner");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (id === "about" || href === "#about") {
+      setCurrentPage("about");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (id === "privacy" || href === "#privacy") {
+      setCurrentPage("privacy");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (id === "terms" || href === "#terms") {
+      setCurrentPage("terms");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (id === "home" || href === "#top") {
+      setCurrentPage("home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (!href) return;
+
+    if (currentPage !== "home") {
+      setCurrentPage("home");
+      setTimeout(() => {
+        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+      return;
+    }
+
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  if (currentPage === "admin-login") {
+    return (
+      <AdminLoginPage
+        onBackHome={handleBackHome}
+        onLoginSuccess={handleLoginSuccess}
+      />
+    );
+  }
+
+  if (currentPage === "admin-dashboard") {
+    return <AdminDashboard adminUser={adminUser} onLogout={handleLogout} />;
+  }
+
+  return (
+    <div
+      id="top"
+      className="bg-white font-sans text-neutral-800 antialiased selection:bg-[#8e1b24] selection:text-white flex flex-col min-h-screen"
+    >
+      {currentPage !== "abc-homey-detail" && (
+        <Navbar
+          navItems={navItems}
+          activePage={currentPage === "news-detail" ? "news" : currentPage}
+          onNavigate={handleNavigate}
+          onOpenAdmin={handleOpenAdmin}
+        />
+      )}
+
+      <div className="flex-grow">
+        {currentPage === "home" && (
+          <>
+            <HeroSection onNavigate={handleNavigate} />
+            <MainSections
+              onNavigate={handleNavigate}
+              onOpenDetails={handleOpenAbcHomeyDetails}
+              onOpenNewsDetail={handleOpenNewsDetail}
+            />
+          </>
+        )}
+
+        {currentPage === "services" && (
+          <ServicesPage
+            onNavigate={handleNavigate}
+            onOpenDetails={handleOpenAbcHomeyDetails}
+          />
+        )}
+
+        {currentPage === "abc-homey-detail" && (
+          <AbcHomeyDetails
+            onBack={handleBackFromDetails}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentPage === "news" && (
+          <NewsPage onOpenNewsDetail={handleOpenNewsDetail} />
+        )}
+
+        {currentPage === "news-detail" && (
+          <NewsDetailPage
+            article={selectedNews}
+            onBack={handleBackFromDetails}
+            onSelectArticle={(item) => {
+              setSelectedNews(item);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentPage === "partner" && (
+          <PartnerPage onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === "about" && <AboutUsPage />}
+
+        {currentPage === "contact" && <ContactUsPage />}
+
+        {currentPage === "privacy" && <PrivacyPolicyPage />}
+
+        {currentPage === "terms" && <TermsOfServicePage />}
+      </div>
+
+      <CookieConsentBanner
+        activePage={currentPage}
+        onNavigate={handleNavigate}
+      />
+
+      <Footer onNavigate={handleNavigate} />
+    </div>
+  );
+}
