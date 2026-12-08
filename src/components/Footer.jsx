@@ -1,6 +1,9 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export default function Footer({ onNavigate }) {
+  const { t } = useTranslation();
+
   const handleNav = (e, href, id) => {
     if (typeof onNavigate === "function") {
       onNavigate(e, href, id);
@@ -24,12 +27,10 @@ export default function Footer({ onNavigate }) {
               className="text-xs sm:text-sm font-semibold"
               style={{ color: "#730f1b" }}
             >
-              บริษัท ดิเอทฟลอร์ จำกัด
+              {t("hero.company")}
             </p>
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-md">
-              บริษัท Start up จากงานวิจัยคณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่
-              ผู้เชี่ยวชาญด้าน Image Processing และ Artificial Intelligence
-              รวมถึงระบบจดมิเตอร์น้ำประปาอัจฉริยะ (ABC Homey)
+              {t("footer.tagline")}
             </p>
           </div>
 
@@ -39,7 +40,7 @@ export default function Footer({ onNavigate }) {
               className="text-xs font-extrabold uppercase tracking-widest"
               style={{ color: "#730f1b" }}
             >
-              NAVIGATION
+              {t("footer.navigation")}
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm text-neutral-300">
               <li>
@@ -48,7 +49,7 @@ export default function Footer({ onNavigate }) {
                   onClick={(e) => handleNav(e, "#top", "home")}
                   className="hover:text-white transition-colors"
                 >
-                  Home
+                  {t("nav.home")}
                 </a>
               </li>
               <li>
@@ -57,7 +58,7 @@ export default function Footer({ onNavigate }) {
                   onClick={(e) => handleNav(e, "#services", "services")}
                   className="hover:text-white transition-colors"
                 >
-                  Services
+                  {t("nav.services")}
                 </a>
               </li>
               <li>
@@ -66,7 +67,7 @@ export default function Footer({ onNavigate }) {
                   onClick={(e) => handleNav(e, "#news", "news")}
                   className="hover:text-white transition-colors"
                 >
-                  News
+                  {t("nav.news")}
                 </a>
               </li>
               <li>
@@ -75,7 +76,7 @@ export default function Footer({ onNavigate }) {
                   onClick={(e) => handleNav(e, "#partner", "partner")}
                   className="hover:text-white transition-colors"
                 >
-                  Partner
+                  {t("nav.partner")}
                 </a>
               </li>
               <li>
@@ -84,7 +85,7 @@ export default function Footer({ onNavigate }) {
                   onClick={(e) => handleNav(e, "#about", "about")}
                   className="hover:text-white transition-colors"
                 >
-                  About Us
+                  {t("nav.about")}
                 </a>
               </li>
             </ul>
@@ -96,7 +97,7 @@ export default function Footer({ onNavigate }) {
               className="text-xs font-extrabold uppercase tracking-widest"
               style={{ color: "#730f1b" }}
             >
-              CONTACT US
+              {t("footer.contactUs")}
             </h3>
 
             <ul className="space-y-2 text-xs sm:text-sm text-neutral-300">
@@ -177,7 +178,7 @@ export default function Footer({ onNavigate }) {
                     style={{ fill: "#730f1b" }}
                     viewBox="0 0 24 24"
                   >
-                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 293 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
                   </svg>
                   <span>TikTok: the8thfloor.cnx</span>
                 </a>
@@ -191,7 +192,8 @@ export default function Footer({ onNavigate }) {
       <div className="border-t border-neutral-800/80 bg-black/40">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center text-center gap-2 text-xs text-neutral-400">
           <div>
-            © {new Date().getFullYear()} The 8th Floor Co., Ltd. (บริษัท ดิเอทฟลอร์ จำกัด). All rights reserved.
+            © {new Date().getFullYear()} The 8th Floor Co., Ltd. (
+            {t("hero.company")}). {t("footer.rights")}
           </div>
         </div>
       </div>

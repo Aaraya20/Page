@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 const defaultNewsData = [
   {
@@ -76,7 +77,71 @@ function getSortedAllNews() {
   );
 }
 
+// สร้างข้อมูลสำหรับ "แสดงผล" ตามภาษา (ไม่แก้ item ต้นฉบับที่ส่งไปหน้ารายละเอียด)
+function localizeNews(item, t, lang) {
+  const isDefault = String(item.id || "").startsWith("default-");
+
+  if (isDefault) {
+    const k = `main.news.${item.id}`;
+    return {
+      ...item,
+      title: t(`${k}.title`, item.title),
+      content: t(`${k}.content`, item.content),
+      date: t(`${k}.date`, item.date),
+      category: t(`${k}.category`, item.category),
+    };
+  }
+
+  if (lang === "en") {
+    return {
+      ...item,
+      title: item.title_en || item.title,
+      content: item.content_en || item.content,
+      category: item.category_en || item.category,
+      blocks: Array.isArray(item.blocks)
+        ? item.blocks.map((b) => ({ ...b, text: b.text_en || b.text }))
+        : item.blocks,
+    };
+  }
+
+  return item;
+}
+
+// ตัดเนื้อหาข่าวให้ยาวพอดีประมาณ 3 บรรทัด แล้วลงท้ายด้วย ... เสมอ
+function getNewsSnippet(item, maxChars = 112) {
+  let rawText = "";
+
+  if (Array.isArray(item.blocks) && item.blocks.length > 0) {
+    rawText = item.blocks
+      .filter((b) => b.type !== "image")
+      .map((b) => b.text || b.text_th || "")
+      .join(" ");
+  }
+
+  if (!rawText) {
+    rawText = item.content || item.summary || "";
+  }
+
+  const normalized = rawText.replace(/\s+/g, " ").trim();
+  if (!normalized) return "";
+
+  if (normalized.length <= maxChars) {
+    return `${normalized}...`;
+  }
+
+  let cut = normalized.slice(0, maxChars).trimEnd();
+  const lastSpace = cut.lastIndexOf(" ");
+  if (lastSpace > maxChars - 22) {
+    cut = cut.slice(0, lastSpace).trimEnd();
+  }
+
+  return `${cut}...`;
+}
+
 function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage === "en" ? "en" : "th";
+
   const cardRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
@@ -121,16 +186,22 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
+  const view = localizeNews(item, t, lang);
+
   const isHomey = item.serviceType === "ABC Homey";
   const accentColor = isHomey ? "#0ea5e9" : "#730f1b";
-  const badgeClass = isHomey ? "bg-[#0ea5e9]" : "bg-[#730f1b]";
-  const badgeLabel = isHomey ? "ABC Homey" : "ข่าวของบริษัท";
+  const categoryLabel =
+    view.category ||
+    (isHomey ? t("main.news.catHomey") : t("main.news.catCorp"));
   const borderHoverClass = isHomey
     ? "hover:border-[#0ea5e9]/60"
     : "hover:border-[#730f1b]/50";
   const titleHoverClass = isHomey
     ? "group-hover:text-[#0284c7]"
     : "group-hover:text-[#730f1b]";
+  const buttonHoverClass = isHomey
+    ? "hover:border-[#0ea5e9] hover:bg-[#0ea5e9] hover:text-white"
+    : "hover:border-[#730f1b] hover:bg-[#730f1b] hover:text-white";
   const shadowStyle = isHovered
     ? isHomey
       ? "0 18px 36px -14px rgba(14, 165, 233, 0.25)"
@@ -139,6 +210,8 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
   const spotlightGradient = isHomey
     ? `radial-gradient(320px circle at ${mousePos.x}% ${mousePos.y}%, rgba(14, 165, 233, 0.12), transparent 70%)`
     : `radial-gradient(320px circle at ${mousePos.x}% ${mousePos.y}%, rgba(115, 15, 27, 0.08), transparent 70%)`;
+
+  const snippet = getNewsSnippet(view, lang === "en" ? 130 : 112);
 
   return (
     <article
@@ -158,11 +231,11 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
           : "translateY(28px)",
         boxShadow: shadowStyle,
       }}
-      className={`group relative overflow-hidden bg-white rounded-xl border border-neutral-200 ${borderHoverClass} flex flex-col cursor-pointer transition-all duration-500 ease-out shadow-sm ${
+      className={`group relative overflow-hidden bg-white rounded-2xl border border-neutral-200 ${borderHoverClass} flex flex-col cursor-pointer transition-all duration-500 ease-out shadow-sm min-w-0 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      {/* แสง Spotlight ตามตำแหน่งเมาส์ (สีฟ้าสำหรับ ABC Homey / สีแดงเข้มสำหรับข่าวบริษัท) */}
+      {/* แสง Spotlight ตามตำแหน่งเมาส์ */}
       <div
         className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
         style={{
@@ -171,51 +244,72 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
         }}
       />
 
-      {/* แถบสีด้านบนเมื่อ Hover (สีฟ้าสำหรับ ABC Homey / สีแดงเข้มสำหรับข่าวบริษัท) */}
+      {/* แถบสีด้านบนเมื่อ Hover */}
       <div
         className="absolute top-0 left-0 z-30 h-1 w-0 group-hover:w-full transition-all duration-500 ease-out"
         style={{ backgroundColor: accentColor }}
       />
 
-      <div className="h-36 sm:h-48 overflow-hidden bg-neutral-200 relative">
+      {/* ภาพปกด้านบน */}
+      <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100 relative">
         <img
-          alt={item.title}
+          alt={view.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
           src={
             item.image ||
             "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"
           }
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = isHomey ? "/A5.jpg" : "/A1.png";
+          }}
         />
-        <span
-          className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-3 ${badgeClass} text-white text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded shadow-xs`}
-        >
-          {badgeLabel}
-        </span>
       </div>
 
-      <div className="p-3.5 sm:p-5 flex flex-col flex-grow justify-between">
-        <div>
-          <div className="text-[10px] sm:text-xs text-neutral-400 mb-1 sm:mb-2">
-            {item.date}
-          </div>
+      {/* เนื้อหาในการ์ด */}
+      <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between min-w-0">
+        <div className="min-w-0">
           <h2
-            className={`text-xs sm:text-base font-bold text-neutral-900 ${titleHoverClass} transition-colors mb-1 sm:mb-2 leading-snug`}
+            className={`text-lg sm:text-xl font-bold text-[#1e293b] ${titleHoverClass} transition-colors mb-3 leading-snug break-words [overflow-wrap:anywhere]`}
           >
-            {item.title}
+            {view.title}
           </h2>
-          <p className="text-neutral-600 text-[11px] sm:text-sm leading-relaxed line-clamp-2 sm:line-clamp-3">
-            {item.summary}
+
+          {/* แถวไอคอนปฏิทิน + วันที่ และ ไอคอนโฟลเดอร์ + หมวดหมู่ */}
+          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-500 mb-4">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-[17px] text-slate-400">
+                calendar_today
+              </span>
+              <span>{view.date}</span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-[17px] text-slate-400">
+                folder
+              </span>
+              <span>{categoryLabel}</span>
+            </span>
+          </div>
+
+          {/* เนื้อหาข่าวเล็กน้อยแล้วต่อท้ายด้วย ... */}
+          <p className="text-slate-700 text-sm sm:text-[15px] leading-[1.6] mb-6 break-words [overflow-wrap:anywhere]">
+            {snippet}
           </p>
         </div>
 
-        <div
-          className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-neutral-100 flex items-center text-[11px] sm:text-xs font-semibold group-hover:translate-x-1 transition-transform"
-          style={{ color: accentColor }}
-        >
-          <span>Read More</span>
-          <span className="material-symbols-outlined text-[14px] sm:text-[16px] ml-1">
-            chevron_right
-          </span>
+        {/* ปุ่ม Read More กรอบสี่เหลี่ยมมุมมนด้านขวาล่าง */}
+        <div className="flex justify-end pt-2">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onOpenNewsDetail) onOpenNewsDetail(item);
+            }}
+            className={`px-5 py-2 rounded-lg border border-neutral-300 bg-white text-neutral-800 text-sm font-medium transition-colors cursor-pointer ${buttonHoverClass}`}
+          >
+            {t("main.readMore")}
+          </button>
         </div>
       </div>
     </article>
@@ -223,6 +317,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
 }
 
 export default function NewsPage({ onOpenNewsDetail }) {
+  const { t } = useTranslation();
   const [articles, setArticles] = useState(() => getSortedAllNews());
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [headerVisible, setHeaderVisible] = useState(false);
@@ -274,18 +369,9 @@ export default function NewsPage({ onOpenNewsDetail }) {
           }`}
         >
           <div>
-            <span
-              className="text-[11px] sm:text-xs font-bold uppercase tracking-widest mb-1.5 sm:mb-2 inline-block"
-              style={{ color: "#730f1b" }}
-            >
-              News &amp; Announcements
-            </span>
             <h1 className="text-2xl sm:text-4xl font-bold text-neutral-900 tracking-tight">
-              ข่าวสารและกิจกรรมล่าสุด
+              {t("news.pageTitle")}
             </h1>
-            <p className="text-neutral-600 text-xs sm:text-base mt-1.5 sm:mt-2">
-              ติดตามความเคลื่อนไหวของระบบ ABC Homey และข่าวสารองค์กรจาก The 8th Floor Co., Ltd.
-            </p>
           </div>
 
           {/* ตัวกรอง 2 หมวดหมู่ */}
@@ -299,7 +385,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
                   : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-100"
               }`}
             >
-              ทั้งหมด ({articles.length})
+              {t("news.filterAll", { count: articles.length })}
             </button>
             <button
               type="button"
@@ -310,7 +396,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
                   : "bg-white border border-neutral-200 text-neutral-700 hover:bg-sky-50"
               }`}
             >
-              ข่าวของ ABC Homey
+              {t("news.filterHomey")}
             </button>
             <button
               type="button"
@@ -326,12 +412,12 @@ export default function NewsPage({ onOpenNewsDetail }) {
                   : "bg-white border border-neutral-200 text-neutral-700 hover:bg-rose-50"
               }`}
             >
-              ข่าวของบริษัท
+              {t("news.filterCompany")}
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7">
           {filteredArticles.map((item, idx) => (
             <AnimatedNewsCard
               key={item.id || idx}

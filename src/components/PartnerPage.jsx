@@ -1,31 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-
-const appUserGroups = [
-  {
-    appId: "abc-homey",
-    appName: "ABC Homey",
-    appSubtitle: "ระบบจดมิเตอร์น้ำประปาอัจฉริยะด้วย AI (AI Smart Water Meter OCR)",
-    themeColor: "#0284c7",
-    badgeBg: "bg-sky-50 border-sky-200 text-[#0284c7]",
-    users: [
-      {
-        name: "องค์กรปกครองส่วนท้องถิ่น (อบต. / เทศบาล) และกิจการประปาชุมชน",
-        address: "จ.เชียงใหม่ และพื้นที่ภาคเหนือ",
-        households: "กว่า 1,500 ครัวเรือน",
-      },
-      {
-        name: "คณะกรรมการบริหารจัดการประปาหมู่บ้าน",
-        address: "ต.สุเทพ อ.เมือง จ.เชียงใหม่",
-        households: "450 ครัวเรือน",
-      },
-      {
-        name: "ประปาชุมชนพื้นที่นำร่อง",
-        address: "อ.แม่ริม จ.เชียงใหม่",
-        households: "620 ครัวเรือน",
-      },
-    ],
-  },
-];
+import { useTranslation } from "react-i18next";
 
 // Component นับตัวเลขวิ่งอัตโนมัติเมื่อเลื่อนมาเห็น
 function AnimatedNumber({ target, suffix = "", duration = 1400 }) {
@@ -67,7 +41,7 @@ function AnimatedNumber({ target, suffix = "", duration = 1400 }) {
 }
 
 // การ์ดผู้ใช้งานจริงพร้อมเอฟเฟกต์ Reveal + 3D Tilt + Spotlight ตามเมาส์
-function InteractiveUserCard({ user, index }) {
+function InteractiveUserCard({ user, index, t }) {
   const cardRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
@@ -158,7 +132,9 @@ function InteractiveUserCard({ user, index }) {
             location_on
           </span>
           <div>
-            <span className="font-bold text-neutral-800">ที่อยู่: </span>
+            <span className="font-bold text-neutral-800">
+              {t("partners.addressLabel")}{" "}
+            </span>
             <span>{user.address}</span>
           </div>
         </div>
@@ -169,7 +145,7 @@ function InteractiveUserCard({ user, index }) {
           </span>
           <div>
             <span className="font-bold text-neutral-800">
-              จำนวนครัวเรือนที่ติดตั้ง:{" "}
+              {t("partners.installedLabel")}{" "}
             </span>
             <span className="font-bold text-[#0284c7]">{user.households}</span>
           </div>
@@ -180,12 +156,28 @@ function InteractiveUserCard({ user, index }) {
 }
 
 export default function PartnerPage({ onNavigate }) {
+  const { t } = useTranslation();
   const [headerVisible, setHeaderVisible] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setHeaderVisible(true), 60);
     return () => clearTimeout(timer);
   }, []);
+
+  const appUserGroups = [
+    {
+      appId: "abc-homey",
+      appName: "ABC Homey",
+      appSubtitle: t("partners.groups.abcHomey.subtitle"),
+      themeColor: "#0284c7",
+      badgeBg: "bg-sky-50 border-sky-200 text-[#0284c7]",
+      users: [0, 1, 2].map((idx) => ({
+        name: t(`partners.groups.abcHomey.users.${idx}.name`),
+        address: t(`partners.groups.abcHomey.users.${idx}.address`),
+        households: t(`partners.groups.abcHomey.users.${idx}.households`),
+      })),
+    },
+  ];
 
   return (
     <div
@@ -227,15 +219,8 @@ export default function PartnerPage({ onNavigate }) {
           }`}
         >
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200/80 text-[#730f1b] text-xs font-bold mb-3">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#730f1b] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#730f1b]" />
-              </span>
-              <span>REAL DEPLOYMENTS</span>
-            </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-neutral-900">
-              ผู้ใช้งานจริง
+              {t("partners.pageTitle")}
             </h1>
             <div className="h-1 w-16 bg-gradient-to-r from-[#730f1b] to-[#0284c7] rounded-full mt-3" />
           </div>
@@ -244,18 +229,24 @@ export default function PartnerPage({ onNavigate }) {
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div className="rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/90 px-4 sm:px-6 py-3 shadow-xs">
               <div className="text-[11px] sm:text-xs font-semibold text-slate-500">
-                พื้นที่ติดตั้งใช้งานจริง
+                {t("partners.sitesLabel")}
               </div>
               <div className="text-xl sm:text-2xl font-black text-[#0284c7] mt-0.5">
-                <AnimatedNumber target={3} suffix=" พื้นที่หลัก" />
+                <AnimatedNumber
+                  target={3}
+                  suffix={t("partners.sitesSuffix")}
+                />
               </div>
             </div>
             <div className="rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/90 px-4 sm:px-6 py-3 shadow-xs">
               <div className="text-[11px] sm:text-xs font-semibold text-slate-500">
-                จำนวนครัวเรือนรวม
+                {t("partners.householdsLabel")}
               </div>
               <div className="text-xl sm:text-2xl font-black text-[#730f1b] mt-0.5">
-                <AnimatedNumber target={2570} suffix="+ ครัวเรือน" />
+                <AnimatedNumber
+                  target={2570}
+                  suffix={t("partners.householdsSuffix")}
+                />
               </div>
             </div>
           </div>
@@ -288,7 +279,9 @@ export default function PartnerPage({ onNavigate }) {
                       <span
                         className={`px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${group.badgeBg}`}
                       >
-                        {group.users.length} แห่ง
+                        {t("partners.locationsCount", {
+                          count: group.users.length,
+                        })}
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -303,7 +296,7 @@ export default function PartnerPage({ onNavigate }) {
                     onClick={(e) => onNavigate(e, "#services", "services")}
                     className="group/btn self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-50 hover:bg-[#0284c7] border border-sky-200 hover:border-[#0284c7] text-[#0284c7] hover:text-white text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer shadow-2xs"
                   >
-                    <span>ดูรายละเอียดแอป</span>
+                    <span>{t("partners.viewAppDetails")}</span>
                     <span className="material-symbols-outlined text-[16px] transition-transform duration-300 group-hover/btn:translate-x-1">
                       arrow_forward
                     </span>
@@ -314,7 +307,12 @@ export default function PartnerPage({ onNavigate }) {
               {/* รายการการ์ดผู้ใช้งานจริงภายในกรอบแอป */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {group.users.map((user, idx) => (
-                  <InteractiveUserCard key={idx} user={user} index={idx} />
+                  <InteractiveUserCard
+                    key={idx}
+                    user={user}
+                    index={idx}
+                    t={t}
+                  />
                 ))}
               </div>
             </section>

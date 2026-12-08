@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 function TimelineNode({ item, index, isLeft }) {
   const nodeRef = useRef(null);
@@ -118,14 +119,13 @@ function TimelineNode({ item, index, isLeft }) {
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
       }`}
     >
-      {/* มุมมองเดสก์ท็อป (md ขึ้นไป): 2 คอลัมน์ซ้าย-ขวา โดยมีเส้นแกนกลางสีดำตรงกลาง */}
+      {/* มุมมองเดสก์ท็อป (md ขึ้นไป) */}
       <div className="hidden md:grid md:grid-cols-2 items-end">
         {/* คอลัมน์ซ้าย */}
         <div className="relative">
           {isLeft && (
             <>
               {contentBlock}
-              {/* กิ่งเส้นแนวนอนด้านล่างฝั่งซ้าย + จุดกลมสีดำที่ปลายซ้าย */}
               <div className="relative w-full flex items-center">
                 <span className="w-3 h-3 rounded-full bg-neutral-900 shrink-0 -ml-1.5" />
                 <div className="h-[2px] flex-grow bg-neutral-900" />
@@ -139,7 +139,6 @@ function TimelineNode({ item, index, isLeft }) {
           {!isLeft && (
             <>
               {contentBlock}
-              {/* กิ่งเส้นแนวนอนด้านล่างฝั่งขวา + จุดกลมสีดำที่ปลายขวา */}
               <div className="relative w-full flex items-center">
                 <div className="h-[2px] flex-grow bg-neutral-900" />
                 <span className="w-3 h-3 rounded-full bg-neutral-900 shrink-0 -mr-1.5" />
@@ -149,7 +148,7 @@ function TimelineNode({ item, index, isLeft }) {
         </div>
       </div>
 
-      {/* มุมมองมือถือ / แท็บเล็ตเล็ก: เรียงชิดขวาของเส้นแกนแนวตั้งด้านซ้าย */}
+      {/* มุมมองมือถือ / แท็บเล็ตเล็ก */}
       <div className="block md:hidden pl-6">
         {contentBlock}
         <div className="relative w-full flex items-center -ml-6">
@@ -162,67 +161,48 @@ function TimelineNode({ item, index, isLeft }) {
 }
 
 export default function AboutUsPage({ onNavigate }) {
+  const { t } = useTranslation();
+
   const timelineItems = [
     {
-      year: "20ปี+",
-      subtitle:
-        "ประสบการณ์ในการเป็นที่ปรึกษาด้านการบริหารจัดการพลังงานในโรงงาน",
-      org: "PROVEN ENGINEERING HERITAGE • ความเชี่ยวชาญหลัก (KEY CAPABILITIES)",
+      year: t("about.t1.year"),
+      subtitle: t("about.t1.subtitle"),
+      org: t("about.t1.org"),
       badge: "ENERGY CONSULTING & MANAGEMENT",
       icon: "bolt",
-      accentColor: "#730f1b",
+      accentColor: "#73141f",
       bullets: [
-        "การวิเคราะห์การใช้พลังงาน",
-        "การอนุรักษ์พลังงาน",
-        "การจัดการด้านพลังงาน",
+        t("about.t1.b1"),
+        t("about.t1.b2"),
+        t("about.t1.b3"),
       ],
     },
     {
-      year: "2555",
-      subtitle: "ศูนย์วิจัยเทคโนโลยีพลังงานเพื่อสิ่งแวดล้อม",
-      org: "คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่",
+      year: t("about.t2.year"),
+      subtitle: t("about.t2.subtitle"),
+      org: t("about.background"),
       badge: "ETE • CMU ENGINEERING",
       icon: "account_balance",
       accentColor: "#730f1b",
-      bullets: [
-        "ที่ปรึกษาด้านการตรวจวิเคราะห์การใช้พลังงาน",
-        "การอนุรักษ์พลังงาน และการจัดการพลังงานในอาคารธุรกิจ/โรงงานอุตสาหกรรมทั่วประเทศ",
-      ],
+      bullets: [t("about.t2.b1"), t("about.t2.b2")],
     },
     {
-      year: "2565",
-      subtitle: "โครงการวิจัยและพัฒนาแพลตฟอร์ม AI",
-      org: "คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่",
-      badge: "บพข. (PMUC) RESEARCH GRANT",
+      year: t("about.t3.year"),
+      subtitle: t("about.t3.subtitle"),
+      org: t("about.background"),
+      badge: t("about.t3.badge"),
       icon: "memory",
       accentColor: "#0284c7",
-      bullets: [
-        "ได้รับงบประมาณจากหน่วยบริหารและจัดการทุนด้านการเพิ่มความสามารถในการแข่งขันของประเทศ (บพข.) ให้ดำเนินโครงการแพลตฟอร์มปัญญาประดิษฐ์สำหรับการตรวจวัดค่าและบริหารจัดการพลังงานในสถานประกอบการประเภท SMEs",
-        "มีผลงานวิจัย ABC Gauge Reader Platform",
-      ],
+      bullets: [t("about.t3.b1"), t("about.t3.b2")],
     },
     {
-      year: "Nov 2565",
-      subtitle: "SPIN-OFF จากโครงการฯ สู่การขยายผลเชิงพาณิชย์",
-      org: "บริษัทในเครือโฮลดิ้งของมหาวิทยาลัยเชียงใหม่",
+      year: t("about.t4.year"),
+      subtitle: t("about.t4.subtitle"),
+      org: t("about.background"),
       badge: "THE 8TH FLOOR • ANG KAEW HOLDING",
       icon: "rocket_launch",
       accentColor: "#730f1b",
-      bullets: [
-        "SPIN-OFF จากโครงการฯ เพื่อนำผลงานจากโครงการฯ ขยายผลใช้เชิงพาณิชย์ โดยได้ก่อตั้ง บริษัท ดิเอทฟลอร์ จำกัด (THE 8TH FLOOR CO., LTD.) และปัจจุบันเป็นบริษัทในเครือโฮลดิ้งของมหาวิทยาลัยเชียงใหม่",
-      ],
-    },
-    {
-      year: "ปัจจุบัน",
-      subtitle: "บริษัท ดิเอทฟลอร์ จำกัด (THE 8TH FLOOR CO., LTD.)",
-      org: "Image Processing and Artificial Intelligence",
-      badge: "NO EXTRA HARDWARE • SMARTPHONE CAPTURE",
-      icon: "photo_camera",
-      accentColor: "#0284c7",
-      bullets: [
-        "บริษัท Start up ที่ริเริ่มจากงานวิจัยของคณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ โดยมี Technology คือ การแปลงข้อมูลภาพเป็นตัวเลข (Image Processing and Artificial Intelligence) และนำไปประมวลผลในลักษณะต่างๆ",
-        "ผู้ใช้งานไม่ต้องลงทุนติดตั้งอุปกรณ์เพิ่มเติม เพียงแค่ใช้มือถือถ่ายภาพ",
-      ],
+      bullets: [t("about.t4.b1"), t("about.t4.b2")],
     },
   ];
 
@@ -246,31 +226,20 @@ export default function AboutUsPage({ onNavigate }) {
         <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Header */}
           <div className="border-b border-neutral-200 pb-6 space-y-2">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#730f1b]">
-              ABOUT US &amp; BACKGROUND
-            </span>
             <div className="flex flex-wrap items-baseline gap-3 sm:gap-4">
               <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900">
-                บริษัท ดิเอทฟลอร์ จำกัด
+                {t("hero.company")}
               </h1>
-              <p className="text-sm sm:text-xl font-semibold text-neutral-600">
-                From the research center to{" "}
-                <span className="text-[#730f1b] font-extrabold">
-                  A Startup.
-                </span>
-              </p>
             </div>
           </div>
 
-          {/* พื้นที่เส้น Timeline รวมทุกช่วงประวัติและความเชี่ยวชาญ */}
+          {/* พื้นที่เส้น Timeline */}
           <div className="relative py-6">
-            {/* เส้นแกนกลางแนวตั้งสีดำ + จุดกลมหัว-ท้าย (จอ md ขึ้นไป) */}
             <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] bg-neutral-900">
               <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-neutral-900" />
               <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-neutral-900" />
             </div>
 
-            {/* เส้นแนวตั้งด้านซ้าย + จุดกลมหัว-ท้าย (จอมือถือ) */}
             <div className="block md:hidden absolute left-1.5 top-0 bottom-0 w-[2px] bg-neutral-900">
               <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-neutral-900" />
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-neutral-900" />

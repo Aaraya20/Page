@@ -1,30 +1,20 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export default function AbcHomeyDetails({ onBack, onNavigate }) {
-  const currentSteps = [
-    "1. เดินทาง",
-    "2. อ่านค่ามิเตอร์น้ำด้วยตาเปล่า",
-    "3. จดเลขมิเตอร์น้ำ/ถ่ายรูป",
-    "4. คิดคำนวณปริมาณน้ำที่ใช้/ค่าน้ำ",
-    "5. เขียนใบแจ้งหนี้/ใบเสร็จ",
-    "6. กลับไปเก็บเงิน/ส่ง Line",
-    "7. ตรวจสอบการจ่ายเงิน",
-    "8. สรุปปริมาณการใช้น้ำ/ค่าใช้จ่าย/รายรับ",
-  ];
+  const { t } = useTranslation();
+
+  const currentSteps = [1, 2, 3, 4, 5, 6, 7, 8].map((n) =>
+    t(`abc.steps.${n}`)
+  );
 
   const benefits = [
-    { bold: "ช่วยให้ท่านทำงานง่ายขึ้น", rest: "" },
-    { bold: "ลดระยะเวลาการทำงาน", rest: "" },
-    { bold: "โปร่งใส/ตรวจสอบข้อมูลย้อนหลังได้", rest: "" },
-    { bold: "ความแม่นยำในการคิดคำนวณ", rest: "" },
-    {
-      bold: "บริหารจัดการระบบประปาหมู่บ้านแบบครบวงจร",
-      rest: " → รายรับ/รายจ่าย/ต้นทุน/สรุปบัญชีรายเดือน",
-    },
-    {
-      bold: "ที่ปรึกษาด้านการบริหารจัดการระบบน้ำประปาหมู่บ้าน",
-      rest: "",
-    },
+    { bold: t("abc.benefits.b1"), rest: "" },
+    { bold: t("abc.benefits.b2"), rest: "" },
+    { bold: t("abc.benefits.b3"), rest: "" },
+    { bold: t("abc.benefits.b4"), rest: "" },
+    { bold: t("abc.benefits.b5"), rest: t("abc.benefits.b5rest") },
+    { bold: t("abc.benefits.b6"), rest: "" },
   ];
 
   return (
@@ -53,7 +43,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                 strokeLinejoin="round"
               />
             </svg>
-            <span>ย้อนกลับ</span>
+            <span>{t("abc.back")}</span>
           </button>
 
           <div className="flex items-center gap-2">
@@ -70,7 +60,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
             href="#contact"
             onClick={(e) => onNavigate(e, "#contact", "contact")}
           >
-            <span>ทดลองใช้</span>
+            <span>{t("abc.trial")}</span>
             <svg
               className="w-3.5 h-3.5 sm:w-4 sm:h-4"
               fill="none"
@@ -92,7 +82,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
       {/* BEGIN: MainContent */}
       <main className="flex-grow flex flex-col items-center w-full">
         <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-12 space-y-6 sm:space-y-8 flex flex-col items-center">
-          {/* 1. HERO SHOWCASE CARD (A1.png อย่างเดียว) */}
+          {/* 1. HERO SHOWCASE CARD */}
           <section
             className="w-full rounded-2xl bg-white border border-[#bae6fd]/60 p-4 sm:p-6 lg:p-8"
             style={{
@@ -103,7 +93,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
             <div className="w-full rounded-2xl overflow-hidden border border-sky-200 bg-sky-50/50 shadow-sm">
               <img
                 src="/A1.png"
-                alt="ABC Homey แอปจดมิเตอร์น้ำประปาด้วย AI (A1)"
+                alt={t("abc.heroAlt")}
                 className="w-full h-auto object-contain mx-auto block"
               />
             </div>
@@ -120,7 +110,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
               <div className="lg:col-span-4 lg:border-r lg:border-slate-200 lg:pr-6">
                 <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 text-center mb-4 sm:mb-5">
-                  การออกใบเรียกเก็บเงินในปัจจุบัน
+                  {t("abc.currentBillingTitle")}
                 </h2>
                 <div className="flex flex-col items-center">
                   {currentSteps.map((step, index) => (
@@ -149,19 +139,19 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                   <span className="material-symbols-outlined text-[18px] sm:text-[20px]">
                     bolt
                   </span>
-                  <span>เมื่อใช้ระบบ ABC Homey</span>
+                  <span>{t("abc.withSystem")}</span>
                 </div>
 
                 <div className="w-full flex flex-col items-center">
                   <div className="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-sky-50 border-2 border-[#0284c7] text-xs sm:text-sm font-bold text-[#991b1b]">
-                    1. เดินทาง
+                    {t("abc.steps.1")}
                   </div>
                   <span className="material-symbols-outlined text-slate-700 text-[18px] sm:text-[20px] leading-none my-0.5">
                     south
                   </span>
 
                   <div className="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-sky-50 border-2 border-[#0284c7] text-xs sm:text-sm font-bold text-[#991b1b]">
-                    2+3 ถ่ายรูปมิเตอร์น้ำ / ตรวจสอบด้วยตาเปล่า
+                    {t("abc.photoCheck")}
                   </div>
                   <span className="material-symbols-outlined text-slate-700 text-[18px] sm:text-[20px] leading-none my-0.5">
                     south
@@ -186,10 +176,10 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                     </div>
                     <div className="bg-white/95 text-slate-900 rounded-xl px-3 sm:px-3.5 py-2 sm:py-2.5 text-center shadow-sm">
                       <div className="text-base sm:text-lg font-black text-[#0284c7] leading-tight">
-                        20 วินาที
+                        {t("abc.seconds")}
                       </div>
                       <div className="text-[11px] sm:text-xs font-bold text-slate-600">
-                        ต่อครัวเรือน
+                        {t("abc.perHousehold")}
                       </div>
                     </div>
                   </div>
@@ -199,7 +189,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                   </span>
 
                   <div className="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-sky-50 border-2 border-[#0284c7] text-xs sm:text-sm font-bold text-[#991b1b]">
-                    4+5+6 ออกใบเสร็จหน้าบ้าน / ส่ง Line / เก็บเงินออนไลน์
+                    {t("abc.receiptStep")}
                   </div>
                   <span className="material-symbols-outlined text-slate-700 text-[18px] sm:text-[20px] leading-none my-0.5">
                     south
@@ -210,7 +200,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                       7+8
                     </span>
                     <span className="text-xs sm:text-sm font-bold text-slate-800">
-                      สรุปบัญชี &amp; รายงานอัตโนมัติ (Report)
+                      {t("abc.summaryReport")}
                     </span>
                   </div>
                 </div>
@@ -219,7 +209,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
               <div className="lg:col-span-4 flex flex-col justify-between">
                 <div>
                   <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 text-center mb-3 sm:mb-4">
-                    ค่าบริการพร้อมติดตั้ง
+                    {t("abc.servicePrice")}
                   </h2>
 
                   <div className="w-full rounded-2xl bg-sky-50/90 border-2 border-[#0284c7] p-4 sm:p-5 text-center shadow-sm mb-5 sm:mb-6">
@@ -227,12 +217,12 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                       1.5
                     </div>
                     <div className="text-lg sm:text-2xl font-extrabold text-[#dc2626] mt-1">
-                      บาท/มิเตอร์/เดือน
+                      {t("abc.priceUnit")}
                     </div>
                   </div>
 
                   <h3 className="text-base sm:text-lg font-extrabold text-[#0284c7] mb-2.5 sm:mb-3">
-                    ทำไมต้องมี ABC Homey?
+                    {t("abc.whyTitle")}
                   </h3>
 
                   <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
@@ -262,7 +252,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
             }}
           >
             <h2 className="text-xl sm:text-3xl font-extrabold text-[#0ea5e9] text-center">
-              ขั้นตอนการทำงานของ ABC Homey
+              {t("abc.workflowTitle")}
             </h2>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
@@ -278,7 +268,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                           Mobile Application
                         </div>
                         <div className="text-[11px] sm:text-xs text-slate-500 font-medium">
-                          แอปพลิเคชันสำหรับลงพื้นที่หน้างาน
+                          {t("abc.mobileSub")}
                         </div>
                       </div>
                     </div>
@@ -287,7 +277,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                       <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-[#0284c7]">
                         person
                       </span>
-                      <span>คนจดมิเตอร์</span>
+                      <span>{t("abc.meterReader")}</span>
                     </div>
                   </div>
 
@@ -299,22 +289,26 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                           <span>1 / 24</span>
                         </div>
                         <div className="bg-emerald-500 text-white text-[10px] sm:text-[11px] font-bold p-2 rounded-lg mb-2">
-                          รอบจดมิเตอร์ประจำเดือน
+                          {t("abc.monthlyRound")}
                         </div>
                         <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold bg-slate-50 p-2 rounded border border-slate-100">
-                          <span className="text-emerald-600">● จดแล้ว 1</span>
-                          <span className="text-rose-500">● ค้างจด 23</span>
+                          <span className="text-emerald-600">
+                            ● {t("abc.recorded", { n: 1 })}
+                          </span>
+                          <span className="text-rose-500">
+                            ● {t("abc.pending", { n: 23 })}
+                          </span>
                         </div>
                       </div>
                       <p className="text-[11px] sm:text-xs font-semibold text-slate-700 mt-3 pt-2 border-t border-slate-100 leading-relaxed">
-                        ดูภาระงานที่ต้องบันทึก, ตรวจสอบการบันทึกภาพ, คำนวณการใช้น้ำอัตโนมัติ
+                        {t("abc.workloadDesc")}
                       </p>
                     </div>
 
                     <div className="bg-white rounded-xl border border-slate-200 p-3 sm:p-3.5 shadow-xs flex flex-col justify-between">
                       <div className="flex flex-col items-center text-center">
                         <span className="text-[11px] sm:text-xs font-extrabold text-slate-900 mb-2">
-                          มิเตอร์น้ำ &amp; ป้ายรหัส
+                          {t("abc.meterAndTag")}
                         </span>
                         <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-sky-100 border-4 border-[#0284c7] flex flex-col items-center justify-center text-[#0284c7] my-1">
                           <span className="material-symbols-outlined text-[22px] sm:text-[26px]">
@@ -333,7 +327,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                           Label
                         </span>
                         <span className="text-[11px] sm:text-xs text-slate-600">
-                          ระบุตัวตนมิเตอร์น้ำผู้ใช้น้ำ
+                          {t("abc.labelDesc")}
                         </span>
                       </div>
                     </div>
@@ -344,19 +338,19 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                           <span className="material-symbols-outlined text-[15px] sm:text-[16px]">
                             photo_camera
                           </span>
-                          <span>AI อ่านค่าจากรูปภาพ</span>
+                          <span>{t("abc.aiRead")}</span>
                         </div>
                         <p className="text-[10px] sm:text-[11px] text-slate-300 mb-2">
-                          แปลงเป็นข้อมูลตัวเลข:
+                          {t("abc.convertToNumbers")}
                         </p>
                         <ul className="text-[11px] sm:text-xs font-semibold text-white space-y-1 mb-3">
                           <li className="flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
-                            <span>อ่านเลขมิเตอร์</span>
+                            <span>{t("abc.readMeter")}</span>
                           </li>
                           <li className="flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
-                            <span>อ่านรหัส Label</span>
+                            <span>{t("abc.readLabel")}</span>
                           </li>
                         </ul>
                         <div className="border-2 border-dashed border-amber-400 rounded-lg p-2 text-center bg-white/5">
@@ -366,7 +360,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                         </div>
                       </div>
                       <p className="text-[10px] sm:text-[11px] font-semibold text-sky-200 mt-3 pt-2 border-t border-white/10 text-center">
-                        เชื่อมต่อรายชื่อในฐานข้อมูล
+                        {t("abc.linkDatabase")}
                       </p>
                     </div>
                   </div>
@@ -385,7 +379,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                           Web Application
                         </div>
                         <div className="text-[11px] sm:text-xs text-slate-500 font-medium">
-                          ระบบจัดการฐานข้อมูลและออกบิลบนคอมพิวเตอร์
+                          {t("abc.webSub")}
                         </div>
                       </div>
                     </div>
@@ -395,9 +389,9 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                         admin_panel_settings
                       </span>
                       <div className="leading-tight">
-                        <div>ผู้ดูแลระบบ / คนดูแลบัญชี</div>
+                        <div>{t("abc.adminRole")}</div>
                         <div className="text-[10px] text-slate-500 font-normal">
-                          คณะกรรมการประปาหมู่บ้าน
+                          {t("abc.waterCommittee")}
                         </div>
                       </div>
                     </div>
@@ -410,7 +404,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                           <span className="material-symbols-outlined text-[16px] sm:text-[18px]">
                             desktop_windows
                           </span>
-                          <span>ระบบจัดการข้อมูลส่วนกลาง</span>
+                          <span>{t("abc.centralData")}</span>
                         </div>
                         <div className="space-y-1.5 mb-3">
                           <div className="h-2.5 w-full bg-sky-100 rounded" />
@@ -420,7 +414,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                         </div>
                       </div>
                       <p className="text-[11px] sm:text-xs font-semibold text-slate-700 pt-2 border-t border-slate-100 leading-relaxed">
-                        สามารถตรวจสอบปริมาณการใช้น้ำ, การเรียกเก็บเงิน, การจ่ายเงิน ย้อนหลังได้ตลอดเวลา
+                        {t("abc.centralDataDesc")}
                       </p>
                     </div>
 
@@ -428,7 +422,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                       <div>
                         <div className="flex items-center justify-between mb-2">
                           <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] sm:text-[11px] font-bold">
-                            ส่งใบแจ้งหนี้เป็นไฟล์ PDF
+                            {t("abc.sendPdf")}
                           </span>
                           <span className="font-mono text-[10px] font-bold text-slate-500">
                             INVOICE
@@ -440,13 +434,13 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                             <span className="material-symbols-outlined text-[15px] sm:text-[16px] text-[#0284c7]">
                               photo_library
                             </span>
-                            <span>แนบรูปถ่ายเป็นหลักฐานรอบบิลก่อนหน้า-ล่าสุด</span>
+                            <span>{t("abc.attachPhotos")}</span>
                           </div>
                           <div className="flex items-center gap-1.5 text-slate-700 font-semibold pt-1 border-t border-slate-200">
                             <span className="material-symbols-outlined text-[15px] sm:text-[16px] text-emerald-600">
                               qr_code_2
                             </span>
-                            <span>สแกนจ่าย QR Code</span>
+                            <span>{t("abc.scanQr")}</span>
                           </div>
                         </div>
                       </div>
@@ -467,10 +461,10 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xl sm:text-3xl font-extrabold text-slate-900">
-                ตัวอย่างใบแจ้งหนี้
+                {t("abc.invoiceSample")}
               </h2>
               <span className="px-2.5 sm:px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-[11px] sm:text-xs font-bold text-[#0284c7]">
-                ระบบออกบิลอัตโนมัติพร้อมรูปหลักฐาน
+                {t("abc.autoBilling")}
               </span>
             </div>
 
@@ -484,23 +478,25 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                       </div>
                       <div>
                         <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                          ป่าเมี่ยง หมู่ 4 บ้านโป่งกุ่ม
+                          {t("abc.villageName")}
                         </h3>
                         <p className="text-[11px] sm:text-xs text-slate-500 mt-1">
-                          <strong className="text-slate-700">ที่อยู่:</strong>{" "}
-                          ป่าเมี่ยง ดอยสะเก็ด เชียงใหม่ 50220
+                          <strong className="text-slate-700">
+                            {t("abc.address")}:
+                          </strong>{" "}
+                          {t("abc.villageAddress")}
                         </p>
                       </div>
                     </div>
 
                     <div className="text-left sm:text-right">
                       <div className="text-base sm:text-lg font-extrabold text-slate-900">
-                        ใบแจ้งหนี้/INVOICE
+                        {t("abc.invoiceTitle")}
                       </div>
                       <div className="text-[11px] sm:text-xs text-slate-600 mt-1 space-y-0.5 font-mono">
-                        <div>เลขที่ใบแจ้งหนี้/Invoice No: 256907AA001</div>
-                        <div>วันที่ออกใบแจ้งหนี้/Invoice date: 03/07/2569</div>
-                        <div>กำหนดชำระ/Payment due date: 15/08/2569</div>
+                        <div>{t("abc.invoiceNo")} 256907AA001</div>
+                        <div>{t("abc.invoiceDate")} 03/07/2569</div>
+                        <div>{t("abc.dueDate")} 15/08/2569</div>
                       </div>
                     </div>
                   </div>
@@ -508,22 +504,26 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
                     <div className="space-y-1">
                       <div>
-                        <span className="text-slate-500">บ้านเลขที่:</span>{" "}
+                        <span className="text-slate-500">
+                          {t("abc.houseNo")}:
+                        </span>{" "}
                         <strong className="text-slate-900">161</strong>
                       </div>
                       <div>
-                        <span className="text-slate-500">ชื่อผู้พักอาศัย:</span>{" "}
+                        <span className="text-slate-500">
+                          {t("abc.resident")}:
+                        </span>{" "}
                         <strong className="text-slate-900">
-                          นายสุวิน มายัง (1)
+                          {t("abc.residentName")}
                         </strong>
                       </div>
                     </div>
                     <div className="sm:text-right">
                       <div className="text-[11px] sm:text-xs text-slate-500">
-                        รอบบิล
+                        {t("abc.billRound")}
                       </div>
                       <div className="font-bold text-slate-900">
-                        กรกฎาคม 2569
+                        {t("abc.billMonth")}
                       </div>
                     </div>
                   </div>
@@ -533,19 +533,19 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                       <thead>
                         <tr className="bg-slate-100 border-y border-slate-300 text-slate-800">
                           <th className="py-2 px-2.5 sm:px-3 text-left font-bold">
-                            ลำดับ
+                            {t("abc.colNo")}
                           </th>
                           <th className="py-2 px-2.5 sm:px-3 text-left font-bold">
-                            รายละเอียด
+                            {t("abc.colDetail")}
                           </th>
                           <th className="py-2 px-2.5 sm:px-3 text-right font-bold">
-                            จำนวนหน่วย
+                            {t("abc.colUnits")}
                           </th>
                           <th className="py-2 px-2.5 sm:px-3 text-right font-bold">
-                            ราคาต่อหน่วย
+                            {t("abc.colUnitPrice")}
                           </th>
                           <th className="py-2 px-2.5 sm:px-3 text-right font-bold">
-                            จำนวนเงิน
+                            {t("abc.colAmount")}
                           </th>
                         </tr>
                       </thead>
@@ -553,7 +553,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                         <tr className="border-b border-slate-200">
                           <td className="py-2 px-2.5 sm:px-3">1</td>
                           <td className="py-2 px-2.5 sm:px-3 font-medium">
-                            ค่าน้ำ
+                            {t("abc.waterFee")}
                           </td>
                           <td className="py-2 px-2.5 sm:px-3 text-right font-mono">
                             34
@@ -571,20 +571,20 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
 
                   <div className="space-y-1.5 text-xs sm:text-sm">
                     <div className="flex justify-between text-slate-600 px-2.5 sm:px-3">
-                      <span>จำนวนเงินเดือนนี้</span>
+                      <span>{t("abc.thisMonthAmount")}</span>
                       <span className="font-mono font-semibold text-slate-900">
                         238
                       </span>
                     </div>
                     <div className="flex justify-between text-slate-600 px-2.5 sm:px-3">
-                      <span>ค้างชำระ</span>
+                      <span>{t("abc.overdue")}</span>
                       <span className="font-mono font-semibold text-slate-900">
                         0
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100 border-y border-slate-300 py-2 px-2.5 sm:px-3 font-extrabold text-slate-900">
-                      <span>รวมทั้งสิ้น</span>
-                      <span>สองร้อยสามสิบแปดบาทถ้วน</span>
+                      <span>{t("abc.grandTotal")}</span>
+                      <span>{t("abc.amountInWords")}</span>
                       <span className="font-mono text-sm sm:text-base">238</span>
                     </div>
                   </div>
@@ -592,11 +592,11 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 items-center text-[11px] sm:text-xs">
                     <div className="space-y-1 text-slate-600">
                       <div className="font-bold text-slate-900">
-                        ช่องทางการชำระเงิน
+                        {t("abc.paymentChannel")}
                       </div>
-                      <div>ชื่อบัญชี: -</div>
-                      <div>ธนาคาร: -</div>
-                      <div>เลขบัญชี: -</div>
+                      <div>{t("abc.accountName")}: -</div>
+                      <div>{t("abc.bank")}: -</div>
+                      <div>{t("abc.accountNo")}: -</div>
                     </div>
 
                     <div className="flex justify-center">
@@ -613,7 +613,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                         (Thanudej Charoensap)
                       </div>
                       <div className="text-[10px] sm:text-[11px] text-slate-500">
-                        ผู้แจ้งยอด
+                        {t("abc.issuer")}
                       </div>
                     </div>
                   </div>
@@ -623,10 +623,10 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                 <div className="lg:col-span-4 flex flex-col justify-between space-y-4">
                   <div className="text-center">
                     <h4 className="text-sm sm:text-base font-extrabold text-slate-900">
-                      หลักฐานการจดมิเตอร์
+                      {t("abc.evidenceTitle")}
                     </h4>
                     <div className="text-[11px] sm:text-xs font-bold text-slate-700 mt-1">
-                      มิเตอร์น้ำ AA001
+                      {t("abc.waterMeter")} AA001
                     </div>
                   </div>
 
@@ -645,11 +645,13 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                           08/05/2569
                         </div>
                         <div className="font-bold text-slate-900">
-                          มิเตอร์น้ำค่าก่อนหน้า
+                          {t("abc.prevMeterTitle")}
                         </div>
-                        <div className="text-slate-600">มิเตอร์ AA001</div>
+                        <div className="text-slate-600">
+                          {t("abc.meter")} AA001
+                        </div>
                         <div className="font-semibold text-[#0284c7]">
-                          ค่าก่อนหน้า: 7109
+                          {t("abc.prevValue", { v: 7109 })}
                         </div>
                       </div>
                     </div>
@@ -668,25 +670,27 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                           03/07/2569
                         </div>
                         <div className="font-bold text-slate-900">
-                          มิเตอร์น้ำค่าปัจจุบัน
+                          {t("abc.currMeterTitle")}
                         </div>
-                        <div className="text-slate-600">มิเตอร์ AA001</div>
+                        <div className="text-slate-600">
+                          {t("abc.meter")} AA001
+                        </div>
                         <div className="font-semibold text-[#0284c7]">
-                          ค่าปัจจุบัน: 7143
+                          {t("abc.currValue", { v: 7143 })}
                         </div>
                       </div>
                     </div>
                   </div>
 
                   <div className="p-2.5 sm:p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-center text-[11px] sm:text-xs text-emerald-800 font-semibold">
-                    คำนวณส่วนต่างอัตโนมัติ: 7143 - 7109 = 34 หน่วย
+                    {t("abc.autoDiff")}
                   </div>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* 5. ความแม่นยำกว่า 95% (ใช้รูป /A5.jpg) */}
+          {/* 5. ความแม่นยำกว่า 95% */}
           <section
             className="w-full rounded-2xl bg-white border border-[#bae6fd]/70 p-5 sm:p-8 lg:p-10 space-y-6"
             style={{
@@ -697,17 +701,17 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
             <div className="w-full rounded-xl overflow-hidden border border-sky-200 bg-sky-50/50">
               <img
                 src="/A5.jpg"
-                alt="ตัวอย่างผลการทดสอบอ่านค่ามิเตอร์น้ำของ ABC Homey แม่นยำกว่า 95% (A5)"
+                alt={t("abc.accuracyAlt")}
                 className="w-full h-auto block object-contain"
               />
             </div>
 
             <p className="text-center text-xs sm:text-sm font-bold text-slate-700">
-              ตัวอย่างการทดลองใช้งานจริงในสภาพหน้าปัดมิเตอร์หลากหลายรูปแบบ
+              {t("abc.accuracyCaption")}
             </p>
           </section>
 
-          {/* 6. ระบบการใช้งานเพิ่มเติมในอนาคต (เพิ่มรูป /A6.png ด้านบน) */}
+          {/* 6. ระบบการใช้งานเพิ่มเติมในอนาคต */}
           <section
             className="w-full rounded-2xl bg-white border border-[#bae6fd]/70 p-5 sm:p-8 lg:p-10 space-y-6"
             style={{
@@ -718,14 +722,14 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
             <div className="w-full rounded-xl overflow-hidden border border-sky-200 bg-sky-50/50">
               <img
                 src="/A6.png"
-                alt="ระบบการใช้งานเพิ่มเติมในอนาคตของ ABC Homey (A6)"
+                alt={t("abc.futureAlt")}
                 className="w-full h-auto block object-contain"
               />
             </div>
 
             <div>
               <h2 className="text-xl sm:text-3xl font-extrabold text-[#0ea5e9] underline decoration-2 underline-offset-8">
-                ระบบการใช้งานเพิ่มเติมในอนาคต
+                {t("abc.futureTitle")}
               </h2>
             </div>
 
@@ -735,7 +739,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                        การระบุพิกัดตำแหน่งมิเตอร์ในหมู่บ้าน
+                        {t("abc.meterLocation")}
                       </h3>
                       <span className="font-mono text-[11px] sm:text-xs text-[#0284c7] break-all">
                         https://maps.app.goo.gl/JBsknEKPAYKAB51T6
@@ -753,7 +757,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                           className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-rose-600 text-white font-mono text-[11px] sm:text-xs font-bold shadow-xs"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                          ปักหมุด {pin}
+                          {t("abc.pin", { pin })}
                         </span>
                       )
                     )}
@@ -768,11 +772,11 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
-                      รายงานการใช้น้ำประปาชุมชน
+                      {t("abc.communityReport")}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
-                      รายงานการใช้น้ำชุมชนตามกฎระเบียบกระทรวงมหาดไทยฉบับปี{" "}
-                      <strong>พ.ศ. 2548</strong>
+                      {t("abc.communityReportDesc")}{" "}
+                      <strong>{t("abc.year2548")}</strong>
                     </p>
                   </div>
                 </div>
@@ -781,7 +785,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
               <div className="lg:col-span-7 flex flex-col justify-between gap-4 sm:gap-6">
                 <div className="rounded-2xl bg-emerald-50/60 border border-emerald-200 p-4 sm:p-5">
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900 mb-3 sm:mb-4">
-                    การใช้งานผ่าน Line OA (Chat Bot)
+                    {t("abc.lineOaTitle")}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center">
                     <div className="bg-white rounded-xl p-3 border border-emerald-200 shadow-xs">
@@ -789,13 +793,13 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                         L
                       </div>
                       <div className="text-[11px] sm:text-xs font-bold text-slate-800">
-                        ส่งภาพผ่าน Line OA
+                        {t("abc.sendViaLine")}
                       </div>
                     </div>
 
                     <div className="flex flex-col items-center justify-center">
                       <span className="text-[11px] sm:text-xs font-extrabold text-emerald-700 mb-1">
-                        ประมวลผลอัตโนมัติ
+                        {t("abc.autoProcess")}
                       </span>
                       <span className="material-symbols-outlined text-emerald-600 text-[24px] sm:text-[28px] rotate-90 sm:rotate-0">
                         arrow_forward
@@ -807,7 +811,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                         cloud_done
                       </span>
                       <div className="text-[11px] sm:text-xs font-bold text-slate-800">
-                        บันทึกข้อมูลในระบบ
+                        {t("abc.saveToSystem")}
                       </div>
                     </div>
                   </div>
@@ -815,40 +819,32 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
 
                 <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-3">
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                    การคำนวณต้นทุนทั้งระบบผลิตน้ำประปาชุมชน
+                    {t("abc.costCalcTitle")}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-slate-700">
                     <div className="bg-white p-3 rounded-xl border border-slate-200 flex items-start gap-2">
                       <span className="material-symbols-outlined text-[#0284c7] text-[16px] sm:text-[18px] shrink-0">
                         notifications_active
                       </span>
-                      <span>
-                        ตั้งค่า (Min/Max) เมื่อค่าเกินจากที่กำหนดจะมีระบบแจ้งเตือนไปยังผู้ดูแลหมู่บ้าน
-                      </span>
+                      <span>{t("abc.feature1")}</span>
                     </div>
                     <div className="bg-white p-3 rounded-xl border border-slate-200 flex items-start gap-2">
                       <span className="material-symbols-outlined text-[#0284c7] text-[16px] sm:text-[18px] shrink-0">
                         build
                       </span>
-                      <span>
-                        แจ้งเตือนเมื่อครบรอบการบำรุงรักษาอุปกรณ์ (ปั๊มน้ำ / ระบบกรองน้ำ)
-                      </span>
+                      <span>{t("abc.feature2")}</span>
                     </div>
                     <div className="bg-white p-3 rounded-xl border border-slate-200 flex items-start gap-2">
                       <span className="material-symbols-outlined text-[#0284c7] text-[16px] sm:text-[18px] shrink-0">
                         water_ec
                       </span>
-                      <span>
-                        การวัดคุณภาพน้ำประปา และการแจ้งซ่อมบำรุงจากลูกบ้าน (น้ำขุ่น / น้ำไม่ไหล)
-                      </span>
+                      <span>{t("abc.feature3")}</span>
                     </div>
                     <div className="bg-white p-3 rounded-xl border border-slate-200 flex items-start gap-2">
                       <span className="material-symbols-outlined text-[#0284c7] text-[16px] sm:text-[18px] shrink-0">
                         bolt
                       </span>
-                      <span>
-                        การคำนวณการใช้พลังงาน เช่น การผลิตน้ำ 1 ลูกบาศก์เมตร ใช้พลังงานเท่าไหร่
-                      </span>
+                      <span>{t("abc.feature4")}</span>
                     </div>
                   </div>
                 </div>
@@ -865,13 +861,13 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
             }}
           >
             <h2 className="text-xl sm:text-3xl font-extrabold text-[#0ea5e9] text-center underline decoration-2 underline-offset-8 mb-6 sm:mb-8">
-              EX. ตัวอย่างการคำนวณค่าใช้จ่าย
+              {t("abc.exampleTitle")}
             </h2>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center pb-6 sm:pb-8 border-b border-slate-200">
               <div className="lg:col-span-4 rounded-2xl bg-sky-50 border border-sky-200 p-4 sm:p-5 text-center">
                 <div className="text-sm sm:text-base font-extrabold text-slate-900 mb-2 sm:mb-3">
-                  ค่าเฉลี่ยการใช้น้ำต่อครัวเรือน
+                  {t("abc.avgUsageTitle")}
                 </div>
                 <div className="flex items-center justify-center gap-3 text-[#0284c7] my-1.5 sm:my-2">
                   <span className="material-symbols-outlined text-[32px] sm:text-[40px]">
@@ -882,34 +878,37 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                   </span>
                 </div>
                 <div className="text-sm sm:text-base font-bold text-slate-900 mt-1.5 sm:mt-2">
-                  10-20 หน่วย/ครัวเรือน/เดือน
+                  {t("abc.avgUsageValue")}
                 </div>
               </div>
 
               <div className="lg:col-span-4 text-center space-y-1 sm:space-y-1.5">
                 <div className="text-lg sm:text-xl font-black text-slate-900">
-                  1 ชุมชน
+                  {t("abc.oneCommunity")}
                 </div>
                 <div className="text-sm sm:text-base font-extrabold text-[#0284c7]">
-                  100 หลังคาเรือน
+                  {t("abc.hundredHouses")}
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed pt-1">
-                  เฉลี่ยหลังละ <strong className="text-[#dc2626]">15</strong>{" "}
-                  หน่วย • ค่าน้ำหน่วยละ{" "}
-                  <strong className="text-[#dc2626]">7</strong> บาท
+                  {t("abc.avgPerHouse")}{" "}
+                  <strong className="text-[#dc2626]">15</strong>{" "}
+                  {t("abc.unitsWord")} • {t("abc.waterPerUnit")}{" "}
+                  <strong className="text-[#dc2626]">7</strong>{" "}
+                  {t("abc.bahtWord")}
                   <br />
-                  รวมหลังละ <strong>105</strong> บาท • รวมทั้งชุมชน{" "}
-                  <strong>1,500</strong> หน่วย
+                  {t("abc.totalPerHouse")} <strong>105</strong>{" "}
+                  {t("abc.bahtWord")} • {t("abc.totalCommunity")}{" "}
+                  <strong>1,500</strong> {t("abc.unitsWord")}
                 </p>
               </div>
 
               <div className="lg:col-span-4 text-center">
                 <div className="text-base sm:text-lg font-extrabold text-slate-900 mb-2">
-                  ค่าน้ำทั้งหมดในชุมชน
+                  {t("abc.totalWaterCost")}
                 </div>
                 <div className="rounded-2xl border-2 border-[#0284c7] bg-sky-50/50 py-3 sm:py-4 px-4 sm:px-5">
                   <span className="text-xl sm:text-3xl font-black text-[#0ea5e9]">
-                    10,500 บาท/เดือน
+                    {t("abc.totalWaterValue")}
                   </span>
                 </div>
               </div>
@@ -926,42 +925,42 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                     Web + Mobile App
                   </div>
                   <div className="text-[11px] sm:text-xs font-bold text-[#0284c7]">
-                    + Tag Label ทุกหลังคาเรือน
+                    {t("abc.tagLabelAll")}
                   </div>
                 </div>
               </div>
 
               <div className="lg:col-span-4 text-center">
                 <div className="text-base sm:text-lg font-extrabold text-slate-900 mb-2">
-                  ค่าบริการพร้อมติดตั้ง
+                  {t("abc.servicePrice")}
                 </div>
                 <div className="rounded-2xl border-2 border-slate-400 bg-slate-50 py-2.5 sm:py-3 px-4 sm:px-5">
                   <div className="text-xl sm:text-3xl font-black text-[#dc2626]">
-                    1.5 บาท
+                    {t("abc.price15")}
                   </div>
                   <div className="text-[11px] sm:text-xs font-bold text-slate-600">
-                    /มิเตอร์/เดือน/หลัง
+                    {t("abc.perMeterMonthHouse")}
                   </div>
                 </div>
               </div>
 
               <div className="lg:col-span-4 text-center">
                 <div className="text-base sm:text-lg font-extrabold text-slate-900 mb-2">
-                  กรรมการประปาหมู่บ้านจ่าย
+                  {t("abc.committeePays")}
                 </div>
                 <div className="rounded-2xl border-2 border-[#dc2626]/60 bg-rose-50/50 py-2.5 sm:py-3 px-4 sm:px-5">
                   <span className="text-xl sm:text-3xl font-black text-[#dc2626]">
-                    150 บาท/เดือน
+                    {t("abc.committeeValue")}
                   </span>
                 </div>
                 <div className="text-sm sm:text-base font-extrabold text-[#dc2626] mt-2">
-                  เพียง 1.43% จาก 10,500 บาท
+                  {t("abc.onlyPercent")}
                 </div>
               </div>
             </div>
           </section>
 
-          {/* 8. ABC HOMEY DEMO TEST (ใส่รูป /A8.jpg และ /A9.jpg แทนส่วนการ์ดที่แคปมา) & ทดลองใช้ฟรี 3 เดือน */}
+          {/* 8. ABC HOMEY DEMO TEST & ทดลองใช้ฟรี 3 เดือน */}
           <section
             className="w-full rounded-2xl bg-white border border-[#bae6fd]/70 p-5 sm:p-8 lg:p-10 space-y-6"
             style={{
@@ -970,14 +969,14 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
             }}
           >
             <h2 className="text-xl sm:text-3xl font-extrabold text-[#0ea5e9] text-center">
-              ABC Homey Demo Test &amp; ทดลองใช้ฟรี 3 เดือน
+              {t("abc.demoTitle")}
             </h2>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
               <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
                 <img
                   src="/A8.jpg"
-                  alt="ABC Homey Demo Test (A8)"
+                  alt={t("abc.demoAlt")}
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -985,7 +984,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
               <div className="rounded-xl overflow-hidden border border-sky-200 bg-sky-50/50">
                 <img
                   src="/A9.jpg"
-                  alt="ทดลองใช้ฟรี 3 เดือน และช่องทางติดต่อ SCAN HERE (A9)"
+                  alt={t("abc.trialAlt")}
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -997,10 +996,10 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                   The 8th Floor Co., Ltd.
                 </div>
                 <h3 className="text-2xl sm:text-4xl font-black tracking-tight">
-                  ทดลองใช้ฟรี 3 เดือน!
+                  {t("abc.freeTrialTitle")}
                 </h3>
                 <p className="text-sky-100 text-xs sm:text-base max-w-xl leading-relaxed">
-                  สำหรับ อบต. อปท. และคณะกรรมการประปาหมู่บ้าน ติดต่อทีมงานเพื่อรับสิทธิ์ทดลองใช้งานระบบพร้อมป้าย Tag Label ฟรี
+                  {t("abc.freeTrialDesc")}
                 </p>
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1.5 sm:pt-2 text-[11px] sm:text-xs font-semibold">
                   <span>📞 092-742-5652</span>
@@ -1015,7 +1014,7 @@ export default function AbcHomeyDetails({ onBack, onNavigate }) {
                   onClick={(e) => onNavigate(e, "#contact", "contact")}
                   className="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-full bg-white text-[#0284c7] hover:bg-sky-50 font-extrabold text-sm sm:text-base shadow-md cursor-pointer"
                 >
-                  <span>ขอรับสิทธิ์ทดลองใช้ฟรี</span>
+                  <span>{t("abc.claimTrial")}</span>
                   <span className="material-symbols-outlined text-[18px] sm:text-[20px]">
                     arrow_forward
                   </span>

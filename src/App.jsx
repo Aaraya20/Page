@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import MainSections from "./components/MainSections";
@@ -21,6 +21,19 @@ export default function App() {
   const [previousPage, setPreviousPage] = useState("home");
   const [selectedNews, setSelectedNews] = useState(null);
   const [adminUser, setAdminUser] = useState("ศิริพร");
+
+  // เข้าหน้าแอดมินเมื่อ URL ลงท้ายด้วย #admin (ไม่มีปุ่มบนหน้าเว็บ)
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === "#admin") {
+        setCurrentPage("admin-login");
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    return () => window.removeEventListener("hashchange", checkHash);
+  }, []);
 
   const navItems = [
     { label: "Home", href: "#top", id: "home" },
@@ -51,11 +64,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleOpenAdmin = () => {
-    setCurrentPage("admin-login");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   const handleLoginSuccess = ({ username }) => {
     if (username && username.trim()) {
       setAdminUser(username.split("@")[0]);
@@ -64,8 +72,9 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // ออกจากระบบแล้วกลับหน้าแรกของบริษัท
   const handleLogout = () => {
-    setCurrentPage("admin-login");
+    setCurrentPage("home");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -170,7 +179,6 @@ export default function App() {
           navItems={navItems}
           activePage={currentPage === "news-detail" ? "news" : currentPage}
           onNavigate={handleNavigate}
-          onOpenAdmin={handleOpenAdmin}
         />
       )}
 

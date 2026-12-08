@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 const STORAGE_KEY = "the8thfloor_cookie_consent";
 
+// รูปแบบไทย (พ.ศ.) ใช้บันทึกลง localStorage ให้หน้าแอดมิน
 function formatThaiVisitTime(dateObj = new Date()) {
   const thaiMonths = [
     "ม.ค.",
@@ -26,7 +28,31 @@ function formatThaiVisitTime(dateObj = new Date()) {
   return `${day} ${month} ${year} เวลา ${hours}:${minutes}:${seconds} น.`;
 }
 
+// รูปแบบอังกฤษ ใช้แสดงบนแบนเนอร์เมื่อเลือก English
+function formatEnglishVisitTime(dateObj = new Date()) {
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+  const hours = String(dateObj.getHours()).padStart(2, "0");
+  const minutes = String(dateObj.getMinutes()).padStart(2, "0");
+  const seconds = String(dateObj.getSeconds()).padStart(2, "0");
+  return `${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()} at ${hours}:${minutes}:${seconds}`;
+}
+
 export default function CookieConsentBanner({ activePage, onNavigate }) {
+  const { t, i18n } = useTranslation();
+
   const [consentData, setConsentData] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -37,7 +63,13 @@ export default function CookieConsentBanner({ activePage, onNavigate }) {
     return null;
   });
 
-  const [sessionVisitTime] = useState(() => formatThaiVisitTime(new Date()));
+  const [visitDate] = useState(() => new Date());
+  const sessionVisitTime = formatThaiVisitTime(visitDate);
+  const displayVisitTime =
+    i18n.resolvedLanguage === "en"
+      ? formatEnglishVisitTime(visitDate)
+      : sessionVisitTime;
+
   const [isVisible, setIsVisible] = useState(() => !consentData);
   const [isCustomizeOpen, setIsCustomizeOpen] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(
@@ -92,7 +124,7 @@ export default function CookieConsentBanner({ activePage, onNavigate }) {
   return (
     <div
       role="dialog"
-      aria-label="แถบนโยบายคุกกี้"
+      aria-label={t("cookie.ariaLabel")}
       className="fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 z-40 max-w-5xl mx-auto"
     >
       <div className="bg-white/95 backdrop-blur-md border border-neutral-200 shadow-2xl rounded-2xl p-4 sm:p-5 text-neutral-800">
@@ -103,24 +135,27 @@ export default function CookieConsentBanner({ activePage, onNavigate }) {
                 <span className="material-symbols-outlined text-[14px]">
                   cookie
                 </span>
-                <span>นโยบายคุกกี้ (Cookie Policy)</span>
+                <span>{t("cookie.badge")}</span>
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700">
                 <span className="material-symbols-outlined text-[13px] text-[#8e1b24]">
                   schedule
                 </span>
                 <span>
-                  เข้าชมเพจ ({activePage || "home"}): {sessionVisitTime}
+                  {t("cookie.visited", {
+                    page: activePage || "home",
+                    time: displayVisitTime,
+                  })}
                 </span>
               </span>
             </div>
 
             <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-              เว็บไซต์ของ{" "}
+              {t("cookie.websiteOf")}{" "}
               <strong className="text-neutral-900">
                 The 8th Floor Co., Ltd.
               </strong>{" "}
-              ใช้คุกกี้เพื่อช่วยให้ระบบทำงานได้อย่างราบรื่น บันทึกเวลาการเข้าชมเพจ และปรับปรุงประสบการณ์การใช้งาน{" "}
+              {t("cookie.description")}{" "}
               <a
                 href="#privacy"
                 onClick={(e) => {
@@ -129,7 +164,7 @@ export default function CookieConsentBanner({ activePage, onNavigate }) {
                 }}
                 className="text-[#8e1b24] font-semibold underline hover:text-[#6b141b] cursor-pointer"
               >
-                อ่านนโยบายความเป็นส่วนตัว
+                {t("cookie.readPolicy")}
               </a>
             </p>
           </div>
@@ -140,7 +175,7 @@ export default function CookieConsentBanner({ activePage, onNavigate }) {
               onClick={() => setIsCustomizeOpen((prev) => !prev)}
               className="px-3.5 py-2 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-700 text-xs font-semibold cursor-pointer"
             >
-              ตั้งค่าคุกกี้
+              {t("cookie.settings")}
             </button>
 
             <button
@@ -148,7 +183,7 @@ export default function CookieConsentBanner({ activePage, onNavigate }) {
               onClick={() => saveConsent("essential_only", false)}
               className="px-3.5 py-2 rounded-lg border border-neutral-300 bg-neutral-50 hover:bg-neutral-100 text-neutral-700 text-xs font-semibold cursor-pointer"
             >
-              เฉพาะที่จำเป็น
+              {t("cookie.essentialOnly")}
             </button>
 
             <button
@@ -156,7 +191,7 @@ export default function CookieConsentBanner({ activePage, onNavigate }) {
               onClick={() => saveConsent("accepted_all", true)}
               className="px-4 py-2 rounded-lg bg-[#800020] hover:bg-[#8e1b24] text-white text-xs font-semibold shadow-sm cursor-pointer"
             >
-              ยอมรับทั้งหมด
+              {t("cookie.acceptAll")}
             </button>
           </div>
         </div>
@@ -171,7 +206,7 @@ export default function CookieConsentBanner({ activePage, onNavigate }) {
                   disabled
                   className="rounded accent-[#800020]"
                 />
-                <span>คุกกี้พื้นฐานที่จำเป็นต่อการทำงานของเว็บไซต์</span>
+                <span>{t("cookie.essentialLabel")}</span>
               </label>
               <label className="flex items-center gap-2 text-neutral-700 font-medium cursor-pointer">
                 <input
@@ -180,7 +215,7 @@ export default function CookieConsentBanner({ activePage, onNavigate }) {
                   onChange={(e) => setAnalyticsEnabled(e.target.checked)}
                   className="rounded accent-[#800020] cursor-pointer"
                 />
-                <span>คุกกี้บันทึกเวลาเข้าชมเพจและสถิติการใช้งาน</span>
+                <span>{t("cookie.analyticsLabel")}</span>
               </label>
             </div>
 
@@ -189,7 +224,7 @@ export default function CookieConsentBanner({ activePage, onNavigate }) {
               onClick={() => saveConsent("custom", analyticsEnabled)}
               className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold self-start sm:self-center cursor-pointer"
             >
-              บันทึกการตั้งค่า
+              {t("cookie.saveSettings")}
             </button>
           </div>
         )}

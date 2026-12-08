@@ -1,660 +1,465 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 
-export default function AddNewsTab({ adminUser, onPublishedSuccess }) {
-  const [title, setTitle] = useState(
-    "เปิดตัวศูนย์การเรียนรู้ใหม่ เชื่อมโอกาสให้ชุมชน"
-  );
-  const [summary, setSummary] = useState(
-    "พื้นที่แห่งการเรียนรู้และความคิดสร้างสรรค์ เปิดให้ทุกคนเข้าถึงความรู้ และพัฒนาทักษะใหม่ไปด้วยกัน"
-  );
-  const [content, setContent] = useState(
-    "ศูนย์การเรียนรู้แห่งใหม่นี้เป็นพื้นที่ที่เชื่อมโยงความรู้ ความคิดสร้างสรรค์ และโอกาสให้กับชุมชน โดยมีการจัดกิจกรรม การอบรม และพื้นที่ทำงานร่วมกันเพื่อให้ทุกคนสามารถเข้าถึงและพัฒนาทักษะใหม่ ๆ ได้อย่างต่อเนื่อง\n\nคุณสามารถอ่านรายละเอียดเพิ่มเติมเกี่ยวกับกิจกรรมที่จะเปิดให้บริการในศูนย์ รวมถึงวิธีการเข้าร่วมและข้อมูลติดต่อได้ในเนื้อหานี้"
-  );
-  const [publishDate, setPublishDate] = useState("24 พฤศจิกายน 2569");
-  const [category, setCategory] = useState("ข่าวของบริษัท");
-  const [tags, setTags] = useState(["ชุมชน", "การเรียนรู้"]);
-  const [tagInput, setTagInput] = useState("");
-  const [serviceType, setServiceType] = useState("ABC Homey");
-  const [author, setAuthor] = useState(adminUser || "ศิริพร วัฒนากุล");
-  const [coverImage, setCoverImage] = useState(
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"
-  );
-  const [extraImage, setExtraImage] = useState("");
-  const [videoUrl, setVideoUrl] = useState("");
-  const [statusBadge, setStatusBadge] = useState("ฉบับร่าง");
-  const [lastAutoSave, setLastAutoSave] = useState("15:45 น.");
+export default function AddNewsTab({
+  adminUser = "ศิริพร วัฒนากุล",
+  onNewsPublished,
+  onSaved,
+}) {
+  const [title, setTitle] = useState("");
+  const [author, setAuthor] = useState(adminUser);
+  const [serviceType, setServiceType] = useState("Corporate");
+  const [coverImage, setCoverImage] = useState("");
+  const [blocks, setBlocks] = useState([
+    { id: "blk-init-1", type: "paragraph", text: "" },
+  ]);
+  const [statusLabel, setStatusLabel] = useState("ฉบับร่าง");
+  const [toastMessage, setToastMessage] = useState("");
 
-  const coverFileInputRef = useRef(null);
-  const extraFileInputRef = useRef(null);
-
-  const serviceOptions = [
-    {
-      name: "ABC Homey",
-      label: "ข่าวของ ABC Homey",
-      colorClass: "bg-sky-400",
-      borderClass: "border-sky-400",
-      badgeClass: "bg-[#0ea5e9]",
-      hint: "สีฟ้า",
-    },
-    {
-      name: "Corporate",
-      label: "ข่าวของบริษัท (Corporate)",
-      colorClass: "bg-[#800020]",
-      borderClass: "border-[#800020]",
-      badgeClass: "bg-[#8e1b24]",
-      hint: "สีแดงเลือดหมู",
-    },
-  ];
-
-  const currentService =
-    serviceOptions.find((s) => s.name === serviceType) || serviceOptions[0];
-
-  const handleTagKeyDown = (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      const trimmed = tagInput.trim();
-      if (trimmed && !tags.includes(trimmed)) {
-        setTags((prev) => [...prev, trimmed]);
-      }
-      setTagInput("");
-    }
-  };
-
-  const removeTag = (tagToRemove) => {
-    setTags((prev) => prev.filter((t) => t !== tagToRemove));
-  };
-
-  const handleFileChange = (e, targetSetter) => {
-    const file = e.target.files?.[0];
+  const handleFileToDataUrl = (file, callback) => {
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      alert("ขนาดไฟล์ต้องไม่เกิน 5 MB");
-      return;
-    }
     const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        targetSetter(reader.result);
-      }
-    };
+    reader.onload = () => callback(reader.result);
     reader.readAsDataURL(file);
   };
 
-  const saveArticle = (publishStatus) => {
-    if (!title.trim() || !summary.trim() || !content.trim()) {
-      alert("กรุณากรอก ชื่อข่าวสาร คำโปรย และเนื้อหาข่าว ให้ครบถ้วน");
+  const addBlock = (type) => {
+    const id = `blk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    if (type === "image") {
+      setBlocks((prev) => [
+        ...prev,
+        { id, type: "image", imageUrl: "", caption: "" },
+      ]);
+    } else {
+      setBlocks((prev) => [...prev, { id, type, text: "" }]);
+    }
+  };
+
+  const updateBlock = (id, field, value) => {
+    setBlocks((prev) =>
+      prev.map((b) => (b.id === id ? { ...b, [field]: value } : b))
+    );
+  };
+
+  const removeBlock = (id) => {
+    setBlocks((prev) => (prev.length > 1 ? prev.filter((b) => b.id !== id) : prev));
+  };
+
+  const moveBlock = (index, direction) => {
+    const targetIdx = index + direction;
+    if (targetIdx < 0 || targetIdx >= blocks.length) return;
+    const copy = [...blocks];
+    const [moved] = copy.splice(index, 1);
+    copy.splice(targetIdx, 0, moved);
+    setBlocks(copy);
+  };
+
+  const formatThaiDate = (dateObj) => {
+    const months = [
+      "ม.ค.",
+      "ก.พ.",
+      "มี.ค.",
+      "เม.ย.",
+      "พ.ค.",
+      "มิ.ย.",
+      "ก.ค.",
+      "ส.ค.",
+      "ก.ย.",
+      "ต.ค.",
+      "พ.ย.",
+      "ธ.ค.",
+    ];
+    const day = dateObj.getDate();
+    const month = months[dateObj.getMonth()];
+    const yearBE = dateObj.getFullYear() + 543;
+    return `${day} ${month} ${yearBE}`;
+  };
+
+  const handleSaveNews = (targetStatus) => {
+    if (!title.trim()) {
+      setToastMessage("กรุณากรอกชื่อข่าวสารก่อนบันทึก");
+      setTimeout(() => setToastMessage(""), 3000);
       return;
     }
 
-    const now = new Date();
-    const timeLabel = `${String(now.getHours()).padStart(2, "0")}:${String(
-      now.getMinutes()
-    ).padStart(2, "0")} น.`;
-    setLastAutoSave(timeLabel);
-    setStatusBadge(publishStatus === "published" ? "เผยแพร่แล้ว" : "ฉบับร่าง");
+    const validBlocks = blocks.filter((b) =>
+      b.type === "image" ? b.imageUrl.trim() : b.text.trim()
+    );
 
-    const newsItem = {
-      id: now.getTime(),
+    if (validBlocks.length === 0) {
+      setToastMessage("กรุณากรอกเนื้อหาข่าวอย่างน้อย 1 ส่วน");
+      setTimeout(() => setToastMessage(""), 3000);
+      return;
+    }
+
+    const plainContent = validBlocks
+      .filter((b) => b.type !== "image")
+      .map((b) => b.text.trim())
+      .join("\n\n");
+
+    const now = new Date();
+    const isHomey = serviceType === "ABC Homey";
+
+    const newArticle = {
+      id: `news-${now.getTime()}`,
+      date: formatThaiDate(now),
       timestampMs: now.getTime(),
-      title: title.trim(),
-      summary: summary.trim(),
-      content: content.trim(),
-      date: publishDate.trim() || "24 พฤศจิกายน 2569",
-      category:
-        serviceType === "ABC Homey" ? "ข่าวของ ABC Homey" : "ข่าวของบริษัท",
-      tags,
+      status: targetStatus, // "draft" หรือ "published"
+      category: isHomey ? "ข่าวของ ABC Homey" : "ข่าวของบริษัท",
       serviceType,
-      author,
-      image: coverImage,
-      extraImage,
-      videoUrl,
-      status: publishStatus,
-      createdAt: now.toISOString(),
+      badgeColor: isHomey ? "bg-[#0ea5e9]" : "bg-[#730f1b]",
+      author: author.trim() || adminUser,
+      tags: isHomey ? ["ABC Homey", "Smart Water"] : ["The 8th Floor", "ข่าวประชาสัมพันธ์"],
+      title: title.trim(),
+      content: plainContent,
+      blocks: validBlocks,
+      image:
+        coverImage.trim() ||
+        (isHomey
+          ? "https://lh3.googleusercontent.com/aida/ALJJyrCbnTpg9Fp9vea74GvNzq7iWySA0WIpCWWQf4-HahQCSjJhfDvGr-TIAJdDkWksmxlZqFvQJWq_jTYITXwOBRUHAYyEOVCHoRQGyXbvj8jyYbUT2r-p_4mMsjkHQsCTEuNA6UvkBvSj5ct_aDjRoozw6i0jWWIpcFFB24cjE73Nywv3c2gjNsNrt5SZEGy38N9yf5QnKcPcQtb4WFuqlKKlHP9wvuaeCxz1WupbkAiG"
+          : "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"),
     };
 
     try {
-      const stored = localStorage.getItem("the8thfloor_news");
-      const existing = stored ? JSON.parse(stored) : [];
-      const list = Array.isArray(existing) ? existing : [];
-      const updated = [newsItem, ...list];
-      localStorage.setItem("the8thfloor_news", JSON.stringify(updated));
-      window.dispatchEvent(
-        new CustomEvent("the8thfloor_news_updated", { detail: updated })
+      const existingRaw = localStorage.getItem("the8thfloor_news");
+      const existing = existingRaw ? JSON.parse(existingRaw) : [];
+      localStorage.setItem(
+        "the8thfloor_news",
+        JSON.stringify([newArticle, ...existing])
       );
+      window.dispatchEvent(new Event("the8thfloor_news_updated"));
     } catch (err) {
       console.error("Failed to save news:", err);
     }
 
-    if (publishStatus === "published") {
-      alert(
-        `เผยแพร่ข่าวสาร "${newsItem.title}" เรียบร้อยแล้ว ข่าวจะแสดงเป็นข่าวล่าสุดบนหน้า Home และหน้า News`
-      );
-      if (onPublishedSuccess) {
-        onPublishedSuccess();
-      }
+    if (targetStatus === "published") {
+      setStatusLabel("เผยแพร่แล้ว");
+      setToastMessage("เผยแพร่ข่าวสารเรียบร้อยแล้ว");
+      setTitle("");
+      setCoverImage("");
+      setBlocks([{ id: `blk-${Date.now()}`, type: "paragraph", text: "" }]);
     } else {
-      alert(`บันทึกฉบับร่าง "${newsItem.title}" เรียบร้อยแล้ว`);
+      setStatusLabel("ฉบับร่าง");
+      setToastMessage("บันทึกฉบับร่างเรียบร้อยแล้ว");
     }
+
+    setTimeout(() => {
+      setToastMessage("");
+      if (targetStatus === "published") setStatusLabel("ฉบับร่าง");
+    }, 3000);
+
+    if (typeof onNewsPublished === "function") onNewsPublished(newArticle);
+    if (typeof onSaved === "function") onSaved(newArticle);
   };
 
   return (
-    <div className="space-y-6 pb-6">
-      {/* Header Section */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 gap-4 border-b border-slate-200">
-        <div>
-          <div className="flex items-center gap-3">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+    <div
+      className="space-y-6 pb-12"
+      style={{ fontFamily: "'Prompt', 'Inter', sans-serif" }}
+    >
+      {/* ส่วนหัวและปุ่มดำเนินการ */}
+      <div className="space-y-3 border-b border-neutral-200 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900">
               เพิ่มข่าวสาร
             </h1>
-            <span
-              className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${
-                statusBadge === "เผยแพร่แล้ว"
-                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-slate-100 text-slate-600 border-slate-200"
-              }`}
-            >
-              {statusBadge}
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600 border border-neutral-200">
+              {statusLabel}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            กรอกข้อมูลข่าวสารที่จะแสดงบนการ์ดข่าว (รองรับเฉพาะข่าวของ ABC Homey และข่าวของบริษัท)
-          </p>
+
+          {toastMessage && (
+            <span className="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">
+              {toastMessage}
+            </span>
+          )}
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-3">
+        <p className="text-xs sm:text-sm text-neutral-500">
+          สร้างข่าวสารและบทความ (ระบบจะดึงช่วงต้นของเนื้อหาไปแสดงเป็นการ์ดข่าวพร้อมจุด ... อัตโนมัติ)
+        </p>
+
+        <div className="flex flex-wrap items-center gap-2.5 pt-1">
           <button
             type="button"
-            onClick={() => saveArticle("draft")}
-            className="inline-flex items-center justify-center px-4 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 shadow-sm transition-colors cursor-pointer"
+            onClick={() => handleSaveNews("draft")}
+            className="px-4 py-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
           >
             บันทึกฉบับร่าง
           </button>
           <button
             type="button"
-            onClick={() => saveArticle("published")}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 border border-transparent rounded-lg text-xs sm:text-sm font-medium text-white shadow-sm transition-colors cursor-pointer"
+            onClick={() => handleSaveNews("published")}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer"
           >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-              />
-            </svg>
+            <span className="material-symbols-outlined text-[17px]">
+              open_in_new
+            </span>
             <span>เผยแพร่ข่าวสาร</span>
           </button>
         </div>
       </div>
 
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column Form */}
-        <div className="lg:col-span-8 flex flex-col gap-6">
-          <section className="bg-white rounded-xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
-              <h2 className="text-base font-semibold text-slate-900">
-                ข้อมูลการ์ดข่าว
-              </h2>
-              <span className="text-xs text-slate-400">
-                แสดงบนการ์ดข่าวในหน้ารวม
+      {/* กล่องข้อมูลข่าว (ไม่มีช่องคำโปรยแล้ว) */}
+      <div className="bg-white rounded-2xl border border-neutral-200 p-5 sm:p-7 space-y-6 shadow-2xs">
+        <div className="flex items-center justify-between border-b border-neutral-100 pb-3.5">
+          <h2 className="text-base sm:text-lg font-bold text-neutral-900">
+            ข้อมูลข่าวสาร
+          </h2>
+          <span className="text-xs text-neutral-400">
+            แสดงบนการ์ดข่าวและหน้าอ่านข่าว
+          </span>
+        </div>
+
+        {/* ชื่อข่าวสาร */}
+        <div>
+          <label className="block text-xs sm:text-sm font-semibold text-neutral-800 mb-1.5">
+            ชื่อข่าวสาร <span className="text-blue-600">*</span>
+          </label>
+          <input
+            type="text"
+            maxLength={150}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="กรอกชื่อหัวข้อข่าว..."
+            className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:border-[#2563eb]"
+          />
+          <div className="flex items-center justify-between text-[11px] text-neutral-400 mt-1.5">
+            <span>ตั้งชื่อให้กระชับ ชัดเจน และสื่อถึงใจความสำคัญ</span>
+            <span>{title.length} / 150</span>
+          </div>
+        </div>
+
+        {/* หมวดหมู่ / ผู้เขียน / ภาพปกหลัก */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-xs sm:text-sm font-semibold text-neutral-800 mb-1.5">
+              หมวดหมู่ข่าว
+            </label>
+            <select
+              value={serviceType}
+              onChange={(e) => setServiceType(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white text-neutral-900 focus:outline-none focus:border-[#2563eb]"
+            >
+              <option value="Corporate">ข่าวของบริษัท</option>
+              <option value="ABC Homey">ข่าวของ ABC Homey</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs sm:text-sm font-semibold text-neutral-800 mb-1.5">
+              ผู้เขียน
+            </label>
+            <input
+              type="text"
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:border-[#2563eb]"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs sm:text-sm font-semibold text-neutral-800 mb-1.5">
+              ภาพปกหลัก
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={coverImage}
+                onChange={(e) => setCoverImage(e.target.value)}
+                placeholder="วาง URL หรืออัปโหลดรูป"
+                className="flex-grow px-3 py-2.5 rounded-xl border border-neutral-300 text-sm text-neutral-900 focus:outline-none focus:border-[#2563eb]"
+              />
+              <label className="px-3.5 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-700 cursor-pointer shrink-0 flex items-center">
+                อัปโหลด
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) =>
+                    handleFileToDataUrl(e.target.files?.[0], setCoverImage)
+                  }
+                />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        {coverImage && (
+          <div className="rounded-xl overflow-hidden border border-neutral-200 bg-neutral-50 max-h-56 flex justify-center">
+            <img
+              src={coverImage}
+              alt="ตัวอย่างภาพปก"
+              className="max-h-56 object-contain"
+            />
+          </div>
+        )}
+
+        {/* เนื้อหาข่าว (สลับหัวข้อย่อย ย่อหน้า และแทรกรูปภาพประกอบได้) */}
+        <div className="space-y-4 pt-2 border-t border-neutral-100">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <label className="block text-xs sm:text-sm font-semibold text-neutral-800">
+                เนื้อหาข่าว <span className="text-blue-600">*</span>
+              </label>
+              <span className="text-[11px] text-neutral-400">
+                สามารถเพิ่มหัวข้อย่อย ย่อหน้าเนื้อหา และแทรกรูปภาพสลับกันได้ตามต้องการ
               </span>
             </div>
 
-            <div className="space-y-5">
-              <div>
-                <label
-                  className="block text-sm font-medium text-slate-700 mb-1.5"
-                  htmlFor="news-title"
-                >
-                  ชื่อข่าวสาร <span className="text-blue-600">*</span>
-                </label>
-                <input
-                  id="news-title"
-                  type="text"
-                  maxLength={150}
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                />
-                <div className="flex items-center justify-between text-xs text-slate-400 mt-1.5">
-                  <span>ตั้งชื่อให้กระชับ ชัดเจน และสื่อถึงใจความสำคัญ</span>
-                  <span>{title.length} / 150</span>
-                </div>
-              </div>
-
-              <div>
-                <label
-                  className="block text-sm font-medium text-slate-700 mb-1.5"
-                  htmlFor="news-summary"
-                >
-                  คำโปรย <span className="text-blue-600">*</span>
-                </label>
-                <textarea
-                  id="news-summary"
-                  rows="3"
-                  maxLength={160}
-                  value={summary}
-                  onChange={(e) => setSummary(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 leading-relaxed resize-none"
-                />
-                <p className="text-xs text-slate-400 mt-1.5">
-                  ข้อความสั้นที่แสดงบนการ์ดข่าว ไม่เกิน 160 ตัวอักษร ({summary.length}/160)
-                </p>
-              </div>
-
-              <div>
-                <label
-                  className="block text-sm font-medium text-slate-700 mb-1.5"
-                  htmlFor="news-content"
-                >
-                  เนื้อหาข่าว <span className="text-blue-600">*</span>
-                </label>
-                <textarea
-                  id="news-content"
-                  rows="5"
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 leading-relaxed"
-                />
-                <p className="text-xs text-slate-400 mt-1.5">
-                  กรอกเนื้อหาข่าวฉบับเต็มสำหรับการเผยแพร่บนหน้ารายละเอียดข่าว
-                </p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                  แทรกรูปภาพประกอบ
-                </label>
-                <div className="border border-slate-200 rounded-lg p-3.5 flex items-center justify-between gap-3 bg-white">
-                  <div>
-                    <p className="text-sm text-slate-600 font-medium">
-                      {extraImage
-                        ? "แนบรูปภาพประกอบเรียบร้อยแล้ว"
-                        : "ไม่มีรูปภาพประกอบ"}
-                    </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      เพิ่มรูปภาพประกอบเพื่อช่วยให้ผู้อ่านเข้าใจเนื้อหาข่าวได้ง่ายขึ้น
-                    </p>
-                  </div>
-                  <input
-                    ref={extraFileInputRef}
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => handleFileChange(e, setExtraImage)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => extraFileInputRef.current?.click()}
-                    className="px-3.5 py-1.5 border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-sm transition-colors shrink-0 cursor-pointer"
-                  >
-                    แทรกรูปภาพ
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">
-                  แนบวิดีโอ
-                </label>
-                <div className="border border-slate-200 rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
-                  <div className="flex-1">
-                    <p className="text-sm text-slate-600 font-medium">
-                      {videoUrl ? `ลิงก์วิดีโอ: ${videoUrl}` : "ไม่มีวิดีโอที่แนบ"}
-                    </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      เพิ่มวิดีโอให้กับเนื้อหาข่าวเพื่อเพิ่มความน่าสนใจ
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const url = prompt("กรอกลิงก์วิดีโอ (YouTube / MP4):", videoUrl);
-                      if (url !== null) setVideoUrl(url.trim());
-                    }}
-                    className="px-3.5 py-1.5 border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 shadow-sm transition-colors shrink-0 cursor-pointer"
-                  >
-                    แนบวิดีโอ
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label
-                  className="block text-sm font-medium text-slate-700 mb-1.5"
-                  htmlFor="publish-date"
-                >
-                  วันที่เผยแพร่
-                </label>
-                <input
-                  id="publish-date"
-                  type="text"
-                  value={publishDate}
-                  onChange={(e) => setPublishDate(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* Cover Image Upload */}
-          <section className="bg-white rounded-xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-medium text-slate-800">
-                ภาพหน้าปก <span className="text-blue-600">*</span>
-              </h2>
-              <span className="text-xs text-slate-400">อัตราส่วน 16:9</span>
-            </div>
-
-            <div className="border-2 border-dashed border-blue-200 rounded-xl p-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/50 transition-colors">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-500 flex items-center justify-center flex-shrink-0 overflow-hidden">
-                  {coverImage && (
-                    <img
-                      src={coverImage}
-                      alt="Cover preview"
-                      className="w-full h-full object-cover"
-                    />
-                  )}
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-slate-800">
-                    ลากไฟล์มาวางที่นี่ หรือเลือกจากอุปกรณ์
-                  </p>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    JPG, PNG หรือ WebP ไม่เกิน 5 MB (ขนาดแนะนำ 1200 × 675 พิกเซล)
-                  </p>
-                </div>
-              </div>
-
-              <input
-                ref={coverFileInputRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(e) => handleFileChange(e, setCoverImage)}
-              />
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => coverFileInputRef.current?.click()}
-                className="px-4 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 shadow-sm transition-colors shrink-0 cursor-pointer"
+                onClick={() => addBlock("heading")}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-800 cursor-pointer"
               >
-                เลือกไฟล์
+                <span className="material-symbols-outlined text-[16px]">
+                  title
+                </span>
+                + หัวข้อย่อย
+              </button>
+              <button
+                type="button"
+                onClick={() => addBlock("paragraph")}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-800 cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[16px]">
+                  notes
+                </span>
+                + ย่อหน้าเนื้อหา
+              </button>
+              <button
+                type="button"
+                onClick={() => addBlock("image")}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-xs font-bold text-[#2563eb] cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[16px]">
+                  add_photo_alternate
+                </span>
+                + แทรกรูปภาพในเนื้อหา
               </button>
             </div>
-          </section>
-        </div>
+          </div>
 
-        {/* Right Column Sidebar */}
-        <aside className="lg:col-span-4 flex flex-col gap-6">
-          <section className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900 pb-3 border-b border-slate-100 mb-4">
-              จัดหมวดหมู่ข่าวสาร
-            </h2>
+          <div className="space-y-3">
+            {blocks.map((block, idx) => (
+              <div
+                key={block.id}
+                className="p-4 rounded-xl border border-neutral-200 bg-neutral-50/70 space-y-2.5"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-neutral-600">
+                    ส่วนที่ {idx + 1}:{" "}
+                    {block.type === "heading"
+                      ? "หัวข้อย่อย"
+                      : block.type === "image"
+                      ? "รูปภาพแทรกในเนื้อหา"
+                      : "ย่อหน้าเนื้อหา"}
+                  </span>
 
-            <div className="space-y-4">
-              {/* Category Dropdown (เฉพาะ 2 หัวข้อ) */}
-              <div>
-                <label
-                  className="block text-xs font-medium text-slate-700 mb-1.5"
-                  htmlFor="category"
-                >
-                  หัวข้อข่าว <span className="text-blue-600">*</span>
-                </label>
-                <div className="relative">
-                  <select
-                    id="category"
-                    value={category}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setCategory(val);
-                      setServiceType(
-                        val === "ข่าวของ ABC Homey" ? "ABC Homey" : "Corporate"
-                      );
-                    }}
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-700 appearance-none bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 pr-10 cursor-pointer"
-                  >
-                    <option value="ข่าวของ ABC Homey">ข่าวของ ABC Homey</option>
-                    <option value="ข่าวของบริษัท">ข่าวของบริษัท</option>
-                  </select>
-                  <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => moveBlock(idx, -1)}
+                      disabled={idx === 0}
+                      className="p-1 text-neutral-500 hover:text-neutral-900 disabled:opacity-30 cursor-pointer"
+                      title="เลื่อนขึ้น"
                     >
-                      <path
-                        d="M19 9l-7 7-7-7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              {/* Service / Type Selector List (เฉพาะ 2 ประเภท) */}
-              <div>
-                <label className="block text-xs font-medium text-slate-700 mb-2">
-                  ประเภทข่าวสาร <span className="text-blue-600">*</span>
-                </label>
-                <div className="space-y-2">
-                  {serviceOptions.map((opt) => {
-                    const isSelected = serviceType === opt.name;
-                    return (
-                      <div
-                        key={opt.name}
-                        onClick={() => {
-                          setServiceType(opt.name);
-                          setCategory(
-                            opt.name === "ABC Homey"
-                              ? "ข่าวของ ABC Homey"
-                              : "ข่าวของบริษัท"
-                          );
-                        }}
-                        className={`flex items-center justify-between p-2.5 rounded-lg border text-xs cursor-pointer transition-colors ${
-                          isSelected
-                            ? "border-blue-200 bg-blue-50/40"
-                            : "border-slate-100 hover:border-slate-200 bg-slate-50/50"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={`w-2.5 h-2.5 rounded-full ${opt.colorClass} inline-block`}
-                          />
-                          <span
-                            className={
-                              isSelected
-                                ? "font-medium text-slate-800"
-                                : "font-normal text-slate-700"
-                            }
-                          >
-                            {opt.label}
-                          </span>
-                        </div>
-                        {isSelected ? (
-                          <span className="px-2 py-0.5 bg-blue-600 text-white rounded text-[11px] font-medium">
-                            เลือก
-                          </span>
-                        ) : (
-                          <span className="text-slate-400 text-[11px]">
-                            {opt.hint}
-                          </span>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Tags Field */}
-              <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1.5">
-                  แท็ก
-                </label>
-                <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-lg border border-slate-300 bg-white focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500 min-h-[42px]">
-                  {tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-blue-50 text-blue-600 text-xs font-medium"
+                      <span className="material-symbols-outlined text-[18px]">
+                        arrow_upward
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => moveBlock(idx, 1)}
+                      disabled={idx === blocks.length - 1}
+                      className="p-1 text-neutral-500 hover:text-neutral-900 disabled:opacity-30 cursor-pointer"
+                      title="เลื่อนลง"
                     >
-                      {tag}
+                      <span className="material-symbols-outlined text-[18px]">
+                        arrow_downward
+                      </span>
+                    </button>
+                    {blocks.length > 1 && (
                       <button
                         type="button"
-                        onClick={() => removeTag(tag)}
-                        className="hover:text-blue-800 text-slate-400 cursor-pointer"
+                        onClick={() => removeBlock(block.id)}
+                        className="p-1 text-red-500 hover:text-red-700 cursor-pointer"
+                        title="ลบส่วนนี้"
                       >
-                        ✕
+                        <span className="material-symbols-outlined text-[18px]">
+                          delete
+                        </span>
                       </button>
-                    </span>
-                  ))}
-                  <input
-                    type="text"
-                    value={tagInput}
-                    onChange={(e) => setTagInput(e.target.value)}
-                    onKeyDown={handleTagKeyDown}
-                    placeholder="เพิ่มแท็ก..."
-                    className="border-0 p-0 text-xs text-slate-700 placeholder-slate-400 focus:ring-0 flex-1 min-w-[70px]"
-                  />
-                </div>
-                <p className="text-[11px] text-slate-400 mt-1.5">
-                  พิมพ์คำที่ต้องการ แล้วกด Enter เพื่อเพิ่มแท็ก
-                </p>
-              </div>
-
-              {/* Author Field */}
-              <div>
-                <label
-                  className="block text-xs font-medium text-slate-700 mb-1.5"
-                  htmlFor="author"
-                >
-                  ผู้เขียน
-                </label>
-                <div className="relative">
-                  <select
-                    id="author"
-                    value={author}
-                    onChange={(e) => setAuthor(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-700 appearance-none bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 pr-10 cursor-pointer"
-                  >
-                    <option value="ศิริพร วัฒนากุล">ศิริพร วัฒนากุล</option>
-                    <option value="สมชาย มั่นคง">สมชาย มั่นคง</option>
-                  </select>
-                  <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M19 9l-7 7-7-7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                      />
-                    </svg>
+                    )}
                   </div>
                 </div>
-              </div>
-            </div>
-          </section>
 
-          {/* Realtime Live Preview */}
-          <section className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-sm">
-            <div className="flex items-center gap-2 mb-4">
-              <svg
-                className="w-4 h-4 text-blue-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                />
-                <path
-                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                />
-              </svg>
-              <h2 className="text-sm font-bold text-slate-900">
-                ตัวอย่างการ์ดข่าว
-              </h2>
-            </div>
+                {block.type === "image" ? (
+                  <div className="space-y-2">
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={block.imageUrl}
+                        onChange={(e) =>
+                          updateBlock(block.id, "imageUrl", e.target.value)
+                        }
+                        placeholder="วางลิงก์รูปภาพ หรือกดปุ่มเลือกรูป"
+                        className="flex-grow px-3 py-2 rounded-lg border border-neutral-300 bg-white text-sm"
+                      />
+                      <label className="px-3 py-2 rounded-lg bg-white border border-neutral-300 hover:bg-neutral-100 text-xs font-semibold cursor-pointer shrink-0 flex items-center">
+                        เลือกรูป
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) =>
+                            handleFileToDataUrl(e.target.files?.[0], (url) =>
+                              updateBlock(block.id, "imageUrl", url)
+                            )
+                          }
+                        />
+                      </label>
+                    </div>
 
-            <div
-              className={`rounded-xl border ${currentService.borderClass} bg-white overflow-hidden shadow-sm flex flex-col`}
-            >
-              <div className="w-full aspect-video bg-slate-100 flex items-center justify-center text-slate-400 overflow-hidden relative">
-                {coverImage && (
-                  <img
-                    src={coverImage}
-                    alt={title}
-                    className="w-full h-full object-cover"
+                    {block.imageUrl && (
+                      <img
+                        src={block.imageUrl}
+                        alt="Preview"
+                        className="max-h-48 rounded-lg border border-neutral-200 object-contain bg-white"
+                      />
+                    )}
+
+                    <input
+                      type="text"
+                      value={block.caption}
+                      onChange={(e) =>
+                        updateBlock(block.id, "caption", e.target.value)
+                      }
+                      placeholder="คำอธิบายใต้ภาพ (ไม่บังคับ)"
+                      className="w-full px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-xs"
+                    />
+                  </div>
+                ) : (
+                  <textarea
+                    rows={block.type === "heading" ? 1 : 4}
+                    value={block.text}
+                    onChange={(e) =>
+                      updateBlock(block.id, "text", e.target.value)
+                    }
+                    placeholder={
+                      block.type === "heading"
+                        ? "กรอกหัวข้อย่อย..."
+                        : "กรอกเนื้อหาข่าวฉบับเต็มสำหรับการเผยแพร่บนหน้ารายละเอียดข่าว..."
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm text-neutral-900 focus:outline-none focus:border-[#2563eb]"
                   />
                 )}
-                <span
-                  className={`absolute top-2.5 left-2.5 ${currentService.badgeClass} text-white text-[10px] font-semibold px-2.5 py-0.5 rounded`}
-                >
-                  {serviceType === "ABC Homey" ? "ABC Homey" : "ข่าวของบริษัท"}
-                </span>
               </div>
-
-              <div className="p-4 flex flex-col gap-2">
-                <div className="flex items-center gap-1.5 text-[11px] text-blue-600 font-medium">
-                  <span>
-                    {serviceType === "ABC Homey"
-                      ? "ข่าวของ ABC Homey"
-                      : "ข่าวของบริษัท"}
-                  </span>
-                  <span className="text-slate-400">·</span>
-                  <span className="text-slate-400 font-normal">
-                    {publishDate}
-                  </span>
-                </div>
-                <h3 className="text-xs font-bold text-slate-900 leading-snug">
-                  {title || "ชื่อข่าวสาร"}
-                </h3>
-                <p className="text-[11px] text-slate-500 leading-relaxed line-clamp-2">
-                  {summary || "คำโปรยข่าวสาร"}
-                </p>
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    className="inline-flex items-center justify-center px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-medium"
-                  >
-                    Read More
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-        </aside>
+            ))}
+          </div>
+        </div>
       </div>
-
-      {/* Footer Status */}
-      <footer className="mt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2 border-t border-slate-200/60 pt-4">
-        <div className="flex items-center gap-1.5">
-          <span>บันทึกอัตโนมัติล่าสุด {lastAutoSave}</span>
-        </div>
-        <div>
-          <span>* ข้อมูลที่จำเป็นสำหรับการเผยแพร่</span>
-        </div>
-      </footer>
     </div>
   );
 }

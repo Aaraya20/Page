@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 const defaultNews = [
   {
@@ -12,8 +13,6 @@ const defaultNews = [
     tags: ["IoT", "พลังงาน", "อุตสาหกรรม"],
     title:
       "บริษัท ดิเอทฟลอร์ จำกัด ลงนามความร่วมมือวิจัยและพัฒนาอุปกรณ์ IoT เพื่อความยั่งยืน",
-    summary:
-      "เดินหน้าผลักดันโซลูชันด้านการประหยัดพลังงานและการนำเทคโนโลยีอัตโนมัติมาประยุกต์ใช้ในอุตสาหกรรมไทย",
     content:
       "บริษัท ดิเอทฟลอร์ จำกัด (The 8th Floor Co., Ltd.) เดินหน้าผลักดันโซลูชันด้านการประหยัดพลังงานและการนำเทคโนโลยีอัตโนมัติมาประยุกต์ใช้ในภาคอุตสาหกรรมและสาธารณูปโภค เพื่อเพิ่มประสิทธิภาพการติดตามข้อมูลและลดต้นทุนการดำเนินงานอย่างยั่งยืน",
     image:
@@ -30,8 +29,6 @@ const defaultNews = [
     tags: ["ABC Homey", "AI OCR", "ประปาหมู่บ้าน"],
     title:
       "เปิดตัวระบบ ABC Homey เวอร์ชันล่าสุด เพิ่มความแม่นยำ AI จดมิเตอร์ทะลุ 98%",
-    summary:
-      "อัปเกรดระบบ AI OCR สแกนตัวเลขมิเตอร์น้ำพร้อมประมวลผลอัตโนมัติ ใช้งานได้แม้อยู่ในที่แสงน้อย",
     content:
       "อัปเกรดระบบ AI OCR สแกนตัวเลขมิเตอร์น้ำและป้ายรหัส Label พร้อมประมวลผลอัตโนมัติ ใช้งานได้แม้อยู่ในสภาพหน้าปัดหลากหลาย ช่วยลดระยะเวลาการทำงานและจัดทำฐานข้อมูลสำหรับออกใบแจ้งหนี้ได้อย่างเป็นระบบ",
     image:
@@ -48,8 +45,6 @@ const defaultNews = [
     tags: ["Smart City", "รางวัล", "นวัตกรรม"],
     title:
       "The 8th Floor ได้รับรางวัลนวัตกรรมดีเด่นด้าน Smart City Solutions ประจำปี",
-    summary:
-      "เชิดชูเกียรติผลงานเทคโนโลยีอัจฉริยะที่ช่วยยกระดับการบริหารโครงสร้างพื้นฐานสาธารณะและสิ่งแวดล้อม",
     content:
       "เชิดชูเกียรติผลงานเทคโนโลยีอัจฉริยะที่ช่วยยกระดับการบริหารโครงสร้างพื้นฐานสาธารณะและสิ่งแวดล้อม ครอบคลุมทั้งระบบบริหารจัดการน้ำประปาชุมชน ระบบตรวจวัดและควบคุมระยะไกล และโซลูชันเพื่อความยั่งยืน",
     image:
@@ -85,7 +80,71 @@ function getSortedHomeNews() {
   return defaultNews.slice(0, 3);
 }
 
+// สร้างข้อมูลสำหรับ "แสดงผล" ตามภาษา (ไม่แก้ item ต้นฉบับที่ส่งไปหน้ารายละเอียด)
+function localizeNews(item, t, lang) {
+  const isDefault = String(item.id || "").startsWith("default-");
+
+  if (isDefault) {
+    const k = `main.news.${item.id}`;
+    return {
+      ...item,
+      title: t(`${k}.title`, item.title),
+      content: t(`${k}.content`, item.content),
+      date: t(`${k}.date`, item.date),
+      category: t(`${k}.category`, item.category),
+    };
+  }
+
+  if (lang === "en") {
+    return {
+      ...item,
+      title: item.title_en || item.title,
+      content: item.content_en || item.content,
+      category: item.category_en || item.category,
+      blocks: Array.isArray(item.blocks)
+        ? item.blocks.map((b) => ({ ...b, text: b.text_en || b.text }))
+        : item.blocks,
+    };
+  }
+
+  return item;
+}
+
+// ตัดเนื้อหาข่าวให้ยาวพอดีประมาณ 3 บรรทัด แล้วลงท้ายด้วย ... เสมอ
+function getHomeNewsSnippet(item, maxChars = 112) {
+  let rawText = "";
+
+  if (Array.isArray(item.blocks) && item.blocks.length > 0) {
+    rawText = item.blocks
+      .filter((b) => b.type !== "image")
+      .map((b) => b.text || b.text_th || "")
+      .join(" ");
+  }
+
+  if (!rawText) {
+    rawText = item.content || item.summary || "";
+  }
+
+  const normalized = rawText.replace(/\s+/g, " ").trim();
+  if (!normalized) return "";
+
+  if (normalized.length <= maxChars) {
+    return `${normalized}...`;
+  }
+
+  let cut = normalized.slice(0, maxChars).trimEnd();
+  const lastSpace = cut.lastIndexOf(" ");
+  if (lastSpace > maxChars - 22) {
+    cut = cut.slice(0, lastSpace).trimEnd();
+  }
+
+  return `${cut}...`;
+}
+
 function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage === "en" ? "en" : "th";
+
   const cardRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
@@ -130,16 +189,22 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
+  const view = localizeNews(item, t, lang);
+
   const isHomey = item.serviceType === "ABC Homey";
   const accentColor = isHomey ? "#0ea5e9" : "#730f1b";
-  const badgeClass = isHomey ? "bg-[#0ea5e9]" : "bg-[#730f1b]";
-  const badgeLabel = isHomey ? "ABC Homey" : "ข่าวของบริษัท";
+  const categoryLabel =
+    view.category ||
+    (isHomey ? t("main.news.catHomey") : t("main.news.catCorp"));
   const borderClass = isHomey
-    ? "border-sky-200 hover:border-[#0ea5e9]"
-    : "border-neutral-200 hover:border-[#730f1b]/60";
+    ? "border-neutral-200 hover:border-[#0ea5e9]/60"
+    : "border-neutral-200 hover:border-[#730f1b]/50";
   const titleHoverClass = isHomey
     ? "group-hover:text-[#0284c7]"
     : "group-hover:text-[#730f1b]";
+  const buttonHoverClass = isHomey
+    ? "hover:border-[#0ea5e9] hover:bg-[#0ea5e9] hover:text-white"
+    : "hover:border-[#730f1b] hover:bg-[#730f1b] hover:text-white";
   const shadowStyle = isHovered
     ? isHomey
       ? "0 18px 36px -14px rgba(14, 165, 233, 0.25)"
@@ -148,6 +213,8 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
   const spotlightGradient = isHomey
     ? `radial-gradient(320px circle at ${mousePos.x}% ${mousePos.y}%, rgba(14, 165, 233, 0.12), transparent 70%)`
     : `radial-gradient(320px circle at ${mousePos.x}% ${mousePos.y}%, rgba(115, 15, 27, 0.08), transparent 70%)`;
+
+  const snippet = getHomeNewsSnippet(view, lang === "en" ? 130 : 112);
 
   return (
     <article
@@ -172,7 +239,7 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
           : "translateY(28px)",
         boxShadow: shadowStyle,
       }}
-      className={`group relative overflow-hidden bg-white rounded-xl border ${borderClass} flex flex-col cursor-pointer transition-all duration-500 ease-out shadow-sm ${
+      className={`group relative overflow-hidden bg-white rounded-2xl border ${borderClass} flex flex-col cursor-pointer transition-all duration-500 ease-out shadow-sm ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
@@ -185,16 +252,17 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
         }}
       />
 
-      {/* แถบสีด้านบนเมื่อ Hover (สีฟ้าสำหรับ ABC Homey / สีแดงเข้มสำหรับข่าวของบริษัท) */}
+      {/* แถบสีด้านบนเมื่อ Hover */}
       <div
         className="absolute top-0 left-0 z-30 h-1 w-0 group-hover:w-full transition-all duration-500 ease-out"
         style={{ backgroundColor: accentColor }}
       />
 
-      <div className="h-36 sm:h-48 overflow-hidden bg-neutral-200 relative">
+      {/* ภาพปกด้านบน */}
+      <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100 relative">
         <img
-          alt={item.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          alt={view.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
           src={
             item.image ||
             "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"
@@ -204,36 +272,53 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
             e.currentTarget.src = isHomey ? "/A5.jpg" : "/A1.png";
           }}
         />
-        <span
-          className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-3 ${badgeClass} text-white text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded`}
-        >
-          {badgeLabel}
-        </span>
       </div>
 
-      <div className="p-3.5 sm:p-5 flex flex-col flex-grow justify-between">
+      {/* เนื้อหาในการ์ด */}
+      <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between">
         <div>
-          <div className="text-[10px] sm:text-xs text-neutral-400 mb-1 sm:mb-2">
-            {item.date}
-          </div>
           <h4
-            className={`text-xs sm:text-base font-bold text-neutral-900 ${titleHoverClass} transition-colors mb-1 sm:mb-2 leading-snug`}
+            className={`text-lg sm:text-xl font-bold text-[#1e293b] ${titleHoverClass} transition-colors mb-3 leading-snug`}
           >
-            {item.title}
+            {view.title}
           </h4>
-          <p className="text-neutral-600 text-[11px] sm:text-sm line-clamp-2 sm:line-clamp-3 leading-relaxed">
-            {item.summary}
+
+          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-500 mb-4">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-[17px] text-slate-400">
+                calendar_today
+              </span>
+              <span>{view.date}</span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5">
+              <span className="material-symbols-outlined text-[17px] text-slate-400">
+                folder
+              </span>
+              <span>{categoryLabel}</span>
+            </span>
+          </div>
+
+          <p className="text-slate-700 text-sm sm:text-[15px] leading-[1.6] mb-6">
+            {snippet}
           </p>
         </div>
 
-        <div
-          className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-neutral-100 flex items-center text-[11px] sm:text-xs font-semibold group-hover:translate-x-1 transition-transform"
-          style={{ color: accentColor }}
-        >
-          <span>Read More</span>
-          <span className="material-symbols-outlined text-[14px] sm:text-[16px] ml-1">
-            chevron_right
-          </span>
+        <div className="flex justify-end pt-2">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onOpenNewsDetail) {
+                onOpenNewsDetail(item);
+              } else if (onNavigate) {
+                onNavigate(e, "#news", "news");
+              }
+            }}
+            className={`px-5 py-2 rounded-lg border border-neutral-300 bg-white text-neutral-800 text-sm font-medium transition-colors cursor-pointer ${buttonHoverClass}`}
+          >
+            {t("main.readMore")}
+          </button>
         </div>
       </div>
     </article>
@@ -245,6 +330,7 @@ export default function MainSections({
   onOpenDetails,
   onOpenNewsDetail,
 }) {
+  const { t } = useTranslation();
   const [stats, setStats] = useState(() => getStatsFromStorage());
   const [latestNews, setLatestNews] = useState(() => getSortedHomeNews());
 
@@ -277,9 +363,6 @@ export default function MainSections({
       {/* VALUE PROPOSITION & STATISTICS */}
       <section className="py-12 sm:py-20 lg:py-24 bg-white" id="about">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 text-center">
-          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#730f1b] mb-2 sm:mb-3 inline-block">
-            PROVEN IMPACT &amp; ADOPTION
-          </span>
           <h2 className="text-xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 leading-tight max-w-4xl mx-auto mb-3.5 sm:mb-6 tracking-tight">
             Outdated tech slowing you down?
             <br />
@@ -288,7 +371,7 @@ export default function MainSections({
             Modernize with us!
           </h2>
           <p className="text-neutral-600 text-xs sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-7 sm:mb-12">
-            บริษัท ดิเอทฟลอร์ จำกัดเป็นบริษัท Start up ที่ริเริ่มจากงานวิจัยของคณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่
+            {t("main.intro")}
           </p>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-8 max-w-2xl mx-auto">
@@ -299,10 +382,10 @@ export default function MainSections({
                 </span>
               </div>
               <span className="text-xs sm:text-sm font-bold text-neutral-900 mb-0.5 sm:mb-1">
-                ผู้ใช้งานจริง
+                {t("main.activeUsers")}
               </span>
               <span className="text-[10px] sm:text-xs font-medium text-neutral-500 uppercase tracking-wider leading-snug">
-                ครัวเรือนและองค์กรที่ใช้งานจริง
+                {t("main.activeUsersDesc")}
               </span>
             </div>
 
@@ -313,10 +396,10 @@ export default function MainSections({
                 </span>
               </div>
               <span className="text-xs sm:text-sm font-bold text-neutral-900 mb-0.5 sm:mb-1">
-                ผู้ทดลองใช้
+                {t("main.pilotUsers")}
               </span>
               <span className="text-[10px] sm:text-xs font-medium text-neutral-500 uppercase tracking-wider leading-snug">
-                หน่วยงานและพื้นที่ทดลองใช้งาน
+                {t("main.pilotUsersDesc")}
               </span>
             </div>
           </div>
@@ -330,102 +413,72 @@ export default function MainSections({
       >
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#730f1b] mb-1 sm:mb-2 inline-block">
-              Real Operations &amp; Verification
-            </span>
             <h3 className="text-lg sm:text-2xl md:text-3xl font-bold text-neutral-900 tracking-tight">
-              ภาพบรรยากาศการลงพื้นที่จริง (Field Operations &amp; Deployment)
+              {t("main.fieldTitle")}
             </h3>
-            <p className="text-neutral-600 text-xs sm:text-sm mt-1.5 sm:mt-2 leading-relaxed">
-              ทีมวิศวกรและผู้เชี่ยวชาญร่วมทดสอบหน้างานจริงเพื่อส่งมอบโซลูชันที่เสถียรและตอบโจทย์สูงสุด
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 max-w-[1240px] mx-auto">
+            {/* การ์ด 1 */}
             <div className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
-              <div className="h-36 sm:h-56 overflow-hidden bg-neutral-200 relative">
+              <div className="h-44 sm:h-60 overflow-hidden bg-neutral-200 relative">
                 <img
-                  alt="ลงพื้นที่ทดสอบระบบมิเตอร์น้ำประปาอัจฉริยะ AI (ABC Homey)"
+                  alt={t("main.chiangmai")}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   src="https://lh3.googleusercontent.com/aida/ALJJyrCbnTpg9Fp9vea74GvNzq7iWySA0WIpCWWQf4-HahQCSjJhfDvGr-TIAJdDkWksmxlZqFvQJWq_jTYITXwOBRUHAYyEOVCHoRQGyXbvj8jyYbUT2r-p_4mMsjkHQsCTEuNA6UvkBvSj5ct_aDjRoozw6i0jWWIpcFFB24cjE73Nywv3c2gjNsNrt5SZEGy38N9yf5QnKcPcQtb4WFuqlKKlHP9wvuaeCxz1WupbkAiG"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "/A5.jpg";
+                  }}
                 />
-                <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#730f1b] text-white text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded shadow-sm">
-                  ABC Homey
-                </span>
               </div>
-              <div className="p-3.5 sm:p-5 flex flex-col flex-grow justify-between">
-                <div>
-                  <div className="text-[11px] sm:text-xs font-medium text-[#730f1b] mb-1 flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[14px] sm:text-[16px]">
-                      location_on
-                    </span>
-                    <span>จุดประปาหมู่บ้าน อ.แม่แจ่ม</span>
-                  </div>
-                  <h4 className="text-xs sm:text-base font-bold text-neutral-900 leading-snug mb-1 sm:mb-2 group-hover:text-[#730f1b] transition-colors">
-                    ลงพื้นที่ทดสอบระบบมิเตอร์น้ำประปาอัจฉริยะ AI (ABC Homey)
-                  </h4>
-                  <p className="text-neutral-600 text-[11px] sm:text-sm leading-relaxed">
-                    การตรวจวัดค่าน้ำประปาและอบรมเจ้าหน้าที่ อปท. ประจำหมู่บ้าน
-                  </p>
-                </div>
+              <div className="p-3.5 sm:p-5 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-neutral-900">
+                <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-[#730f1b]">
+                  location_on
+                </span>
+                <span>{t("main.chiangmai")}</span>
               </div>
             </div>
 
+            {/* การ์ด 2 */}
             <div className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
-              <div className="h-36 sm:h-56 overflow-hidden bg-neutral-200 relative">
+              <div className="h-44 sm:h-60 overflow-hidden bg-neutral-200 relative">
                 <img
-                  alt="ตรวจสอบระบบวัดเกจและท่อส่งแรงดันในโรงงานอุตสาหกรรม"
+                  alt={t("main.lamphun")}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   src="https://lh3.googleusercontent.com/aida/ALJJyrCeyPHuFT2YOH30gXtsRCw9LBHfUWS0Pibsh5-pxlg5J-DJGhPIYROxGCP9XAxW_70Sssb6AbzksCZCj0SBFyLaTbVKt6FgQiJ3E2LU64ccXEyZkhBQjl6hSI27SdW2jWB8QdpZB8d7ck79CyIJcjwoJZJ64AbWjYkmCxQ6piEJErGkS-RljDntN1vgC_FCm0VQMMy39agu7ba-OtV5VUNLIWHDoU6jHrhbnbOdj_5Y"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "/A1.png";
+                  }}
                 />
-                <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#730f1b] text-white text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded shadow-sm">
-                  Industrial IoT
-                </span>
               </div>
-              <div className="p-3.5 sm:p-5 flex flex-col flex-grow justify-between">
-                <div>
-                  <div className="text-[11px] sm:text-xs font-medium text-[#730f1b] mb-1 flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[14px] sm:text-[16px]">
-                      location_on
-                    </span>
-                    <span>นิคมอุตสาหกรรม จ.ลำพูน</span>
-                  </div>
-                  <h4 className="text-xs sm:text-base font-bold text-neutral-900 leading-snug mb-1 sm:mb-2 group-hover:text-[#730f1b] transition-colors">
-                    ตรวจสอบระบบวัดเกจและท่อส่งแรงดันในโรงงานอุตสาหกรรม
-                  </h4>
-                  <p className="text-neutral-600 text-[11px] sm:text-sm leading-relaxed">
-                    ทีมวิศวกรลงพื้นที่เก็บข้อมูลและทดสอบการอ่านค่าเกจวัดแรงดันและไอน้ำ
-                  </p>
-                </div>
+              <div className="p-3.5 sm:p-5 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-neutral-900">
+                <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-[#730f1b]">
+                  location_on
+                </span>
+                <span>{t("main.lamphun")}</span>
               </div>
             </div>
 
+            {/* การ์ด 3 */}
             <div className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
-              <div className="h-36 sm:h-56 overflow-hidden bg-neutral-200 relative">
+              <div className="h-44 sm:h-60 overflow-hidden bg-neutral-200 relative">
                 <img
-                  alt="ติดตั้งและตรวจสอบโรงอบแห้งพลังงานแสงอาทิตย์อัจฉริยะ"
+                  alt={t("main.chiangmai")}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   src="https://lh3.googleusercontent.com/aida/ALJJyrAcZtCDLSKQq6SBq1VjDVj37Z-loM_SXO_xi9Cpfmyq1UibQbKHRM-BeTd4pUSRy-O6cLYUqtphw6ZpJ37A0XFf4zvIhvaHENTTYgX-4XIICBfoRKldl7GxVaeDx24t-exgiSoKqZKTFfhLEOszY1GXypvy0KuUGXWoLmAvvZpohE94HQdGlPCK5DB7Ul76apgOhXeNrvEv32ADcO6MGZZMoGbWFvnfUOAHczvuSqS2"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "/A1.png";
+                  }}
                 />
-                <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#730f1b] text-white text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded shadow-sm">
-                  SGD Smart Dome
-                </span>
               </div>
-              <div className="p-3.5 sm:p-5 flex flex-col flex-grow justify-between">
-                <div>
-                  <div className="text-[11px] sm:text-xs font-medium text-[#730f1b] mb-1 flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[14px] sm:text-[16px]">
-                      location_on
-                    </span>
-                    <span>ศูนย์เรียนรู้เกษตรอัจฉริยะ จ.เชียงใหม่</span>
-                  </div>
-                  <h4 className="text-xs sm:text-base font-bold text-neutral-900 leading-snug mb-1 sm:mb-2 group-hover:text-[#730f1b] transition-colors">
-                    ติดตั้งและตรวจสอบโรงอบแห้งพลังงานแสงอาทิตย์อัจฉริยะ
-                  </h4>
-                  <p className="text-neutral-600 text-[11px] sm:text-sm leading-relaxed">
-                    ตรวจเช็กเซนเซอร์วัดอุณหภูมิ ความชื้น และการทำงานของระบบพัดลมอัตโนมัติ
-                  </p>
-                </div>
+              <div className="p-3.5 sm:p-5 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-neutral-900">
+                <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-[#730f1b]">
+                  location_on
+                </span>
+                <span>{t("main.chiangmai")}</span>
               </div>
             </div>
           </div>
@@ -436,7 +489,7 @@ export default function MainSections({
       <section className="py-12 sm:py-20 lg:py-24 bg-white" id="services">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
           <h2 className="text-xl sm:text-3xl md:text-4xl font-bold text-neutral-900 mb-5 sm:mb-10 tracking-tight">
-            Our Services
+            {t("main.servicesTitle")}
           </h2>
 
           <div className="flex flex-col gap-6 sm:gap-10">
@@ -449,7 +502,7 @@ export default function MainSections({
                   ABC Homey
                 </h3>
                 <p className="text-sky-100 text-xs sm:text-base lg:text-lg mb-5 sm:mb-8 leading-relaxed max-w-xl">
-                  Application for smart water meter reading with AI OCR, building automation, and facility orchestration (ระบบจดมิเตอร์น้ำอัจฉริยะและบริหารจัดการสาธารณูปโภค)
+                  {t("main.homeyDesc")}
                 </p>
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                   <button
@@ -457,7 +510,7 @@ export default function MainSections({
                     onClick={onOpenDetails}
                     className="px-4 sm:px-6 py-2 sm:py-2.5 rounded bg-white text-neutral-900 font-semibold text-xs sm:text-sm hover:bg-neutral-100 shadow transition-colors cursor-pointer inline-flex items-center"
                   >
-                    Details
+                    {t("main.moreDetails")}
                   </button>
                   <a
                     className="inline-flex items-center gap-1.5 sm:gap-2 text-white hover:text-sky-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
@@ -469,7 +522,7 @@ export default function MainSections({
                         play_arrow
                       </span>
                     </span>
-                    <span>Watch the Video</span>
+                    <span>{t("main.watchVideo")}</span>
                   </a>
                 </div>
               </div>
@@ -516,22 +569,19 @@ export default function MainSections({
           <div className="flex items-center justify-between gap-2 mb-6 sm:mb-10">
             <div className="flex items-center gap-2 sm:gap-3">
               <h2 className="text-xl sm:text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight whitespace-nowrap">
-                News &amp; Updates
+                {t("main.latestNews")}
               </h2>
-              <span className="hidden sm:inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#730f1b]/15 text-[#730f1b]">
-                ข่าวของบริษัท &amp; ABC Homey
-              </span>
             </div>
             <a
               className="px-3.5 sm:px-5 py-1.5 sm:py-2 rounded bg-[#730f1b] hover:opacity-90 text-white text-xs sm:text-sm font-semibold transition-all shadow-sm whitespace-nowrap"
               href="#news"
               onClick={(e) => onNavigate(e, "#news", "news")}
             >
-              View All
+              {t("main.viewAll")}
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7">
             {latestNews.map((item, idx) => (
               <HomeNewsCard
                 key={item.id || idx}

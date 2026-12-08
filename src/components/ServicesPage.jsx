@@ -1,6 +1,9 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export default function ServicesPage({ onNavigate, onOpenDetails }) {
+  const { t } = useTranslation();
+
   return (
     <div className="bg-white min-h-screen text-neutral-800">
       {/* Main Services List */}
@@ -19,7 +22,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                 </h2>
 
                 <p className="text-sky-100 text-sm sm:text-base leading-relaxed mb-6">
-                  Application for smart water meter reading with AI OCR, automated billing, and community waterworks management (แอปจดมิเตอร์น้ำประปาด้วย AI ถ่ายภาพ อ่านค่า บันทึกข้อมูล และจัดทำฐานข้อมูลออกบิลครบในแอปเดียว)
+                  {t("services.shortDesc")}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 mb-8">
@@ -28,7 +31,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     onClick={onOpenDetails}
                     className="px-5 py-2.5 rounded-full bg-white text-neutral-900 hover:bg-sky-50 font-bold text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
                   >
-                    Detail
+                    {t("services.moreDetails")}
                   </button>
 
                   <a
@@ -39,7 +42,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     <span className="material-symbols-outlined text-[18px]">
                       play_arrow
                     </span>
-                    <span>Watch the Video</span>
+                    <span>{t("services.watchVideo")}</span>
                   </a>
 
                   <a
@@ -50,7 +53,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     <span className="material-symbols-outlined text-[16px]">
                       auto_awesome
                     </span>
-                    <span>ทดลองใช้</span>
+                    <span>{t("services.tryNow")}</span>
                   </a>
                 </div>
               </div>
@@ -85,7 +88,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                   <span className="material-symbols-outlined text-[18px] text-[#0284c7]">
                     info
                   </span>
-                  <span>เกี่ยวกับบริการ (SERVICE OVERVIEW)</span>
+                  <span>{t("services.aboutService")}</span>
                 </div>
 
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0284c7] mb-3">
@@ -93,7 +96,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                 </h3>
 
                 <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
-                  ระบบจดมิเตอร์น้ำประปาอัจฉริยะด้วย AI สำหรับ อบต. อปท. และคณะกรรมการประปาหมู่บ้าน ถ่ายภาพหน้าปัดมิเตอร์และป้ายรหัส Label เพื่ออ่านตัวเลขอัตโนมัติ ลดขั้นตอนการทำงานจาก 8 ขั้นตอนเหลือเพียงไม่กี่วินาที พร้อมออกใบแจ้งหนี้ PDF และรายงานสรุปบัญชีอัตโนมัติ
+                  {t("services.subtitle")}
                 </p>
 
                 <div className="space-y-3">
@@ -105,10 +108,10 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     </div>
                     <div>
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                        อ่านค่าแม่นยำกว่า 95% (20 วินาที/ครัวเรือน)
+                        {t("services.f1Title")}
                       </div>
                       <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                        ผ่านการเทรนและทดสอบมากกว่า 10,000 ภาพ รองรับทั้งเลขทศนิยม ตัวเลขหมุนไม่เต็มตัว และหน้าปัดมีไอน้ำบัง
+                        {t("services.f1Desc")}
                       </p>
                     </div>
                   </div>
@@ -121,10 +124,10 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     </div>
                     <div>
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                        Mobile Application &amp; Web Dashboard
+                        {t("services.f2Title")}
                       </div>
                       <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                        คนจดมิเตอร์ถ่ายภาพหน้างานผ่านมือถือ เชื่อมต่อฐานข้อมูลส่วนกลางบนเว็บเพื่อตรวจสอบย้อนหลังได้ทันที
+                        {t("services.f2Desc")}
                       </p>
                     </div>
                   </div>
@@ -137,10 +140,10 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     </div>
                     <div>
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                        ออกใบแจ้งหนี้ PDF พร้อมรูปหลักฐาน &amp; QR Code
+                        {t("services.f3Title")}
                       </div>
                       <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                        คำนวณหน่วยน้ำอัตโนมัติ แนบภาพถ่ายมิเตอร์รอบก่อนหน้า-ปัจจุบัน และสแกนจ่ายผ่าน QR Code ได้ทันที
+                        {t("services.f3Desc")}
                       </p>
                     </div>
                   </div>
