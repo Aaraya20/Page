@@ -1,4 +1,8 @@
 import React, { useState, useEffect, useCallback } from "react";
+import {
+  translateArticleToEn,
+  ensureStoredNewsTranslated,
+} from "../lib/translateNews";
 
 const STORAGE_KEY = "the8thfloor_news";
 
@@ -93,6 +97,7 @@ function mapStoredNewsToRow(item) {
     (isHomey ? "ABC Homey" : "ภาพรวมบริษัท (Corporate)");
 
   return {
+    ...item,
     id: item.id || ts,
     code: item.code || `ID: ${String(ts).slice(-3)}`,
     timestampMs: ts,
@@ -194,12 +199,14 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
     image: "",
   });
   const [savedNotice, setSavedNotice] = useState("");
+  const [isSavingEdit, setIsSavingEdit] = useState(false);
 
   const syncArticles = useCallback(() => {
     setArticles(getMergedArticles());
   }, []);
 
   useEffect(() => {
+    ensureStoredNewsTranslated();
     window.addEventListener("the8thfloor_news_updated", syncArticles);
     window.addEventListener("storage", syncArticles);
     return () => {
@@ -251,45 +258,75 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
     reader.readAsDataURL(file);
   };
 
-  const handleSaveEdit = (e) => {
+  const handleSaveEdit = async (e) => {
     e.preventDefault();
-    if (!editingItem || !editForm.title.trim()) return;
+    if (isSavingEdit || !editingItem || !editForm.title.trim()) return;
 
-    const isHomey = editForm.service === "ABC Homey";
-    const now = new Date();
-    const updatedTime = `${String(now.getHours()).padStart(2, "0")}:${String(
-      now.getMinutes()
-    ).padStart(2, "0")} น.`;
+    setIsSavingEdit(true);
 
-    const nextRows = articles.map((row) => {
-      if (row.id !== editingItem.id) return row;
-      return {
-        ...row,
+    try {
+      const isHomey = editForm.service === "ABC Homey";
+      const now = new Date();
+      const updatedTime = `${String(now.getHours()).padStart(2, "0")}:${String(
+        now.getMinutes()
+      ).padStart(2, "0")} น.`;
+
+      const nextContent = editForm.content.trim() || editForm.summary.trim();
+      const contentChanged =
+        nextContent !== String(editingItem.content || "").trim();
+
+      let nextBlocks = editingItem.blocks;
+      if (contentChanged) {
+        const imageBlocks = Array.isArray(editingItem.blocks)
+          ? editingItem.blocks.filter((b) => b.type === "image")
+          : [];
+        const textBlocks = nextContent
+          .split(/\n\s*\n/)
+          .map((chunk, idx) => ({
+            id: `blk-edit-${now.getTime()}-${idx}`,
+            type: "paragraph",
+            text: chunk.trim(),
+          }))
+          .filter((b) => b.text);
+        nextBlocks = [...textBlocks, ...imageBlocks];
+      }
+
+      const draftUpdatedRow = {
+        ...editingItem,
         title: editForm.title.trim(),
-        summary:
-          editForm.summary.trim() || editForm.content.trim().slice(0, 120),
-        content: editForm.content.trim() || editForm.summary.trim(),
-        categoryLabel: editForm.categoryLabel.trim() || row.categoryLabel,
+        summary: editForm.summary.trim() || nextContent.slice(0, 120),
+        content: nextContent,
+        blocks: nextBlocks,
+        category: editForm.categoryLabel.trim() || editingItem.categoryLabel,
+        categoryLabel:
+          editForm.categoryLabel.trim() || editingItem.categoryLabel,
         service: isHomey ? "ABC Homey" : "Corporate",
+        serviceType: isHomey ? "ABC Homey" : "Corporate",
         serviceBadgeText: isHomey
           ? "ABC Homey"
           : "ภาพรวมบริษัท (Corporate)",
-        serviceSubText: isHomey
-          ? "Home Ecosystem"
-          : "The 8th Floor Ltd.",
+        serviceSubText: isHomey ? "Home Ecosystem" : "The 8th Floor Ltd.",
         status: editForm.status,
-        author: editForm.author.trim() || row.author,
-        image: editForm.image.trim() || row.image,
+        author: editForm.author.trim() || editingItem.author,
+        image: editForm.image.trim() || editingItem.image,
         timeLabel: updatedTime,
         timestampMs: Date.now(),
         isFromStorage: true,
       };
-    });
 
-    setArticles(nextRows);
-    persistRowsToStorage(nextRows);
-    setEditingItem(null);
-    showNotice("บันทึกการแก้ไขเนื้อหาข่าวเรียบร้อยแล้ว");
+      const translatedRow = await translateArticleToEn(draftUpdatedRow);
+
+      const nextRows = articles.map((row) =>
+        row.id === editingItem.id ? translatedRow : row
+      );
+
+      setArticles(nextRows);
+      persistRowsToStorage(nextRows);
+      setEditingItem(null);
+      showNotice("บันทึกการแก้ไขและอัปเดตคำแปลภาษาอังกฤษเรียบร้อยแล้ว");
+    } finally {
+      setIsSavingEdit(false);
+    }
   };
 
   const handleDeleteRow = (row) => {
@@ -1313,9 +1350,10 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs cursor-pointer"
+                  disabled={isSavingEdit}
+                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold shadow-xs cursor-pointer"
                 >
-                  บันทึกการแก้ไข
+                  {isSavingEdit ? "กำลังแปลและบันทึก..." : "บันทึกการแก้ไข"}
                 </button>
               </div>
             </form>

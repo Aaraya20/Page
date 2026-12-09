@@ -1,5 +1,9 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  localizeNewsItem,
+  ensureStoredNewsTranslated,
+} from "../lib/translateNews";
 
 const fallbackArticles = [
   {
@@ -67,45 +71,6 @@ function getAllPublishedArticles() {
   );
 }
 
-// สร้างข้อมูลสำหรับ "แสดงผล" ตามภาษา (ไม่แก้ item ต้นฉบับ)
-function localizeArticle(item, t, lang) {
-  if (!item) return item;
-  const isDefault = String(item.id || "").startsWith("default-");
-
-  if (isDefault) {
-    const k = `main.news.${item.id}`;
-    const p1 = t(`${k}.content`, "");
-    const p2 = t(`${k}.content2`, "");
-    return {
-      ...item,
-      title: t(`${k}.title`, item.title),
-      date: t(`${k}.date`, item.date),
-      category: t(`${k}.category`, item.category),
-      author: t("news.defaultAuthor", item.author),
-      content: p1 && p2 ? `${p1}\n\n${p2}` : p1 || item.content,
-      tags: [0, 1, 2].map((i) => t(`${k}.tags.${i}`, item.tags?.[i] || "")).filter(Boolean),
-    };
-  }
-
-  if (lang === "en") {
-    return {
-      ...item,
-      title: item.title_en || item.title,
-      content: item.content_en || item.content,
-      category: item.category_en || item.category,
-      blocks: Array.isArray(item.blocks)
-        ? item.blocks.map((b) => ({
-            ...b,
-            text: b.text_en || b.text,
-            caption: b.caption_en || b.caption,
-          }))
-        : item.blocks,
-    };
-  }
-
-  return item;
-}
-
 function getContentBlocks(article) {
   if (Array.isArray(article?.blocks) && article.blocks.length > 0) {
     return article.blocks;
@@ -133,16 +98,33 @@ export default function NewsDetailPage({
 }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage === "en" ? "en" : "th";
+  const [refreshTick, setRefreshTick] = useState(0);
 
-  const allArticles = useMemo(() => getAllPublishedArticles(), [article]);
+  useEffect(() => {
+    ensureStoredNewsTranslated();
+    const onUpdated = () => setRefreshTick((n) => n + 1);
+    window.addEventListener("the8thfloor_news_updated", onUpdated);
+    window.addEventListener("storage", onUpdated);
+    return () => {
+      window.removeEventListener("the8thfloor_news_updated", onUpdated);
+      window.removeEventListener("storage", onUpdated);
+    };
+  }, []);
+
+  const allArticles = useMemo(
+    () => getAllPublishedArticles(),
+    [article, refreshTick]
+  );
 
   const rawCurrent = useMemo(() => {
-    if (article) return article;
+    if (article) {
+      return allArticles.find((a) => a.id === article.id) || article;
+    }
     return allArticles[0] || fallbackArticles[0];
   }, [article, allArticles]);
 
   const currentArticle = useMemo(
-    () => localizeArticle(rawCurrent, t, lang),
+    () => localizeNewsItem(rawCurrent, t, lang),
     [rawCurrent, t, lang]
   );
 
@@ -289,7 +271,7 @@ export default function NewsDetailPage({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {relatedArticles.map((rawRel) => {
-              const rel = localizeArticle(rawRel, t, lang);
+              const rel = localizeNewsItem(rawRel, t, lang);
               const relIsHomey = rawRel.serviceType === "ABC Homey";
               const relBadge = relIsHomey ? "bg-[#0ea5e9]" : "bg-[#730f1b]";
               const relLabel = relIsHomey

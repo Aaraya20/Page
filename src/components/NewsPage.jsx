@@ -1,5 +1,9 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  localizeNewsItem,
+  ensureStoredNewsTranslated,
+} from "../lib/translateNews";
 
 const defaultNewsData = [
   {
@@ -75,36 +79,6 @@ function getSortedAllNews() {
   return [...defaultNewsData].sort(
     (a, b) => (b.timestampMs || b.id || 0) - (a.timestampMs || a.id || 0)
   );
-}
-
-// สร้างข้อมูลสำหรับ "แสดงผล" ตามภาษา (ไม่แก้ item ต้นฉบับที่ส่งไปหน้ารายละเอียด)
-function localizeNews(item, t, lang) {
-  const isDefault = String(item.id || "").startsWith("default-");
-
-  if (isDefault) {
-    const k = `main.news.${item.id}`;
-    return {
-      ...item,
-      title: t(`${k}.title`, item.title),
-      content: t(`${k}.content`, item.content),
-      date: t(`${k}.date`, item.date),
-      category: t(`${k}.category`, item.category),
-    };
-  }
-
-  if (lang === "en") {
-    return {
-      ...item,
-      title: item.title_en || item.title,
-      content: item.content_en || item.content,
-      category: item.category_en || item.category,
-      blocks: Array.isArray(item.blocks)
-        ? item.blocks.map((b) => ({ ...b, text: b.text_en || b.text }))
-        : item.blocks,
-    };
-  }
-
-  return item;
 }
 
 // ตัดเนื้อหาข่าวให้ยาวพอดีประมาณ 3 บรรทัด แล้วลงท้ายด้วย ... เสมอ
@@ -186,7 +160,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
-  const view = localizeNews(item, t, lang);
+  const view = localizeNewsItem(item, t, lang);
 
   const isHomey = item.serviceType === "ABC Homey";
   const accentColor = isHomey ? "#0ea5e9" : "#730f1b";
@@ -327,6 +301,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
   }, []);
 
   useEffect(() => {
+    ensureStoredNewsTranslated();
     const timer = setTimeout(() => setHeaderVisible(true), 60);
     window.addEventListener("the8thfloor_news_updated", refreshArticles);
     window.addEventListener("storage", refreshArticles);
