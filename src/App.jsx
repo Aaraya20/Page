@@ -37,7 +37,7 @@ export default function App() {
 
   const navItems = [
     { label: "หน้าแรก", href: "#top", id: "home" },
-    { label: "บริการของเรา", href: "#services", id: "services" },
+    { label: "บริการ", href: "#services", id: "services" },
     { label: "ข่าวสาร", href: "#news", id: "news" },
     { label: "พันธมิตร", href: "#partner", id: "partner" },
     { label: "เกี่ยวกับเรา", href: "#about", id: "about" },
