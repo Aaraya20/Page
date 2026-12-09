@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
 import CompanyLogo from "./CompanyLogo";
 import LanguageSwitch from "./LanguageSwitch";
 
@@ -8,7 +7,6 @@ export default function Navbar({
   activePage = "home",
   onNavigate,
 }) {
-  const { t } = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleItemClick = (e, item) => {
@@ -78,7 +76,7 @@ export default function Navbar({
                       : "text-neutral-200 hover:text-white hover:bg-neutral-800"
                   }`}
                 >
-                  {t(`nav.${item.id}`, item.label)}
+                  {item.label}
                 </a>
               );
             })}
@@ -90,7 +88,7 @@ export default function Navbar({
 
             <button
               type="button"
-              aria-label={t("nav.toggleMenu")}
+              aria-label="เปิดเมนู"
               aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(true)}
               className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-white transition-colors cursor-pointer"
@@ -118,7 +116,7 @@ export default function Navbar({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label={t("nav.menuTitle")}
+        aria-label="เมนูหลัก"
         className={`lg:hidden fixed top-0 right-0 bottom-0 z-[70] w-[80%] max-w-[320px] bg-neutral-950 border-l border-neutral-800 shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
@@ -126,11 +124,11 @@ export default function Navbar({
         {/* หัวแผง: ชื่อเมนู + ปุ่มปิด */}
         <div className="flex items-center justify-between px-4 h-16 border-b border-neutral-800 shrink-0">
           <span className="text-sm font-semibold text-neutral-300">
-            {t("nav.menuTitle")}
+            เมนูหลัก
           </span>
           <button
             type="button"
-            aria-label={t("nav.closeMenu")}
+            aria-label="ปิดเมนู"
             onClick={() => setIsMobileMenuOpen(false)}
             className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-white transition-colors cursor-pointer"
           >
@@ -153,7 +151,7 @@ export default function Navbar({
                     : "text-neutral-200 hover:bg-neutral-800 hover:text-white"
                 }`}
               >
-                {t(`nav.${item.id}`, item.label)}
+                {item.label}
               </a>
             );
           })}

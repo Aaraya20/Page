@@ -1,9 +1,6 @@
 import React from "react";
-import { useTranslation } from "react-i18next";
 
 export default function Footer({ onNavigate }) {
-  const { t } = useTranslation();
-
   const handleNav = (e, href, id) => {
     if (typeof onNavigate === "function") {
       onNavigate(e, href, id);
@@ -27,10 +24,10 @@ export default function Footer({ onNavigate }) {
               className="text-xs sm:text-sm font-semibold"
               style={{ color: "#730f1b" }}
             >
-              {t("hero.company")}
+              บริษัท ดิเอทฟลอร์ จำกัด
             </p>
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-md">
-              {t("footer.tagline")}
+              ผู้พัฒนาเทคโนโลยี AI Image Processing และโซลูชันอัจฉริยะเพื่อการบริหารจัดการสาธารณูปโภคและพลังงาน
             </p>
           </div>
 
@@ -40,7 +37,7 @@ export default function Footer({ onNavigate }) {
               className="text-xs font-extrabold uppercase tracking-widest"
               style={{ color: "#730f1b" }}
             >
-              {t("footer.navigation")}
+              เมนูนำทาง
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm text-neutral-300">
               <li>
@@ -49,7 +46,7 @@ export default function Footer({ onNavigate }) {
                   onClick={(e) => handleNav(e, "#top", "home")}
                   className="hover:text-white transition-colors"
                 >
-                  {t("nav.home")}
+                  หน้าแรก
                 </a>
               </li>
               <li>
@@ -58,7 +55,7 @@ export default function Footer({ onNavigate }) {
                   onClick={(e) => handleNav(e, "#services", "services")}
                   className="hover:text-white transition-colors"
                 >
-                  {t("nav.services")}
+                  บริการของเรา
                 </a>
               </li>
               <li>
@@ -67,7 +64,7 @@ export default function Footer({ onNavigate }) {
                   onClick={(e) => handleNav(e, "#news", "news")}
                   className="hover:text-white transition-colors"
                 >
-                  {t("nav.news")}
+                  ข่าวสาร
                 </a>
               </li>
               <li>
@@ -76,7 +73,7 @@ export default function Footer({ onNavigate }) {
                   onClick={(e) => handleNav(e, "#partner", "partner")}
                   className="hover:text-white transition-colors"
                 >
-                  {t("nav.partner")}
+                  พันธมิตร
                 </a>
               </li>
               <li>
@@ -85,7 +82,7 @@ export default function Footer({ onNavigate }) {
                   onClick={(e) => handleNav(e, "#about", "about")}
                   className="hover:text-white transition-colors"
                 >
-                  {t("nav.about")}
+                  เกี่ยวกับเรา
                 </a>
               </li>
             </ul>
@@ -97,7 +94,7 @@ export default function Footer({ onNavigate }) {
               className="text-xs font-extrabold uppercase tracking-widest"
               style={{ color: "#730f1b" }}
             >
-              {t("footer.contactUs")}
+              ติดต่อเรา
             </h3>
 
             <ul className="space-y-2 text-xs sm:text-sm text-neutral-300">
@@ -193,7 +190,7 @@ export default function Footer({ onNavigate }) {
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center text-center gap-2 text-xs text-neutral-400">
           <div>
             © {new Date().getFullYear()} The 8th Floor Co., Ltd. (
-            {t("hero.company")}). {t("footer.rights")}
+            {"บริษัท ดิเอทฟลอร์ จำกัด"}). {"สงวนลิขสิทธิ์ทั้งหมด"}
           </div>
         </div>
       </div>

@@ -122,7 +122,7 @@ export function LanguageProvider({ children }) {
     }
   }, []);
 
-  // สแกนหน้าเว็บเพื่อแปลข้อความภาษาไทยทั้งหมดเป็นอังกฤษ
+  // สแกนหน้าเว็บเพื่อแปลข้อความภาษาไทยทั้งหมดเป็นอังกฤษ (ใช้ Instant Cache ก่อน แล้วรวบส่วนที่เหลือส่งแปลแบบ Batch)
   const scanAndTranslatePage = useCallback(async () => {
     if (
       typeof document === "undefined" ||
@@ -136,6 +136,7 @@ export function LanguageProvider({ children }) {
     const pendingAttrs = [];
     const batchStrings = new Set();
 
+    // 1) สแกน Text Nodes ทั้งหน้า
     const walker = document.createTreeWalker(
       document.body,
       NodeFilter.SHOW_TEXT,
@@ -154,6 +155,7 @@ export function LanguageProvider({ children }) {
     while ((node = walker.nextNode())) {
       const currentVal = node.nodeValue || "";
 
+      // ถ้า nodeValue ตรงกับคำแปลล่าสุดที่เราเพิ่งใส่ลงไป แปลว่าไม่ได้ถูก React เปลี่ยนค่า -> ข้ามได้เลย
       if (
         node.__lastTranslated !== undefined &&
         currentVal === node.__lastTranslated
@@ -161,6 +163,7 @@ export function LanguageProvider({ children }) {
         continue;
       }
 
+      // React เพิ่งสร้างหรืออัปเดตค่าใหม่ใน Text Node นี้ -> บันทึกต้นฉบับใหม่
       const [leading, core, trailing] = splitWhitespace(currentVal);
       if (!core || !THAI_CHAR_REGEX.test(core)) {
         continue;
@@ -181,6 +184,7 @@ export function LanguageProvider({ children }) {
       }
     }
 
+    // 2) สแกน Attributes (เช่น placeholder ในฟอร์มติดต่อเรา / ฟอร์มฝ่ายกฎหมาย)
     const allElements = document.body.querySelectorAll(
       "[placeholder], [title], [aria-label], [alt]"
     );
@@ -222,12 +226,14 @@ export function LanguageProvider({ children }) {
 
     if (batchStrings.size === 0) return;
 
+    // 3) ส่งแปลประโยคที่ยังไม่อยู่ใน Cache พร้อมกันรวดเดียวแบบ Batch
     const translatedMap = await translateBatchThToEn([...batchStrings]);
 
     if (langRef.current !== "en") return;
 
     for (const item of pendingNodes) {
       if (!item.node.isConnected) continue;
+      // อัปเดตเฉพาะเมื่อ Text Node ยังเป็นข้อความต้นฉบับเดิม
       if (item.node.nodeValue !== item.origVal) continue;
       const enCore = translatedMap.get(item.core);
       if (enCore) {

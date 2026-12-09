@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
 
 function TimelineNode({ item, index, isLeft }) {
   const nodeRef = useRef(null);
@@ -161,48 +160,46 @@ function TimelineNode({ item, index, isLeft }) {
 }
 
 export default function AboutUsPage({ onNavigate }) {
-  const { t } = useTranslation();
-
   const timelineItems = [
     {
-      year: t("about.t1.year"),
-      subtitle: t("about.t1.subtitle"),
-      org: t("about.t1.org"),
+      year: "มากกว่า 20 ปี",
+      subtitle: "ประสบการณ์ในการเป็นที่ปรึกษาด้านการบริหารจัดการพลังงานในโรงงาน",
+      org: "ความเชี่ยวชาญของเรา",
       badge: "ENERGY CONSULTING & MANAGEMENT",
       icon: "bolt",
       accentColor: "#73141f",
       bullets: [
-        t("about.t1.b1"),
-        t("about.t1.b2"),
-        t("about.t1.b3"),
+        "การวิเคราะห์การใช้พลังงาน",
+        "การอนุรักษ์พลังงาน",
+        "การจัดการด้านพลังงาน",
       ],
     },
     {
-      year: t("about.t2.year"),
-      subtitle: t("about.t2.subtitle"),
-      org: t("about.background"),
+      year: "พ.ศ. 2555",
+      subtitle: "ศูนย์วิจัยเทคโนโลยีพลังงานเพื่อสิ่งแวดล้อม (ETE) คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่",
+      org: "ความเป็นมา • จากศูนย์วิจัย สู่สตาร์ทอัป",
       badge: "ETE • CMU ENGINEERING",
       icon: "account_balance",
       accentColor: "#730f1b",
-      bullets: [t("about.t2.b1"), t("about.t2.b2")],
+      bullets: ["เป็นที่ปรึกษาด้านการตรวจวิเคราะห์การใช้พลังงาน", "ให้คำปรึกษาด้านการอนุรักษ์พลังงานและการจัดการพลังงานในอาคารธุรกิจและโรงงานอุตสาหกรรมทั่วประเทศ"],
     },
     {
-      year: t("about.t3.year"),
-      subtitle: t("about.t3.subtitle"),
-      org: t("about.background"),
-      badge: t("about.t3.badge"),
+      year: "พ.ศ. 2565",
+      subtitle: "คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่",
+      org: "ความเป็นมา • จากศูนย์วิจัย สู่สตาร์ทอัป",
+      badge: "บพข. (PMUC) RESEARCH GRANT",
       icon: "memory",
       accentColor: "#0284c7",
-      bullets: [t("about.t3.b1"), t("about.t3.b2")],
+      bullets: ["ได้รับงบประมาณจากหน่วยบริหารและจัดการทุนด้านการเพิ่มความสามารถในการแข่งขันของประเทศ (บพข.) เพื่อดำเนินโครงการแพลตฟอร์มปัญญาประดิษฐ์สำหรับการตรวจวัดค่าและบริหารจัดการพลังงานในสถานประกอบการประเภท SMEs", "มีผลงานวิจัย ABC Gauge Reader Platform"],
     },
     {
-      year: t("about.t4.year"),
-      subtitle: t("about.t4.subtitle"),
-      org: t("about.background"),
+      year: "พฤศจิกายน พ.ศ. 2565",
+      subtitle: "แยกตัวออกมาเป็นบริษัท (Spin-off)",
+      org: "ความเป็นมา • จากศูนย์วิจัย สู่สตาร์ทอัป",
       badge: "THE 8TH FLOOR • ANG KAEW HOLDING",
       icon: "rocket_launch",
       accentColor: "#730f1b",
-      bullets: [t("about.t4.b1"), t("about.t4.b2")],
+      bullets: ["นำผลงานจากโครงการวิจัยไปขยายผลเชิงพาณิชย์ โดยก่อตั้ง บริษัท ดิเอทฟลอร์ จำกัด (THE 8TH FLOOR CO., LTD.)", "ปัจจุบันเป็นบริษัทในเครือโฮลดิ้งของมหาวิทยาลัยเชียงใหม่ (บริษัท อ่างแก้ว โฮลดิ้ง จำกัด)"],
     },
   ];
 
@@ -228,7 +225,7 @@ export default function AboutUsPage({ onNavigate }) {
           <div className="border-b border-neutral-200 pb-6 space-y-2">
             <div className="flex flex-wrap items-baseline gap-3 sm:gap-4">
               <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900">
-                {t("hero.company")}
+                บริษัท ดิเอทฟลอร์ จำกัด
               </h1>
             </div>
           </div>

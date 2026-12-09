@@ -1,9 +1,4 @@
 import React, { useMemo, useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
-import {
-  localizeNewsItem,
-  ensureStoredNewsTranslated,
-} from "../lib/translateNews";
 
 const fallbackArticles = [
   {
@@ -96,12 +91,9 @@ export default function NewsDetailPage({
   onSelectArticle,
   onNavigate,
 }) {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.resolvedLanguage === "en" ? "en" : "th";
   const [refreshTick, setRefreshTick] = useState(0);
 
   useEffect(() => {
-    ensureStoredNewsTranslated();
     const onUpdated = () => setRefreshTick((n) => n + 1);
     window.addEventListener("the8thfloor_news_updated", onUpdated);
     window.addEventListener("storage", onUpdated);
@@ -116,23 +108,18 @@ export default function NewsDetailPage({
     [article, refreshTick]
   );
 
-  const rawCurrent = useMemo(() => {
+  const currentArticle = useMemo(() => {
     if (article) {
       return allArticles.find((a) => a.id === article.id) || article;
     }
     return allArticles[0] || fallbackArticles[0];
   }, [article, allArticles]);
 
-  const currentArticle = useMemo(
-    () => localizeNewsItem(rawCurrent, t, lang),
-    [rawCurrent, t, lang]
-  );
-
   const relatedArticles = useMemo(() => {
     return allArticles
-      .filter((item) => item.id !== rawCurrent?.id)
+      .filter((item) => item.id !== currentArticle?.id)
       .slice(0, 3);
-  }, [allArticles, rawCurrent]);
+  }, [allArticles, currentArticle]);
 
   const blocks = useMemo(
     () => getContentBlocks(currentArticle),
@@ -155,7 +142,7 @@ export default function NewsDetailPage({
             <span className="material-symbols-outlined text-[18px]">
               arrow_back
             </span>
-            <span>{t("news.back")}</span>
+            <span>ย้อนกลับ</span>
           </button>
         </div>
 
@@ -165,8 +152,8 @@ export default function NewsDetailPage({
           </h1>
 
           <div className="text-xs sm:text-sm font-medium text-[#0284c7] mb-7">
-            {t("news.by")}{" "}
-            {currentArticle?.author || t("news.defaultAuthor")} /{" "}
+            {"By"}{" "}
+            {currentArticle?.author || "ศิริพร วัฒนากุล"} /{" "}
             {currentArticle?.date}
           </div>
 
@@ -224,7 +211,7 @@ export default function NewsDetailPage({
               <div className="pt-2">
                 <img
                   src={currentArticle.extraImage}
-                  alt={t("news.extraImageAlt", { title: currentArticle.title })}
+                  alt={`ภาพประกอบ - ${currentArticle.title}`}
                   className="w-full max-h-[520px] object-contain rounded-xl border border-neutral-200 bg-neutral-50 shadow-sm"
                 />
               </div>
@@ -253,7 +240,7 @@ export default function NewsDetailPage({
               }}
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#730f1b] hover:bg-[#8e1b24] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer self-start sm:self-auto"
             >
-              <span>{t("news.contactAbout")}</span>
+              <span>ติดต่อสอบถามเรื่องนี้</span>
               <span className="material-symbols-outlined text-[16px]">
                 arrow_forward
               </span>
@@ -266,17 +253,17 @@ export default function NewsDetailPage({
       {relatedArticles.length > 0 && (
         <section className="max-w-[1040px] mx-auto px-4 sm:px-6 mt-16 pt-12 border-t border-neutral-200/80 space-y-5">
           <h2 className="text-lg sm:text-2xl font-bold text-neutral-900">
-            {t("news.related")}
+            ข่าวสารอื่นๆ ที่น่าสนใจ
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {relatedArticles.map((rawRel) => {
-              const rel = localizeNewsItem(rawRel, t, lang);
+              const rel = rawRel;
               const relIsHomey = rawRel.serviceType === "ABC Homey";
               const relBadge = relIsHomey ? "bg-[#0ea5e9]" : "bg-[#730f1b]";
               const relLabel = relIsHomey
                 ? "ABC Homey"
-                : t("main.news.catCorp");
+                : "ข่าวของบริษัท";
 
               return (
                 <article
@@ -308,7 +295,7 @@ export default function NewsDetailPage({
                       </h3>
                     </div>
                     <div className="mt-3 pt-2 border-t border-neutral-100 text-xs font-semibold text-[#730f1b] flex items-center">
-                      <span>{t("main.readMore")}</span>
+                      <span>อ่านเพิ่มเติม</span>
                       <span className="material-symbols-outlined text-[15px] ml-0.5">
                         chevron_right
                       </span>

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
 
 // Component นับตัวเลขวิ่งอัตโนมัติเมื่อเลื่อนมาเห็น
 function AnimatedNumber({ target, suffix = "", duration = 1400 }) {
@@ -41,7 +40,7 @@ function AnimatedNumber({ target, suffix = "", duration = 1400 }) {
 }
 
 // การ์ดผู้ใช้งานจริงพร้อมเอฟเฟกต์ Reveal + 3D Tilt + Spotlight ตามเมาส์
-function InteractiveUserCard({ user, index, t }) {
+function InteractiveUserCard({ user, index }) {
   const cardRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
@@ -133,7 +132,7 @@ function InteractiveUserCard({ user, index, t }) {
           </span>
           <div>
             <span className="font-bold text-neutral-800">
-              {t("partners.addressLabel")}{" "}
+              {"ที่อยู่:"}{" "}
             </span>
             <span>{user.address}</span>
           </div>
@@ -145,7 +144,7 @@ function InteractiveUserCard({ user, index, t }) {
           </span>
           <div>
             <span className="font-bold text-neutral-800">
-              {t("partners.installedLabel")}{" "}
+              {"จำนวนครัวเรือนที่ติดตั้ง:"}{" "}
             </span>
             <span className="font-bold text-[#0284c7]">{user.households}</span>
           </div>
@@ -156,7 +155,6 @@ function InteractiveUserCard({ user, index, t }) {
 }
 
 export default function PartnerPage({ onNavigate }) {
-  const { t } = useTranslation();
   const [headerVisible, setHeaderVisible] = useState(false);
 
   useEffect(() => {
@@ -168,14 +166,26 @@ export default function PartnerPage({ onNavigate }) {
     {
       appId: "abc-homey",
       appName: "ABC Homey",
-      appSubtitle: t("partners.groups.abcHomey.subtitle"),
+      appSubtitle: "ระบบจดมิเตอร์น้ำประปาอัจฉริยะด้วย AI",
       themeColor: "#0284c7",
       badgeBg: "bg-sky-50 border-sky-200 text-[#0284c7]",
-      users: [0, 1, 2].map((idx) => ({
-        name: t(`partners.groups.abcHomey.users.${idx}.name`),
-        address: t(`partners.groups.abcHomey.users.${idx}.address`),
-        households: t(`partners.groups.abcHomey.users.${idx}.households`),
-      })),
+      users: [
+        {
+          name: "องค์กรปกครองส่วนท้องถิ่น (อบต. / เทศบาล) และกิจการประปาชุมชน",
+          address: "จ.เชียงใหม่ และพื้นที่ภาคเหนือ",
+          households: "กว่า 800 ครัวเรือน",
+        },
+        {
+          name: "คณะกรรมการบริหารจัดการประปาหมู่บ้าน",
+          address: "ต.สุเทพ อ.เมือง จ.เชียงใหม่",
+          households: "300 ครัวเรือน",
+        },
+        {
+          name: "ประปาชุมชนพื้นที่นำร่อง",
+          address: "อ.แม่ริม จ.เชียงใหม่",
+          households: "250 ครัวเรือน",
+        },
+      ],
     },
   ];
 
@@ -220,7 +230,7 @@ export default function PartnerPage({ onNavigate }) {
         >
           <div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-neutral-900">
-              {t("partners.pageTitle")}
+              ผู้ใช้งานจริง
             </h1>
             <div className="h-1 w-16 bg-gradient-to-r from-[#730f1b] to-[#0284c7] rounded-full mt-3" />
           </div>
@@ -229,23 +239,23 @@ export default function PartnerPage({ onNavigate }) {
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <div className="rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/90 px-4 sm:px-6 py-3 shadow-xs">
               <div className="text-[11px] sm:text-xs font-semibold text-slate-500">
-                {t("partners.sitesLabel")}
+                พื้นที่ติดตั้งใช้งานจริง
               </div>
               <div className="text-xl sm:text-2xl font-black text-[#0284c7] mt-0.5">
                 <AnimatedNumber
                   target={3}
-                  suffix={t("partners.sitesSuffix")}
+                  suffix={" พื้นที่หลัก"}
                 />
               </div>
             </div>
             <div className="rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/90 px-4 sm:px-6 py-3 shadow-xs">
               <div className="text-[11px] sm:text-xs font-semibold text-slate-500">
-                {t("partners.householdsLabel")}
+                จำนวนครัวเรือนรวม
               </div>
               <div className="text-xl sm:text-2xl font-black text-[#730f1b] mt-0.5">
                 <AnimatedNumber
                   target={2570}
-                  suffix={t("partners.householdsSuffix")}
+                  suffix={"+ ครัวเรือน"}
                 />
               </div>
             </div>
@@ -279,9 +289,7 @@ export default function PartnerPage({ onNavigate }) {
                       <span
                         className={`px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${group.badgeBg}`}
                       >
-                        {t("partners.locationsCount", {
-                          count: group.users.length,
-                        })}
+                        {`${group.users.length} แห่ง`}
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -296,7 +304,7 @@ export default function PartnerPage({ onNavigate }) {
                     onClick={(e) => onNavigate(e, "#services", "services")}
                     className="group/btn self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-50 hover:bg-[#0284c7] border border-sky-200 hover:border-[#0284c7] text-[#0284c7] hover:text-white text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer shadow-2xs"
                   >
-                    <span>{t("partners.viewAppDetails")}</span>
+                    <span>ดูรายละเอียดแอป</span>
                     <span className="material-symbols-outlined text-[16px] transition-transform duration-300 group-hover/btn:translate-x-1">
                       arrow_forward
                     </span>
@@ -311,7 +319,6 @@ export default function PartnerPage({ onNavigate }) {
                     key={idx}
                     user={user}
                     index={idx}
-                    t={t}
                   />
                 ))}
               </div>

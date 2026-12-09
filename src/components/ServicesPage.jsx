@@ -1,9 +1,6 @@
 import React from "react";
-import { useTranslation } from "react-i18next";
 
 export default function ServicesPage({ onNavigate, onOpenDetails }) {
-  const { t } = useTranslation();
-
   return (
     <div className="bg-white min-h-screen text-neutral-800">
       {/* Main Services List */}
@@ -22,7 +19,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                 </h2>
 
                 <p className="text-sky-100 text-sm sm:text-base leading-relaxed mb-6">
-                  {t("services.shortDesc")}
+                  แอปจดมิเตอร์น้ำประปาด้วย AI ถ่ายภาพ อ่านค่า บันทึกข้อมูล และจัดทำฐานข้อมูลออกบิลครบในแอปเดียว
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 mb-8">
@@ -31,7 +28,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     onClick={onOpenDetails}
                     className="px-5 py-2.5 rounded-full bg-white text-neutral-900 hover:bg-sky-50 font-bold text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
                   >
-                    {t("services.moreDetails")}
+                    รายละเอียดเพิ่มเติม
                   </button>
 
                   <a
@@ -42,7 +39,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     <span className="material-symbols-outlined text-[18px]">
                       play_arrow
                     </span>
-                    <span>{t("services.watchVideo")}</span>
+                    <span>ดูวิดีโอ</span>
                   </a>
 
                   <a
@@ -53,7 +50,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     <span className="material-symbols-outlined text-[16px]">
                       auto_awesome
                     </span>
-                    <span>{t("services.tryNow")}</span>
+                    <span>ทดลองใช้</span>
                   </a>
                 </div>
               </div>
@@ -88,7 +85,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                   <span className="material-symbols-outlined text-[18px] text-[#0284c7]">
                     info
                   </span>
-                  <span>{t("services.aboutService")}</span>
+                  <span>เกี่ยวกับบริการ</span>
                 </div>
 
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0284c7] mb-3">
@@ -96,7 +93,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                 </h3>
 
                 <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
-                  {t("services.subtitle")}
+                  ระบบจดมิเตอร์น้ำประปาอัจฉริยะด้วย AI
                 </p>
 
                 <div className="space-y-3">
@@ -108,10 +105,10 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     </div>
                     <div>
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                        {t("services.f1Title")}
+                        อ่านค่าแม่นยำกว่า 95% (20 วินาที/ครัวเรือน)
                       </div>
                       <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                        {t("services.f1Desc")}
+                        ผ่านการเทรนและทดสอบมากกว่า 10,000 ภาพ
                       </p>
                     </div>
                   </div>
@@ -124,10 +121,10 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     </div>
                     <div>
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                        {t("services.f2Title")}
+                        ใช้งานง่ายผ่านโทรศัพท์ (Android/iOS)
                       </div>
                       <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                        {t("services.f2Desc")}
+                        คนจดมิเตอร์ถ่ายภาพหน้างานผ่านมือถือ
                       </p>
                     </div>
                   </div>
@@ -140,10 +137,10 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     </div>
                     <div>
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                        {t("services.f3Title")}
+                        ออกใบแจ้งหนี้พร้อมรูปหลักฐาน & QR Code
                       </div>
                       <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                        {t("services.f3Desc")}
+                        คำนวณหน่วยน้ำอัตโนมัติ แนบภาพถ่ายมิเตอร์รอบก่อนหน้า-ปัจจุบัน และสแกนจ่ายผ่าน QR Code ได้ทันที
                       </p>
                     </div>
                   </div>

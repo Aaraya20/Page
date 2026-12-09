@@ -1,8 +1,4 @@
 import React, { useState, useEffect, useCallback } from "react";
-import {
-  translateArticleToEn,
-  ensureStoredNewsTranslated,
-} from "../lib/translateNews";
 
 const STORAGE_KEY = "the8thfloor_news";
 
@@ -199,14 +195,12 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
     image: "",
   });
   const [savedNotice, setSavedNotice] = useState("");
-  const [isSavingEdit, setIsSavingEdit] = useState(false);
 
   const syncArticles = useCallback(() => {
     setArticles(getMergedArticles());
   }, []);
 
   useEffect(() => {
-    ensureStoredNewsTranslated();
     window.addEventListener("the8thfloor_news_updated", syncArticles);
     window.addEventListener("storage", syncArticles);
     return () => {
@@ -258,75 +252,65 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
     reader.readAsDataURL(file);
   };
 
-  const handleSaveEdit = async (e) => {
+  const handleSaveEdit = (e) => {
     e.preventDefault();
-    if (isSavingEdit || !editingItem || !editForm.title.trim()) return;
+    if (!editingItem || !editForm.title.trim()) return;
 
-    setIsSavingEdit(true);
+    const isHomey = editForm.service === "ABC Homey";
+    const now = new Date();
+    const updatedTime = `${String(now.getHours()).padStart(2, "0")}:${String(
+      now.getMinutes()
+    ).padStart(2, "0")} น.`;
 
-    try {
-      const isHomey = editForm.service === "ABC Homey";
-      const now = new Date();
-      const updatedTime = `${String(now.getHours()).padStart(2, "0")}:${String(
-        now.getMinutes()
-      ).padStart(2, "0")} น.`;
+    const nextContent = editForm.content.trim() || editForm.summary.trim();
+    const contentChanged =
+      nextContent !== String(editingItem.content || "").trim();
 
-      const nextContent = editForm.content.trim() || editForm.summary.trim();
-      const contentChanged =
-        nextContent !== String(editingItem.content || "").trim();
-
-      let nextBlocks = editingItem.blocks;
-      if (contentChanged) {
-        const imageBlocks = Array.isArray(editingItem.blocks)
-          ? editingItem.blocks.filter((b) => b.type === "image")
-          : [];
-        const textBlocks = nextContent
-          .split(/\n\s*\n/)
-          .map((chunk, idx) => ({
-            id: `blk-edit-${now.getTime()}-${idx}`,
-            type: "paragraph",
-            text: chunk.trim(),
-          }))
-          .filter((b) => b.text);
-        nextBlocks = [...textBlocks, ...imageBlocks];
-      }
-
-      const draftUpdatedRow = {
-        ...editingItem,
-        title: editForm.title.trim(),
-        summary: editForm.summary.trim() || nextContent.slice(0, 120),
-        content: nextContent,
-        blocks: nextBlocks,
-        category: editForm.categoryLabel.trim() || editingItem.categoryLabel,
-        categoryLabel:
-          editForm.categoryLabel.trim() || editingItem.categoryLabel,
-        service: isHomey ? "ABC Homey" : "Corporate",
-        serviceType: isHomey ? "ABC Homey" : "Corporate",
-        serviceBadgeText: isHomey
-          ? "ABC Homey"
-          : "ภาพรวมบริษัท (Corporate)",
-        serviceSubText: isHomey ? "Home Ecosystem" : "The 8th Floor Ltd.",
-        status: editForm.status,
-        author: editForm.author.trim() || editingItem.author,
-        image: editForm.image.trim() || editingItem.image,
-        timeLabel: updatedTime,
-        timestampMs: Date.now(),
-        isFromStorage: true,
-      };
-
-      const translatedRow = await translateArticleToEn(draftUpdatedRow);
-
-      const nextRows = articles.map((row) =>
-        row.id === editingItem.id ? translatedRow : row
-      );
-
-      setArticles(nextRows);
-      persistRowsToStorage(nextRows);
-      setEditingItem(null);
-      showNotice("บันทึกการแก้ไขและอัปเดตคำแปลภาษาอังกฤษเรียบร้อยแล้ว");
-    } finally {
-      setIsSavingEdit(false);
+    let nextBlocks = editingItem.blocks;
+    if (contentChanged) {
+      const imageBlocks = Array.isArray(editingItem.blocks)
+        ? editingItem.blocks.filter((b) => b.type === "image")
+        : [];
+      const textBlocks = nextContent
+        .split(/\n\s*\n/)
+        .map((chunk, idx) => ({
+          id: `blk-edit-${now.getTime()}-${idx}`,
+          type: "paragraph",
+          text: chunk.trim(),
+        }))
+        .filter((b) => b.text);
+      nextBlocks = [...textBlocks, ...imageBlocks];
     }
+
+    const updatedRow = {
+      ...editingItem,
+      title: editForm.title.trim(),
+      summary: editForm.summary.trim() || nextContent.slice(0, 120),
+      content: nextContent,
+      blocks: nextBlocks,
+      category: editForm.categoryLabel.trim() || editingItem.categoryLabel,
+      categoryLabel:
+        editForm.categoryLabel.trim() || editingItem.categoryLabel,
+      service: isHomey ? "ABC Homey" : "Corporate",
+      serviceType: isHomey ? "ABC Homey" : "Corporate",
+      serviceBadgeText: isHomey ? "ABC Homey" : "ภาพรวมบริษัท (Corporate)",
+      serviceSubText: isHomey ? "Home Ecosystem" : "The 8th Floor Ltd.",
+      status: editForm.status,
+      author: editForm.author.trim() || editingItem.author,
+      image: editForm.image.trim() || editingItem.image,
+      timeLabel: updatedTime,
+      timestampMs: Date.now(),
+      isFromStorage: true,
+    };
+
+    const nextRows = articles.map((row) =>
+      row.id === editingItem.id ? updatedRow : row
+    );
+
+    setArticles(nextRows);
+    persistRowsToStorage(nextRows);
+    setEditingItem(null);
+    showNotice("บันทึกการแก้ไขเนื้อหาข่าวเรียบร้อยแล้ว");
   };
 
   const handleDeleteRow = (row) => {
@@ -1350,10 +1334,9 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
                 </button>
                 <button
                   type="submit"
-                  disabled={isSavingEdit}
-                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold shadow-xs cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs cursor-pointer"
                 >
-                  {isSavingEdit ? "กำลังแปลและบันทึก..." : "บันทึกการแก้ไข"}
+                  บันทึกการแก้ไข
                 </button>
               </div>
             </form>

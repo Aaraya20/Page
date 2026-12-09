@@ -1,9 +1,6 @@
 import React, { useState } from "react";
-import { useTranslation } from "react-i18next";
 
 export default function ContactUsPage() {
-  const { t } = useTranslation();
-
   const [formData, setFormData] = useState({
     name: "",
     organization: "",
@@ -17,8 +14,8 @@ export default function ContactUsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const plusCode = "QXW3+758";
-  const officeAddress = t("contact.officeAddress");
-  const locationLabel = `${plusCode} ${t("contact.locationArea")}`;
+  const officeAddress = "ตำบลสุเทพ อำเภอเมืองเชียงใหม่ จังหวัดเชียงใหม่ 50200";
+  const locationLabel = `${plusCode} ${"ตำบลสุเทพ อำเภอเมืองเชียงใหม่ จังหวัดเชียงใหม่"}`;
   const mapEmbedUrl =
     "https://maps.google.com/maps?q=QXW3%2B758%20%E0%B8%95%E0%B8%B3%E0%B8%9A%E0%B8%A5%E0%B8%AA%E0%B8%B8%E0%B9%80%E0%B8%97%E0%B8%9E%20%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88&t=&z=17&ie=UTF8&iwloc=B&output=embed";
   const googleMapsUrl =
@@ -74,7 +71,7 @@ export default function ContactUsPage() {
       phone: formData.phone.trim(),
       topic: topicLabels[formData.subject] || "ติดต่อสอบถามทั่วไป",
       message: formData.message.trim(),
-      address: formData.address.trim() || t("contact.officeAddressTh"),
+      address: formData.address.trim() || "ตำบลสุเทพ อำเภอเมืองเชียงใหม่ จังหวัดเชียงใหม่ 50200",
       status: "รอติดต่อกลับ",
     };
 
@@ -114,10 +111,10 @@ export default function ContactUsPage() {
               <div className="flex flex-col gap-6 sm:gap-7">
                 <div className="border-b border-[#e0bfbf]/20 pb-3.5 sm:pb-4">
                   <h2 className="text-xl sm:text-2xl font-bold text-[#0b1c30] tracking-tight">
-                    {t("contact.infoTitle")}
+                    ข้อมูลการติดต่อ
                   </h2>
                   <p className="text-xs sm:text-sm text-[#565e74] mt-1 font-normal">
-                    {t("contact.infoDesc")}
+                    ติดต่อสอบถามข้อมูลเพิ่มเติม นัดหมายสาธิตระบบ หรือขอใบเสนอราคาได้ผ่านช่องทางด้านล่าง
                   </p>
                 </div>
 
@@ -133,7 +130,7 @@ export default function ContactUsPage() {
                   </div>
                   <div className="flex flex-col">
                     <h3 className="text-base sm:text-lg font-bold text-[#0b1c30]">
-                      {t("contact.email")}
+                      อีเมล
                     </h3>
                     <a
                       className="text-sm sm:text-base text-[#565e74] hover:text-[#570013] mt-0.5 transition-colors font-normal break-all"
@@ -157,7 +154,7 @@ export default function ContactUsPage() {
                   </div>
                   <div className="flex flex-col">
                     <h3 className="text-base sm:text-lg font-bold text-[#0b1c30]">
-                      {t("contact.phone")}
+                      โทรศัพท์
                     </h3>
                     <a
                       className="text-sm sm:text-base text-[#565e74] hover:text-[#570013] mt-0.5 transition-colors font-normal"
@@ -180,10 +177,10 @@ export default function ContactUsPage() {
                   </div>
                   <div className="flex flex-col">
                     <h3 className="text-base sm:text-lg font-bold text-[#0b1c30]">
-                      {t("contact.location")}
+                      ที่ตั้งสำนักงาน
                     </h3>
                     <p className="text-xs sm:text-base text-[#565e74] mt-0.5 leading-relaxed font-normal">
-                      {t("contact.companyName")}
+                      บริษัท ดิเอทฟลอร์ จำกัด (สำนักงานใหญ่)
                       <br />
                       {officeAddress}
                       <br />
@@ -203,7 +200,7 @@ export default function ContactUsPage() {
                   </div>
                   <div className="flex flex-col w-full">
                     <h3 className="text-base sm:text-lg font-bold text-[#0b1c30]">
-                      {t("contact.socials")}
+                      ช่องทางโซเชียลมีเดีย
                     </h3>
                     <div className="mt-2 space-y-2 text-xs sm:text-sm text-[#565e74]">
                       <a
@@ -268,10 +265,10 @@ export default function ContactUsPage() {
             <div className="lg:col-span-7 bg-white rounded-xl shadow-sm p-5 sm:p-8 border border-[#e0bfbf]/30 flex flex-col justify-between">
               <div className="mb-5 sm:mb-6 border-b border-[#e0bfbf]/20 pb-3.5 sm:pb-4">
                 <h2 className="text-xl sm:text-2xl font-bold text-[#0b1c30] tracking-tight">
-                  {t("contact.formTitle")}
+                  ส่งข้อความติดต่อเรา
                 </h2>
                 <p className="text-xs sm:text-sm text-[#565e74] mt-1 font-normal">
-                  {t("contact.formDesc")}
+                  กรอกรายละเอียดด้านล่าง ทีมงานของเราจะติดต่อกลับโดยเร็วที่สุด
                 </p>
               </div>
 
@@ -282,7 +279,7 @@ export default function ContactUsPage() {
                       className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#0b1c30] mb-1.5 sm:mb-2"
                       htmlFor="name"
                     >
-                      {t("contact.name")} <span className="text-[#800020]">*</span>
+                      ชื่อ - นามสกุล <span className="text-[#800020]">*</span>
                     </label>
                     <input
                       id="name"
@@ -290,7 +287,7 @@ export default function ContactUsPage() {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder={t("contact.namePh")}
+                      placeholder={"กรอกชื่อ-นามสกุลของคุณ"}
                       className="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 bg-[#f8f9ff] border border-[#e0bfbf]/50 rounded-lg text-xs sm:text-sm text-[#0b1c30] focus:outline-none focus:border-[#800020] transition-colors"
                     />
                   </div>
@@ -299,14 +296,14 @@ export default function ContactUsPage() {
                       className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#0b1c30] mb-1.5 sm:mb-2"
                       htmlFor="organization"
                     >
-                      {t("contact.organization")}
+                      หน่วยงาน / บริษัท / อปท.
                     </label>
                     <input
                       id="organization"
                       type="text"
                       value={formData.organization}
                       onChange={handleChange}
-                      placeholder={t("contact.organizationPh")}
+                      placeholder={"ระบุชื่อหน่วยงานหรือองค์กร"}
                       className="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 bg-[#f8f9ff] border border-[#e0bfbf]/50 rounded-lg text-xs sm:text-sm text-[#0b1c30] focus:outline-none focus:border-[#800020] transition-colors"
                     />
                   </div>
@@ -318,7 +315,7 @@ export default function ContactUsPage() {
                       className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#0b1c30] mb-1.5 sm:mb-2"
                       htmlFor="email"
                     >
-                      {t("contact.emailLabel")}{" "}
+                      {"อีเมล"}{" "}
                       <span className="text-[#800020]">*</span>
                     </label>
                     <input
@@ -336,7 +333,7 @@ export default function ContactUsPage() {
                       className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#0b1c30] mb-1.5 sm:mb-2"
                       htmlFor="phone"
                     >
-                      {t("contact.phoneLabel")}{" "}
+                      {"เบอร์โทรศัพท์"}{" "}
                       <span className="text-[#800020]">*</span>
                     </label>
                     <input
@@ -356,14 +353,14 @@ export default function ContactUsPage() {
                     className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#0b1c30] mb-1.5 sm:mb-2"
                     htmlFor="address"
                   >
-                    {t("contact.addressLabel")}
+                    ที่อยู่ / พื้นที่ตั้งโครงการ
                   </label>
                   <input
                     id="address"
                     type="text"
                     value={formData.address}
                     onChange={handleChange}
-                    placeholder={t("contact.addressPh")}
+                    placeholder={"ระบุตำบล อำเภอ จังหวัด หรือที่อยู่ติดต่อ"}
                     className="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 bg-[#f8f9ff] border border-[#e0bfbf]/50 rounded-lg text-xs sm:text-sm text-[#0b1c30] focus:outline-none focus:border-[#800020] transition-colors"
                   />
                 </div>
@@ -373,7 +370,7 @@ export default function ContactUsPage() {
                     className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#0b1c30] mb-1.5 sm:mb-2"
                     htmlFor="subject"
                   >
-                    {t("contact.subjectLabel")}{" "}
+                    {"หัวข้อที่ต้องการติดต่อ"}{" "}
                     <span className="text-[#800020]">*</span>
                   </label>
                   <div className="relative">
@@ -385,19 +382,19 @@ export default function ContactUsPage() {
                       className="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 bg-[#f8f9ff] border border-[#e0bfbf]/50 rounded-lg text-xs sm:text-sm text-[#0b1c30] focus:outline-none focus:border-[#800020] transition-colors appearance-none cursor-pointer pr-10"
                     >
                       <option disabled value="">
-                        {t("contact.subjectPlaceholder")}
+                        -- เลือกหัวข้อที่ต้องการติดต่อ --
                       </option>
-                      <option value="iot_ai">{t("contact.topics.iot_ai")}</option>
+                      <option value="iot_ai">ปรึกษาโซลูชัน IoT & AI</option>
                       <option value="abc_homey">
-                        {t("contact.topics.abc_homey")}
+                        สอบถามบริการ ABC Homey
                       </option>
                       <option value="quotation">
-                        {t("contact.topics.quotation")}
+                        ขอใบเสนอราคา (Request Quotation)
                       </option>
                       <option value="partnership">
-                        {t("contact.topics.partnership")}
+                        ติดต่อฝ่ายธุรกิจ / พันธมิตร
                       </option>
-                      <option value="other">{t("contact.topics.other")}</option>
+                      <option value="other">อื่นๆ</option>
                     </select>
                     <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#565e74]">
                       <span className="material-symbols-outlined text-[18px] sm:text-[20px]">
@@ -412,7 +409,7 @@ export default function ContactUsPage() {
                     className="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#0b1c30] mb-1.5 sm:mb-2"
                     htmlFor="message"
                   >
-                    {t("contact.messageLabel")}{" "}
+                    {"รายละเอียดเพิ่มเติม"}{" "}
                     <span className="text-[#800020]">*</span>
                   </label>
                   <textarea
@@ -421,20 +418,20 @@ export default function ContactUsPage() {
                     rows="4"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder={t("contact.messagePh")}
+                    placeholder={"ระบุรายละเอียดความต้องการ จำนวนมิเตอร์ หรือคำถามเพิ่มเติม..."}
                     className="w-full px-3.5 sm:px-4 py-2 sm:py-2.5 bg-[#f8f9ff] border border-[#e0bfbf]/50 rounded-lg text-xs sm:text-sm text-[#0b1c30] focus:outline-none focus:border-[#800020] transition-colors resize-none"
                   />
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                   <p className="text-[11px] sm:text-xs text-[#565e74]">
-                    {t("contact.privacyNote")}
+                    ข้อมูลของท่านจะถูกเก็บรักษาเป็นความลับตามนโยบายความเป็นส่วนตัวของบริษัท
                   </p>
                   <button
                     type="submit"
                     className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-[#800020] hover:bg-[#8e1b24] text-white font-medium text-xs sm:text-sm transition-all duration-200 shadow-sm hover:shadow active:scale-95 cursor-pointer"
                   >
-                    <span>{t("contact.send")}</span>
+                    <span>ส่งข้อความ</span>
                     <span className="material-symbols-outlined text-[16px] sm:text-[18px]">
                       send
                     </span>
@@ -460,7 +457,7 @@ export default function ContactUsPage() {
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[#800020] hover:text-[#8e1b24] transition-colors shrink-0"
               >
                 <span>
-                  {t("contact.openMaps")} ({plusCode})
+                  {"เปิดใน Google Maps"} ({plusCode})
                 </span>
                 <span className="material-symbols-outlined text-[16px]">
                   open_in_new
@@ -470,7 +467,7 @@ export default function ContactUsPage() {
 
             <div className="relative w-full h-[300px] sm:h-[440px] lg:h-[520px] bg-[#f8f9ff]">
               <iframe
-                title={t("contact.mapTitle", { label: locationLabel })}
+                title={`แผนที่ตั้ง ${locationLabel}`}
                 src={mapEmbedUrl}
                 className="w-full h-full border-0"
                 loading="lazy"
@@ -497,17 +494,17 @@ export default function ContactUsPage() {
               </span>
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-[#0b1c30] mb-2">
-              {t("contact.successTitle")}
+              ส่งข้อความเรียบร้อยแล้ว!
             </h3>
             <p className="text-xs sm:text-sm text-[#565e74] mb-5 sm:mb-6 leading-relaxed">
-              {t("contact.successDesc")}
+              ขอบคุณที่ติดต่อ บริษัท ดิเอทฟลอร์ จำกัด ทีมงานได้รับข้อมูลของท่านแล้วและจะติดต่อกลับโดยเร็วที่สุด
             </p>
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
               className="w-full px-5 py-2.5 rounded-lg bg-[#800020] hover:bg-[#8e1b24] text-white font-medium text-xs sm:text-sm transition-colors shadow-sm cursor-pointer"
             >
-              {t("contact.close")}
+              ปิดหน้าต่าง
             </button>
           </div>
         </div>

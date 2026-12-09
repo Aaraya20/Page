@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { translateArticleToEn } from "../lib/translateNews";
 
 export default function AddNewsTab({
   adminUser = "ศิริพร วัฒนากุล",
@@ -15,7 +14,6 @@ export default function AddNewsTab({
   ]);
   const [statusLabel, setStatusLabel] = useState("ฉบับร่าง");
   const [toastMessage, setToastMessage] = useState("");
-  const [isSaving, setIsSaving] = useState(false);
 
   const handleFileToDataUrl = (file, callback) => {
     if (!file) return;
@@ -76,9 +74,7 @@ export default function AddNewsTab({
     return `${day} ${month} ${yearBE}`;
   };
 
-  const handleSaveNews = async (targetStatus) => {
-    if (isSaving) return;
-
+  const handleSaveNews = (targetStatus) => {
     if (!title.trim()) {
       setToastMessage("กรุณากรอกชื่อข่าวสารก่อนบันทึก");
       setTimeout(() => setToastMessage(""), 3000);
@@ -95,75 +91,66 @@ export default function AddNewsTab({
       return;
     }
 
-    setIsSaving(true);
+    const plainContent = validBlocks
+      .filter((b) => b.type !== "image")
+      .map((b) => b.text.trim())
+      .join("\n\n");
+
+    const now = new Date();
+    const isHomey = serviceType === "ABC Homey";
+
+    const newArticle = {
+      id: `news-${now.getTime()}`,
+      date: formatThaiDate(now),
+      timestampMs: now.getTime(),
+      status: targetStatus, // "draft" หรือ "published"
+      category: isHomey ? "ข่าวของ ABC Homey" : "ข่าวของบริษัท",
+      serviceType,
+      badgeColor: isHomey ? "bg-[#0ea5e9]" : "bg-[#730f1b]",
+      author: author.trim() || adminUser,
+      tags: isHomey
+        ? ["ABC Homey", "Smart Water"]
+        : ["The 8th Floor", "ข่าวประชาสัมพันธ์"],
+      title: title.trim(),
+      content: plainContent,
+      blocks: validBlocks,
+      image:
+        coverImage.trim() ||
+        (isHomey
+          ? "https://lh3.googleusercontent.com/aida/ALJJyrCbnTpg9Fp9vea74GvNzq7iWySA0WIpCWWQf4-HahQCSjJhfDvGr-TIAJdDkWksmxlZqFvQJWq_jTYITXwOBRUHAYyEOVCHoRQGyXbvj8jyYbUT2r-p_4mMsjkHQsCTEuNA6UvkBvSj5ct_aDjRoozw6i0jWWIpcFFB24cjE73Nywv3c2gjNsNrt5SZEGy38N9yf5QnKcPcQtb4WFuqlKKlHP9wvuaeCxz1WupbkAiG"
+          : "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"),
+    };
 
     try {
-      const plainContent = validBlocks
-        .filter((b) => b.type !== "image")
-        .map((b) => b.text.trim())
-        .join("\n\n");
-
-      const now = new Date();
-      const isHomey = serviceType === "ABC Homey";
-
-      const baseArticle = {
-        id: `news-${now.getTime()}`,
-        date: formatThaiDate(now),
-        timestampMs: now.getTime(),
-        status: targetStatus, // "draft" หรือ "published"
-        category: isHomey ? "ข่าวของ ABC Homey" : "ข่าวของบริษัท",
-        serviceType,
-        badgeColor: isHomey ? "bg-[#0ea5e9]" : "bg-[#730f1b]",
-        author: author.trim() || adminUser,
-        tags: isHomey
-          ? ["ABC Homey", "Smart Water"]
-          : ["The 8th Floor", "ข่าวประชาสัมพันธ์"],
-        title: title.trim(),
-        content: plainContent,
-        blocks: validBlocks,
-        image:
-          coverImage.trim() ||
-          (isHomey
-            ? "https://lh3.googleusercontent.com/aida/ALJJyrCbnTpg9Fp9vea74GvNzq7iWySA0WIpCWWQf4-HahQCSjJhfDvGr-TIAJdDkWksmxlZqFvQJWq_jTYITXwOBRUHAYyEOVCHoRQGyXbvj8jyYbUT2r-p_4mMsjkHQsCTEuNA6UvkBvSj5ct_aDjRoozw6i0jWWIpcFFB24cjE73Nywv3c2gjNsNrt5SZEGy38N9yf5QnKcPcQtb4WFuqlKKlHP9wvuaeCxz1WupbkAiG"
-            : "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"),
-      };
-
-      // แปลเป็นภาษาอังกฤษอัตโนมัติเบื้องหลังพร้อมล็อกคำศัพท์บริษัท
-      const newArticle = await translateArticleToEn(baseArticle);
-
-      try {
-        const existingRaw = localStorage.getItem("the8thfloor_news");
-        const existing = existingRaw ? JSON.parse(existingRaw) : [];
-        localStorage.setItem(
-          "the8thfloor_news",
-          JSON.stringify([newArticle, ...existing])
-        );
-        window.dispatchEvent(new Event("the8thfloor_news_updated"));
-      } catch (err) {
-        console.error("Failed to save news:", err);
-      }
-
-      if (targetStatus === "published") {
-        setStatusLabel("เผยแพร่แล้ว");
-        setToastMessage("เผยแพร่ข่าวสาร (ไทย + อังกฤษ) เรียบร้อยแล้ว");
-        setTitle("");
-        setCoverImage("");
-        setBlocks([{ id: `blk-${Date.now()}`, type: "paragraph", text: "" }]);
-      } else {
-        setStatusLabel("ฉบับร่าง");
-        setToastMessage("บันทึกฉบับร่าง (ไทย + อังกฤษ) เรียบร้อยแล้ว");
-      }
-
-      setTimeout(() => {
-        setToastMessage("");
-        if (targetStatus === "published") setStatusLabel("ฉบับร่าง");
-      }, 3000);
-
-      if (typeof onNewsPublished === "function") onNewsPublished(newArticle);
-      if (typeof onSaved === "function") onSaved(newArticle);
-    } finally {
-      setIsSaving(false);
+      const existingRaw = localStorage.getItem("the8thfloor_news");
+      const existing = existingRaw ? JSON.parse(existingRaw) : [];
+      localStorage.setItem(
+        "the8thfloor_news",
+        JSON.stringify([newArticle, ...existing])
+      );
+      window.dispatchEvent(new Event("the8thfloor_news_updated"));
+    } catch (err) {
+      console.error("Failed to save news:", err);
     }
+
+    if (targetStatus === "published") {
+      setStatusLabel("เผยแพร่แล้ว");
+      setToastMessage("เผยแพร่ข่าวสารเรียบร้อยแล้ว");
+      setTitle("");
+      setCoverImage("");
+      setBlocks([{ id: `blk-${Date.now()}`, type: "paragraph", text: "" }]);
+    } else {
+      setStatusLabel("ฉบับร่าง");
+      setToastMessage("บันทึกฉบับร่างเรียบร้อยแล้ว");
+    }
+
+    setTimeout(() => {
+      setToastMessage("");
+      if (targetStatus === "published") setStatusLabel("ฉบับร่าง");
+    }, 3000);
+
+    if (typeof onNewsPublished === "function") onNewsPublished(newArticle);
+    if (typeof onSaved === "function") onSaved(newArticle);
   };
 
   return (
@@ -197,27 +184,25 @@ export default function AddNewsTab({
         <div className="flex flex-wrap items-center gap-2.5 pt-1">
           <button
             type="button"
-            disabled={isSaving}
             onClick={() => handleSaveNews("draft")}
-            className="px-4 py-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-50 disabled:opacity-60 text-neutral-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
           >
-            {isSaving ? "กำลังแปลและบันทึก..." : "บันทึกฉบับร่าง"}
+            บันทึกฉบับร่าง
           </button>
           <button
             type="button"
-            disabled={isSaving}
             onClick={() => handleSaveNews("published")}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[17px]">
               open_in_new
             </span>
-            <span>{isSaving ? "กำลังแปลและเผยแพร่..." : "เผยแพร่ข่าวสาร"}</span>
+            <span>เผยแพร่ข่าวสาร</span>
           </button>
         </div>
       </div>
 
-      {/* กล่องข้อมูลข่าว */}
+      {/* กล่องข้อมูลข่าว (ไม่มีช่องคำโปรยแล้ว) */}
       <div className="bg-white rounded-2xl border border-neutral-200 p-5 sm:p-7 space-y-6 shadow-2xs">
         <div className="flex items-center justify-between border-b border-neutral-100 pb-3.5">
           <h2 className="text-base sm:text-lg font-bold text-neutral-900">
@@ -312,7 +297,7 @@ export default function AddNewsTab({
           </div>
         )}
 
-        {/* เนื้อหาข่าว */}
+        {/* เนื้อหาข่าว (สลับหัวข้อย่อย ย่อหน้า และแทรกรูปภาพประกอบได้) */}
         <div className="space-y-4 pt-2 border-t border-neutral-100">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>

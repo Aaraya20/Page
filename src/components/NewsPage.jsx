@@ -1,9 +1,4 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { useTranslation } from "react-i18next";
-import {
-  localizeNewsItem,
-  ensureStoredNewsTranslated,
-} from "../lib/translateNews";
 
 const defaultNewsData = [
   {
@@ -113,9 +108,6 @@ function getNewsSnippet(item, maxChars = 112) {
 }
 
 function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.resolvedLanguage === "en" ? "en" : "th";
-
   const cardRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
@@ -160,13 +152,13 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
-  const view = localizeNewsItem(item, t, lang);
+  const view = item;
 
   const isHomey = item.serviceType === "ABC Homey";
   const accentColor = isHomey ? "#0ea5e9" : "#730f1b";
   const categoryLabel =
     view.category ||
-    (isHomey ? t("main.news.catHomey") : t("main.news.catCorp"));
+    (isHomey ? "ข่าวของ ABC Homey" : "ข่าวของบริษัท");
   const borderHoverClass = isHomey
     ? "hover:border-[#0ea5e9]/60"
     : "hover:border-[#730f1b]/50";
@@ -185,7 +177,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
     ? `radial-gradient(320px circle at ${mousePos.x}% ${mousePos.y}%, rgba(14, 165, 233, 0.12), transparent 70%)`
     : `radial-gradient(320px circle at ${mousePos.x}% ${mousePos.y}%, rgba(115, 15, 27, 0.08), transparent 70%)`;
 
-  const snippet = getNewsSnippet(view, lang === "en" ? 130 : 112);
+  const snippet = getNewsSnippet(view, 112);
 
   return (
     <article
@@ -282,7 +274,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
             }}
             className={`px-5 py-2 rounded-lg border border-neutral-300 bg-white text-neutral-800 text-sm font-medium transition-colors cursor-pointer ${buttonHoverClass}`}
           >
-            {t("main.readMore")}
+            อ่านเพิ่มเติม
           </button>
         </div>
       </div>
@@ -291,7 +283,6 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
 }
 
 export default function NewsPage({ onOpenNewsDetail }) {
-  const { t } = useTranslation();
   const [articles, setArticles] = useState(() => getSortedAllNews());
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [headerVisible, setHeaderVisible] = useState(false);
@@ -301,7 +292,6 @@ export default function NewsPage({ onOpenNewsDetail }) {
   }, []);
 
   useEffect(() => {
-    ensureStoredNewsTranslated();
     const timer = setTimeout(() => setHeaderVisible(true), 60);
     window.addEventListener("the8thfloor_news_updated", refreshArticles);
     window.addEventListener("storage", refreshArticles);
@@ -345,7 +335,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
         >
           <div>
             <h1 className="text-2xl sm:text-4xl font-bold text-neutral-900 tracking-tight">
-              {t("news.pageTitle")}
+              ข่าวสาร
             </h1>
           </div>
 
@@ -360,7 +350,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
                   : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-100"
               }`}
             >
-              {t("news.filterAll", { count: articles.length })}
+              {`ทั้งหมด (${articles.length})`}
             </button>
             <button
               type="button"
@@ -371,7 +361,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
                   : "bg-white border border-neutral-200 text-neutral-700 hover:bg-sky-50"
               }`}
             >
-              {t("news.filterHomey")}
+              ข่าวของ ABC Homey
             </button>
             <button
               type="button"
@@ -387,7 +377,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
                   : "bg-white border border-neutral-200 text-neutral-700 hover:bg-rose-50"
               }`}
             >
-              {t("news.filterCompany")}
+              ข่าวของบริษัท
             </button>
           </div>
         </div>

@@ -1,9 +1,4 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { useTranslation } from "react-i18next";
-import {
-  localizeNewsItem,
-  ensureStoredNewsTranslated,
-} from "../lib/translateNews";
 
 const defaultNews = [
   {
@@ -116,9 +111,6 @@ function getHomeNewsSnippet(item, maxChars = 112) {
 }
 
 function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.resolvedLanguage === "en" ? "en" : "th";
-
   const cardRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
@@ -163,13 +155,13 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
-  const view = localizeNewsItem(item, t, lang);
+  const view = item;
 
   const isHomey = item.serviceType === "ABC Homey";
   const accentColor = isHomey ? "#0ea5e9" : "#730f1b";
   const categoryLabel =
     view.category ||
-    (isHomey ? t("main.news.catHomey") : t("main.news.catCorp"));
+    (isHomey ? "ข่าวของ ABC Homey" : "ข่าวของบริษัท");
   const borderClass = isHomey
     ? "border-neutral-200 hover:border-[#0ea5e9]/60"
     : "border-neutral-200 hover:border-[#730f1b]/50";
@@ -188,7 +180,7 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
     ? `radial-gradient(320px circle at ${mousePos.x}% ${mousePos.y}%, rgba(14, 165, 233, 0.12), transparent 70%)`
     : `radial-gradient(320px circle at ${mousePos.x}% ${mousePos.y}%, rgba(115, 15, 27, 0.08), transparent 70%)`;
 
-  const snippet = getHomeNewsSnippet(view, lang === "en" ? 130 : 112);
+  const snippet = getHomeNewsSnippet(view, 112);
 
   return (
     <article
@@ -291,7 +283,7 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
             }}
             className={`px-5 py-2 rounded-lg border border-neutral-300 bg-white text-neutral-800 text-sm font-medium transition-colors cursor-pointer ${buttonHoverClass}`}
           >
-            {t("main.readMore")}
+            อ่านเพิ่มเติม
           </button>
         </div>
       </div>
@@ -304,7 +296,6 @@ export default function MainSections({
   onOpenDetails,
   onOpenNewsDetail,
 }) {
-  const { t } = useTranslation();
   const [stats, setStats] = useState(() => getStatsFromStorage());
   const [latestNews, setLatestNews] = useState(() => getSortedHomeNews());
 
@@ -314,7 +305,6 @@ export default function MainSections({
   }, []);
 
   useEffect(() => {
-    ensureStoredNewsTranslated();
     window.addEventListener("the8thfloor_news_updated", syncAll);
     window.addEventListener("storage", syncAll);
     return () => {
@@ -346,7 +336,7 @@ export default function MainSections({
             Modernize with us!
           </h2>
           <p className="text-neutral-600 text-xs sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-7 sm:mb-12">
-            {t("main.intro")}
+            บริษัท ดิเอทฟลอร์ จำกัดเป็นบริษัท Start up ที่ริเริ่มจากงานวิจัยของคณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่
           </p>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-8 max-w-2xl mx-auto">
@@ -357,10 +347,10 @@ export default function MainSections({
                 </span>
               </div>
               <span className="text-xs sm:text-sm font-bold text-neutral-900 mb-0.5 sm:mb-1">
-                {t("main.activeUsers")}
+                ผู้ใช้งานจริง
               </span>
               <span className="text-[10px] sm:text-xs font-medium text-neutral-500 uppercase tracking-wider leading-snug">
-                {t("main.activeUsersDesc")}
+                ครัวเรือนและองค์กรที่ใช้งานจริง
               </span>
             </div>
 
@@ -371,10 +361,10 @@ export default function MainSections({
                 </span>
               </div>
               <span className="text-xs sm:text-sm font-bold text-neutral-900 mb-0.5 sm:mb-1">
-                {t("main.pilotUsers")}
+                ผู้ทดลองใช้
               </span>
               <span className="text-[10px] sm:text-xs font-medium text-neutral-500 uppercase tracking-wider leading-snug">
-                {t("main.pilotUsersDesc")}
+                หน่วยงานและพื้นที่ทดลองใช้งาน
               </span>
             </div>
           </div>
@@ -389,7 +379,7 @@ export default function MainSections({
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
             <h3 className="text-lg sm:text-2xl md:text-3xl font-bold text-neutral-900 tracking-tight">
-              {t("main.fieldTitle")}
+              ภาพบรรยากาศการลงพื้นที่
             </h3>
           </div>
 
@@ -398,7 +388,7 @@ export default function MainSections({
             <div className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
               <div className="h-44 sm:h-60 overflow-hidden bg-neutral-200 relative">
                 <img
-                  alt={t("main.chiangmai")}
+                  alt={"จ.เชียงใหม่"}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   src="https://lh3.googleusercontent.com/aida/ALJJyrCbnTpg9Fp9vea74GvNzq7iWySA0WIpCWWQf4-HahQCSjJhfDvGr-TIAJdDkWksmxlZqFvQJWq_jTYITXwOBRUHAYyEOVCHoRQGyXbvj8jyYbUT2r-p_4mMsjkHQsCTEuNA6UvkBvSj5ct_aDjRoozw6i0jWWIpcFFB24cjE73Nywv3c2gjNsNrt5SZEGy38N9yf5QnKcPcQtb4WFuqlKKlHP9wvuaeCxz1WupbkAiG"
                   onError={(e) => {
@@ -411,7 +401,7 @@ export default function MainSections({
                 <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-[#730f1b]">
                   location_on
                 </span>
-                <span>{t("main.chiangmai")}</span>
+                <span>จ.เชียงใหม่</span>
               </div>
             </div>
 
@@ -419,7 +409,7 @@ export default function MainSections({
             <div className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
               <div className="h-44 sm:h-60 overflow-hidden bg-neutral-200 relative">
                 <img
-                  alt={t("main.lamphun")}
+                  alt={"จ.ลำพูน"}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   src="https://lh3.googleusercontent.com/aida/ALJJyrCeyPHuFT2YOH30gXtsRCw9LBHfUWS0Pibsh5-pxlg5J-DJGhPIYROxGCP9XAxW_70Sssb6AbzksCZCj0SBFyLaTbVKt6FgQiJ3E2LU64ccXEyZkhBQjl6hSI27SdW2jWB8QdpZB8d7ck79CyIJcjwoJZJ64AbWjYkmCxQ6piEJErGkS-RljDntN1vgC_FCm0VQMMy39agu7ba-OtV5VUNLIWHDoU6jHrhbnbOdj_5Y"
                   onError={(e) => {
@@ -432,7 +422,7 @@ export default function MainSections({
                 <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-[#730f1b]">
                   location_on
                 </span>
-                <span>{t("main.lamphun")}</span>
+                <span>จ.ลำพูน</span>
               </div>
             </div>
 
@@ -440,7 +430,7 @@ export default function MainSections({
             <div className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
               <div className="h-44 sm:h-60 overflow-hidden bg-neutral-200 relative">
                 <img
-                  alt={t("main.chiangmai")}
+                  alt={"จ.เชียงใหม่"}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   src="https://lh3.googleusercontent.com/aida/ALJJyrAcZtCDLSKQq6SBq1VjDVj37Z-loM_SXO_xi9Cpfmyq1UibQbKHRM-BeTd4pUSRy-O6cLYUqtphw6ZpJ37A0XFf4zvIhvaHENTTYgX-4XIICBfoRKldl7GxVaeDx24t-exgiSoKqZKTFfhLEOszY1GXypvy0KuUGXWoLmAvvZpohE94HQdGlPCK5DB7Ul76apgOhXeNrvEv32ADcO6MGZZMoGbWFvnfUOAHczvuSqS2"
                   onError={(e) => {
@@ -453,7 +443,7 @@ export default function MainSections({
                 <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-[#730f1b]">
                   location_on
                 </span>
-                <span>{t("main.chiangmai")}</span>
+                <span>จ.เชียงใหม่</span>
               </div>
             </div>
           </div>
@@ -464,7 +454,7 @@ export default function MainSections({
       <section className="py-12 sm:py-20 lg:py-24 bg-white" id="services">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
           <h2 className="text-xl sm:text-3xl md:text-4xl font-bold text-neutral-900 mb-5 sm:mb-10 tracking-tight">
-            {t("main.servicesTitle")}
+            ผลิตภัณฑ์และบริการของเรา
           </h2>
 
           <div className="flex flex-col gap-6 sm:gap-10">
@@ -477,7 +467,7 @@ export default function MainSections({
                   ABC Homey
                 </h3>
                 <p className="text-sky-100 text-xs sm:text-base lg:text-lg mb-5 sm:mb-8 leading-relaxed max-w-xl">
-                  {t("main.homeyDesc")}
+                  Application for smart water meter reading with AI OCR, building automation, and facility orchestration (ระบบจดมิเตอร์น้ำอัจฉริยะและบริหารจัดการสาธารณูปโภค)
                 </p>
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                   <button
@@ -485,7 +475,7 @@ export default function MainSections({
                     onClick={onOpenDetails}
                     className="px-4 sm:px-6 py-2 sm:py-2.5 rounded bg-white text-neutral-900 font-semibold text-xs sm:text-sm hover:bg-neutral-100 shadow transition-colors cursor-pointer inline-flex items-center"
                   >
-                    {t("main.moreDetails")}
+                    รายละเอียดเพิ่มเติม
                   </button>
                   <a
                     className="inline-flex items-center gap-1.5 sm:gap-2 text-white hover:text-sky-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
@@ -497,7 +487,7 @@ export default function MainSections({
                         play_arrow
                       </span>
                     </span>
-                    <span>{t("main.watchVideo")}</span>
+                    <span>ดูวิดีโอ</span>
                   </a>
                 </div>
               </div>
@@ -544,7 +534,7 @@ export default function MainSections({
           <div className="flex items-center justify-between gap-2 mb-6 sm:mb-10">
             <div className="flex items-center gap-2 sm:gap-3">
               <h2 className="text-xl sm:text-3xl md:text-4xl font-bold text-neutral-900 tracking-tight whitespace-nowrap">
-                {t("main.latestNews")}
+                ข่าวล่าสุด
               </h2>
             </div>
             <a
@@ -552,7 +542,7 @@ export default function MainSections({
               href="#news"
               onClick={(e) => onNavigate(e, "#news", "news")}
             >
-              {t("main.viewAll")}
+              ดูทั้งหมด
             </a>
           </div>
 

@@ -1,15 +1,12 @@
 import React from "react";
-import { useTranslation } from "react-i18next";
 
 export default function HeroSection({ onNavigate }) {
-  const { t } = useTranslation();
-
   return (
     <section className="relative min-h-[92vh] pt-20 flex flex-col justify-between bg-[#15171b] text-white overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
-          alt={t("hero.imageAlt")}
+          alt={"ภาพพื้นหลังอาคารสำนักงาน บริษัท ดิเอทฟลอร์ จำกัด"}
           className="w-full h-full object-cover object-bottom opacity-35 grayscale contrast-125 scale-105"
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuANOTgpMjImVuhAhdASDkhvTPqdTcrq3Rpm0r2tNJlu1WgvzFr6LXILuo6uT4uYxwFkTyaGHjEDwzCwUdPeVdb3gZFC17eMk52QDcQ-sdanm0l0VUPe3aeE5FS9V71Tday6veWj6VQUrdwngo7gFtB_B_L_4zM0_wXj1UpWw5irknUbHaKKPN7Clb5kbyi83e-w-w1GLpb-RjQ0u7yGYe25Jh-qpzTnI-SscOeGbgI"
         />
@@ -24,7 +21,7 @@ export default function HeroSection({ onNavigate }) {
             The 8th Floor
           </h1>
           <p className="text-xl sm:text-2xl text-neutral-300 font-light mb-8">
-            {t("hero.company")}
+            บริษัท ดิเอทฟลอร์ จำกัด
           </p>
           <div>
             <a
@@ -32,7 +29,7 @@ export default function HeroSection({ onNavigate }) {
               href="#about"
               onClick={(e) => onNavigate(e, "#about")}
             >
-              {t("hero.aboutUs")}
+              เกี่ยวกับเรา
             </a>
           </div>
         </div>
@@ -113,7 +110,7 @@ export default function HeroSection({ onNavigate }) {
 
             {/* Email */}
             <a
-              aria-label={t("hero.email")}
+              aria-label={"อีเมล"}
               className="flex items-center justify-center lg:justify-start gap-4 group aspect-square lg:aspect-auto p-0 lg:p-2 lg:pl-6 bg-white/[0.04] lg:bg-transparent border border-neutral-700/40 lg:border-0 hover:bg-white/5 rounded-2xl lg:rounded-xl transition-colors min-w-0"
               href="mailto:the8thfloorth@gmail.com"
             >
@@ -124,7 +121,7 @@ export default function HeroSection({ onNavigate }) {
               </div>
               <div className="hidden lg:block min-w-0">
                 <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
-                  {t("hero.email")}
+                  อีเมล
                 </div>
                 <div className="text-sm font-medium text-white group-hover:text-red-400 transition-colors truncate">
                   the8thfloorth@gmail.com
@@ -134,7 +131,7 @@ export default function HeroSection({ onNavigate }) {
 
             {/* Phone */}
             <a
-              aria-label={t("hero.phone")}
+              aria-label={"โทรศัพท์"}
               className="flex items-center justify-center lg:justify-start gap-4 group aspect-square lg:aspect-auto p-0 lg:p-2 lg:pl-6 bg-white/[0.04] lg:bg-transparent border border-neutral-700/40 lg:border-0 hover:bg-white/5 rounded-2xl lg:rounded-xl transition-colors min-w-0"
               href="tel:0884992642"
             >
@@ -145,7 +142,7 @@ export default function HeroSection({ onNavigate }) {
               </div>
               <div className="hidden lg:block min-w-0">
                 <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
-                  {t("hero.phone")}
+                  โทรศัพท์
                 </div>
                 <div className="text-sm font-medium text-white group-hover:text-amber-300 transition-colors truncate">
                   0884992642
