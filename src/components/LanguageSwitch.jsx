@@ -1,7 +1,11 @@
-import { useTranslation } from "react-i18next";
+import { useLanguage } from "./LanguageProvider";
 
 const ThaiFlag = () => (
-  <svg viewBox="0 0 30 20" className="h-4 w-6 shrink-0 rounded-[2px]" aria-hidden="true">
+  <svg
+    viewBox="0 0 30 20"
+    className="h-4 w-6 shrink-0 rounded-[2px]"
+    aria-hidden="true"
+  >
     <rect width="30" height="20" fill="#A51931" />
     <rect y="3.33" width="30" height="13.34" fill="#F4F5F8" />
     <rect y="6.67" width="30" height="6.66" fill="#2D2A4A" />
@@ -9,10 +13,20 @@ const ThaiFlag = () => (
 );
 
 const USFlag = () => (
-  <svg viewBox="0 0 19 10" className="h-4 w-6 shrink-0 rounded-[2px]" aria-hidden="true">
+  <svg
+    viewBox="0 0 19 10"
+    className="h-4 w-6 shrink-0 rounded-[2px]"
+    aria-hidden="true"
+  >
     <rect width="19" height="10" fill="#fff" />
     {[0, 2, 4, 6, 8, 10, 12].map((i) => (
-      <rect key={i} y={(i * 10) / 13} width="19" height={10 / 13} fill="#B22234" />
+      <rect
+        key={i}
+        y={(i * 10) / 13}
+        width="19"
+        height={10 / 13}
+        fill="#B22234"
+      />
     ))}
     <rect width="7.6" height={(7 * 10) / 13} fill="#3C3B6E" />
     {Array.from({ length: 9 }).flatMap((_, r) =>
@@ -35,15 +49,16 @@ const LANGS = {
 };
 
 export default function LanguageSwitch() {
-  const { i18n } = useTranslation();
-  const currentCode = i18n.resolvedLanguage === "en" ? "en" : "th";
+  const { lang, toggleLang } = useLanguage();
+  const currentCode = lang === "en" ? "en" : "th";
   const nextCode = currentCode === "th" ? "en" : "th";
   const { label, Flag } = LANGS[currentCode];
 
   return (
     <button
       type="button"
-      onClick={() => i18n.changeLanguage(nextCode)}
+      data-no-translate="true"
+      onClick={toggleLang}
       aria-label={`Switch language to ${LANGS[nextCode].label}`}
       className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-neutral-200 hover:text-white hover:bg-neutral-800 cursor-pointer whitespace-nowrap"
     >

@@ -36,14 +36,14 @@ export default function App() {
   }, []);
 
   const navItems = [
-    { label: "Home", href: "#top", id: "home" },
-    { label: "Services", href: "#services", id: "services" },
-    { label: "News", href: "#news", id: "news" },
-    { label: "Partner", href: "#partner", id: "partner" },
-    { label: "About Us", href: "#about", id: "about" },
-    { label: "Contact Us", href: "#contact", id: "contact" },
-    { label: "Privacy Policy", href: "#privacy", id: "privacy" },
-    { label: "Terms of Service", href: "#terms", id: "terms" },
+    { label: "หน้าแรก", href: "#top", id: "home" },
+    { label: "บริการของเรา", href: "#services", id: "services" },
+    { label: "ข่าวสาร", href: "#news", id: "news" },
+    { label: "พันธมิตร", href: "#partner", id: "partner" },
+    { label: "เกี่ยวกับเรา", href: "#about", id: "about" },
+    { label: "ติดต่อเรา", href: "#contact", id: "contact" },
+    { label: "นโยบายความเป็นส่วนตัว", href: "#privacy", id: "privacy" },
+    { label: "ข้อกำหนดการใช้บริการ", href: "#terms", id: "terms" },
   ];
 
   const handleOpenAbcHomeyDetails = () => {
@@ -158,15 +158,21 @@ export default function App() {
 
   if (currentPage === "admin-login") {
     return (
-      <AdminLoginPage
-        onBackHome={handleBackHome}
-        onLoginSuccess={handleLoginSuccess}
-      />
+      <div data-no-translate="true">
+        <AdminLoginPage
+          onBackHome={handleBackHome}
+          onLoginSuccess={handleLoginSuccess}
+        />
+      </div>
     );
   }
 
   if (currentPage === "admin-dashboard") {
-    return <AdminDashboard adminUser={adminUser} onLogout={handleLogout} />;
+    return (
+      <div data-no-translate="true">
+        <AdminDashboard adminUser={adminUser} onLogout={handleLogout} />
+      </div>
+    );
   }
 
   return (
