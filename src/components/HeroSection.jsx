@@ -54,7 +54,7 @@ export default function HeroSection({ onNavigate }) {
               </div>
               <div className="hidden lg:block min-w-0">
                 <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
-                  Facebook
+                  เฟสบุ๊ค
                 </div>
                 <div className="text-sm font-medium text-white group-hover:text-blue-400 transition-colors truncate">
                   The8thFloorTH
@@ -77,7 +77,7 @@ export default function HeroSection({ onNavigate }) {
               </div>
               <div className="hidden lg:block min-w-0">
                 <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">
-                  Line
+                  ไลน์
                 </div>
                 <div className="text-sm font-medium text-white group-hover:text-green-400 transition-colors truncate">
                   @the8thfloor
