@@ -42,8 +42,6 @@ export default function App() {
     { label: "พันธมิตร", href: "#partner", id: "partner" },
     { label: "เกี่ยวกับเรา", href: "#about", id: "about" },
     { label: "ติดต่อเรา", href: "#contact", id: "contact" },
-    { label: "นโยบายความเป็นส่วนตัว", href: "#privacy", id: "privacy" },
-    { label: "ข้อกำหนดการใช้บริการ", href: "#terms", id: "terms" },
   ];
 
   const handleOpenAbcHomeyDetails = () => {

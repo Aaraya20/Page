@@ -187,10 +187,29 @@ export default function Footer({ onNavigate }) {
 
       {/* Bottom Copyright */}
       <div className="border-t border-neutral-800/80 bg-black/40">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center text-center gap-2 text-xs text-neutral-400">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-3 text-xs text-neutral-400">
           <div>
             © {new Date().getFullYear()} The 8th Floor Co., Ltd. (
             {"บริษัท ดิเอทฟลอร์ จำกัด"}). {"สงวนลิขสิทธิ์ทั้งหมด"}
+          </div>
+          <div className="flex items-center gap-4">
+            <a
+              href="#privacy"
+              onClick={(e) => handleNav(e, "#privacy", "privacy")}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              นโยบายความเป็นส่วนตัว
+            </a>
+            <span className="text-neutral-700" aria-hidden="true">
+              |
+            </span>
+            <a
+              href="#terms"
+              onClick={(e) => handleNav(e, "#terms", "terms")}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              ข้อกำหนดการใช้บริการ
+            </a>
           </div>
         </div>
       </div>
