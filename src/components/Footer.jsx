@@ -19,7 +19,7 @@ export default function Footer({ onNavigate }) {
           {/* Brand Summary */}
           <div className="lg:col-span-5 space-y-3">
             <CompanyLogo
-              className="h-9 sm:h-10 w-auto"
+              className="h-14 sm:h-16 w-auto"
               showSubtext={false}
               variant="dark"
               onClick={(e) => handleNav(e, "#top", "home")}
