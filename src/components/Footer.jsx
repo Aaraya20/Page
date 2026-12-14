@@ -1,4 +1,5 @@
 import React from "react";
+import CompanyLogo from "./CompanyLogo";
 
 export default function Footer({ onNavigate }) {
   const handleNav = (e, href, id) => {
@@ -17,6 +18,12 @@ export default function Footer({ onNavigate }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Summary */}
           <div className="lg:col-span-5 space-y-3">
+            <CompanyLogo
+              className="h-9 sm:h-10 w-auto"
+              showSubtext={false}
+              variant="dark"
+              onClick={(e) => handleNav(e, "#top", "home")}
+            />
             <div className="text-lg sm:text-xl font-black tracking-tight text-white">
               The 8th Floor Co., Ltd.
             </div>
