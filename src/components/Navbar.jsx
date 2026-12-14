@@ -48,7 +48,7 @@ export default function Navbar({
           {/* โลโก้บริษัท */}
           <div className="flex items-center shrink-0">
             <CompanyLogo
-              className="h-7 sm:h-9 w-auto"
+              className="h-11 sm:h-14 w-auto"
               showSubtext={false}
               variant="dark"
               onClick={(e) => {
