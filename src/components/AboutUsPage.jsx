@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import PageHero from "./PageHero";
 
 function TimelineNode({ item, index, isLeft }) {
   const nodeRef = useRef(null);
@@ -208,8 +209,14 @@ export default function AboutUsPage({ onNavigate }) {
       className="bg-white text-neutral-900 min-h-screen antialiased selection:bg-[#730f1b] selection:text-white"
       style={{ fontFamily: "'Prompt', 'Inter', sans-serif" }}
     >
+      <PageHero
+        badge="ABOUT US"
+        title="เกี่ยวกับเรา"
+        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
+      />
+
       {/* SECTION: About Us & Background Timeline */}
-      <section className="relative overflow-hidden pt-24 sm:pt-32 pb-16 sm:pb-24 bg-white">
+      <section className="relative overflow-hidden pt-12 sm:pt-16 pb-16 sm:pb-24 bg-white">
         <div
           className="pointer-events-none absolute inset-0 opacity-35"
           style={{

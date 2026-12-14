@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import PageHero from "./PageHero";
 
 const defaultNewsData = [
   {
@@ -310,7 +311,12 @@ export default function NewsPage({ onOpenNewsDetail }) {
   });
 
   return (
-    <main className="relative overflow-hidden w-full pt-20 bg-[#FAFAFA] min-h-[calc(100vh-80px)]">
+    <main className="relative overflow-hidden w-full bg-[#FAFAFA] min-h-[calc(100vh-80px)]">
+      <PageHero
+        badge="NEWS & UPDATES"
+        title="ข่าวสารและบทความ"
+        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
+      />
       <style>{`
         @keyframes floatNewsBg {
           0%, 100% { transform: translate3d(0, 0, 0) scale(1); }

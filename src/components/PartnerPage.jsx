@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import PageHero from "./PageHero";
 
 // Component นับตัวเลขวิ่งอัตโนมัติเมื่อเลื่อนมาเห็น
 function AnimatedNumber({ target, suffix = "", duration = 1400 }) {
@@ -191,9 +192,15 @@ export default function PartnerPage({ onNavigate }) {
 
   return (
     <div
-      className="relative overflow-hidden bg-gradient-to-b from-slate-50/80 via-white to-sky-50/40 text-neutral-900 min-h-screen pt-24 sm:pt-32 pb-16 sm:pb-24 antialiased selection:bg-[#8e1b24] selection:text-white"
+      className="relative overflow-hidden bg-gradient-to-b from-slate-50/80 via-white to-sky-50/40 text-neutral-900 min-h-screen pb-16 sm:pb-24 antialiased selection:bg-[#8e1b24] selection:text-white"
       style={{ fontFamily: "'Prompt', 'Inter', sans-serif" }}
     >
+      <PageHero
+        badge="OUR PARTNERS"
+        title="พันธมิตรของเรา"
+        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
+      />
+
       {/* Custom Keyframes สำหรับแสงลอยพื้นหลังและเส้นแสง Shimmer */}
       <style>{`
         @keyframes floatSlow {
@@ -219,7 +226,7 @@ export default function PartnerPage({ onNavigate }) {
       <div className="pointer-events-none absolute top-16 -left-24 w-80 h-80 rounded-full bg-sky-200/35 blur-3xl animate-float-slow" />
       <div className="pointer-events-none absolute top-64 -right-24 w-96 h-96 rounded-full bg-rose-100/40 blur-3xl animate-float-delayed" />
 
-      <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 space-y-10">
         {/* ส่วนหัวหน้า + ตัวเลขสถิติวิ่งอัตโนมัติ */}
         <div
           className={`flex flex-col md:flex-row md:items-end justify-between gap-6 transition-all duration-700 ease-out ${

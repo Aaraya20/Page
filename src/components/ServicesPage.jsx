@@ -1,12 +1,19 @@
 import React from "react";
+import PageHero from "./PageHero";
 
 export default function ServicesPage({ onNavigate, onOpenDetails }) {
   return (
     <div className="bg-white min-h-screen text-neutral-800">
+      <PageHero
+        badge="OUR SERVICES"
+        title="บริการของเรา"
+        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
+      />
+
       {/* Main Services List */}
       <section
         id="abc-homey-service"
-        className="pt-24 sm:pt-32 pb-12 sm:pb-16 scroll-mt-28 sm:scroll-mt-36"
+        className="pt-12 sm:pt-16 pb-12 sm:pb-16 scroll-mt-28 sm:scroll-mt-36"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {/* SERVICE 1: ABC Homey (AI Water Meter Reading) */}
