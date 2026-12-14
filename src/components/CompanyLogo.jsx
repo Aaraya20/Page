@@ -12,7 +12,7 @@ export default function CompanyLogo({
   const content = !imgFailed ? (
     <span className="inline-flex items-center gap-2.5 select-none">
       <img
-        src="/logo-8th-floor.jpg"
+        src="/logo_company.webp"
         alt="THE 8TH FLOOR CO.,LTD."
         onError={() => setImgFailed(true)}
         className={`${className} object-contain rounded ${
