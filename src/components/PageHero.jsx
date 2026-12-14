@@ -3,29 +3,34 @@ import React from "react";
 const DEFAULT_LOREM =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut.";
 
+const HERO_BG_IMAGE =
+  "https://lh3.googleusercontent.com/aida-public/AB6AXuANOTgpMjImVuhAhdASDkhvTPqdTcrq3Rpm0r2tNJlu1WgvzFr6LXILuo6uT4uYxwFkTyaGHjEDwzCwUdPeVdb3gZFC17eMk52QDcQ-sdanm0l0VUPe3aeE5FS9V71Tday6veWj6VQUrdwngo7gFtB_B_L_4zM0_wXj1UpWw5irknUbHaKKPN7Clb5kbyi83e-w-w1GLpb-RjQ0u7yGYe25Jh-qpzTnI-SscOeGbgI";
+
 export default function PageHero({
-  badge,
   title,
   description = DEFAULT_LOREM,
+  backgroundImage = HERO_BG_IMAGE,
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#15171b] text-white min-h-[55vh] sm:min-h-[60vh] flex flex-col justify-center pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-neutral-800/80">
-      {/* Subtle background gradients */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#111317] via-[#15171b] to-[#1d1418]" />
-      <div className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-[#8e1b24]/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-neutral-700/15 blur-3xl" />
+    <section className="relative min-h-[92vh] pt-20 flex flex-col justify-center bg-[#15171b] text-white overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img
+          alt={title}
+          className="w-full h-full object-cover object-bottom opacity-35 grayscale contrast-125 scale-105"
+          src={backgroundImage}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#111317] via-[#111317]/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#111317] via-transparent to-[#111317]/70" />
+      </div>
 
-      <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl space-y-4">
-          {badge && (
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8e1b24]/20 border border-[#8e1b24]/40 text-rose-300 text-xs font-bold tracking-widest uppercase">
-              {badge}
-            </div>
-          )}
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+      {/* Hero Content */}
+      <div className="relative z-10 max-w-[1240px] mx-auto px-6 w-full pt-24 pb-16 flex-grow flex flex-col justify-center">
+        <div className="max-w-2xl">
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-4">
             {title}
           </h1>
-          <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+          <p className="text-lg sm:text-xl text-neutral-300 font-light leading-relaxed">
             {description}
           </p>
         </div>
