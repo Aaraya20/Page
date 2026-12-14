@@ -10,4 +10,8 @@ createRoot(document.getElementById("root")).render(
       <App />
     </LanguageProvider>
   </StrictMode>
+<<<<<<< HEAD
 );
+=======
+);
+>>>>>>> b5175dc (update latest code)

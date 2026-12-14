@@ -297,6 +297,7 @@ function convertThaiDatesAndGlossary(input = "") {
 }
 
 function cleanBilingualRedundancy(text = "") {
+  // ถ้าประโยคแปลออกมามีคำอังกฤษซ้ำในวงเล็บ เช่น "Privacy Policy (Privacy Policy)" ให้ยุบเหลือคำเดียว
   return text.replace(/\b([A-Za-z][A-Za-z0-9 &/-]{2,40})\s*\(\1\)/gi, "$1");
 }
 
@@ -308,7 +309,7 @@ function finalizeTranslatedText(text = "") {
   return cleanBilingualRedundancy(result).trim();
 }
 
-// ตรวจสอบคำแปลแบบ Synchronous (0 ms)
+// ตรวจสอบคำแปลแบบ Synchronous (ถ้าอยู่ใน Exact Map, Cache หรือไม่มีอักษรไทยหลังแปลงวันที่/Glossary จะคืนค่าทันที 0 ms!)
 export function getInstantTranslation(coreText) {
   ensureCacheLoaded();
   const clean = String(coreText || "").trim();
@@ -320,6 +321,7 @@ export function getInstantTranslation(coreText) {
     return EXACT_PHRASE_MAP.get(clean);
   }
 
+  // รองรับตัวกรองรูปแบบ "ทั้งหมด (3)" -> "All (3)"
   const allMatch = clean.match(/^ทั้งหมด\s*\((\d+)\)$/);
   if (allMatch) return `All (${allMatch[1]})`;
 
@@ -347,6 +349,7 @@ async function fetchWithTimeout(url, timeoutMs = 4500) {
   }
 }
 
+// Chrome Built-in Translator API (ออฟไลน์ในเบราว์เซอร์ ถ้าโมเดลพร้อมใช้ทันที ถ้ายังไม่โหลดให้โหลดเบื้องหลังไม่ให้หน้าเว็บค้าง)
 let cachedChromeTranslator = null;
 let warmingChrome = false;
 
@@ -422,6 +425,7 @@ async function translateSingleViaApi(preparedText) {
   return finalizeTranslatedText(preparedText);
 }
 
+// แปลชุดข้อความแบบ Chunked Parallel Batch (ใช้ ID กำกับทุกบรรทัด ป้องกันลำดับเพี้ยน 100% และจำกัดขนาด URL ไม่ให้เกินขีดจำกัด)
 async function translateChunkViaApi(items) {
   if (items.length === 1) {
     const res = await translateSingleViaApi(items[0].prepared);
@@ -462,7 +466,7 @@ async function translateChunkViaApi(items) {
       }
     }
   } catch {
-    // fallback รายตัวด้านล่าง
+    // fallback แปลรายตัวด้านล่างสำหรับรายการที่ตกหล่น
   }
 
   const missing = items.filter((it) => !outMap.has(it.original));
@@ -478,6 +482,7 @@ async function translateChunkViaApi(items) {
   return outMap;
 }
 
+// ฟังก์ชันหลัก: รับรายการประโยคภาษาไทยทั้งหมดในหน้า แล้วแปลพร้อมกันแบบ Batch + บันทึกลง Cache
 const inflightMap = new Map();
 
 export async function translateBatchThToEn(rawStrings = []) {
@@ -516,6 +521,7 @@ export async function translateBatchThToEn(rawStrings = []) {
     const chromeTranslator = await getReadyChromeTranslator();
 
     if (chromeTranslator) {
+      // แปลออฟไลน์ในเครื่องด้วย Chrome Built-in AI
       await Promise.all(
         toTranslate.map(async (item) => {
           const p = (async () => {
@@ -534,6 +540,7 @@ export async function translateBatchThToEn(rawStrings = []) {
         })
       );
     } else {
+      // แบ่งเป็นก้อนขนาดปลอดภัยต่อ URL (~1,650 encoded chars ต่อก้อน) แล้วยิงขนานผ่าน HTTP/2
       const chunks = [];
       let currentChunk = [];
       let currentEncodedLen = 0;
