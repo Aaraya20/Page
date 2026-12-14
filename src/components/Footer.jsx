@@ -1,12 +1,22 @@
 import React from "react";
 import CompanyLogo from "./CompanyLogo";
 
-export default function Footer({ onNavigate }) {
+export default function Footer({ activePage = "home", onNavigate }) {
   const handleNav = (e, href, id) => {
     if (typeof onNavigate === "function") {
       onNavigate(e, href, id);
     }
   };
+
+  const footerNavItems = [
+    { label: "หน้าแรก", href: "#top", id: "home" },
+    { label: "บริการของเรา", href: "#services", id: "services" },
+    { label: "ข่าวสาร", href: "#news", id: "news" },
+    { label: "พันธมิตร", href: "#partner", id: "partner" },
+    { label: "เกี่ยวกับเรา", href: "#about", id: "about" },
+    { label: "นโยบายความเป็นส่วนตัว", href: "#privacy", id: "privacy" },
+    { label: "ข้อกำหนดการใช้บริการ", href: "#terms", id: "terms" },
+  ];
 
   return (
     <footer
@@ -47,69 +57,24 @@ export default function Footer({ onNavigate }) {
               เมนูนำทาง
             </h3>
             <ul className="space-y-2 text-xs sm:text-sm text-neutral-300">
-              <li>
-                <a
-                  href="#top"
-                  onClick={(e) => handleNav(e, "#top", "home")}
-                  className="hover:text-white transition-colors"
-                >
-                  หน้าแรก
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#services"
-                  onClick={(e) => handleNav(e, "#services", "services")}
-                  className="hover:text-white transition-colors"
-                >
-                  บริการของเรา
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#news"
-                  onClick={(e) => handleNav(e, "#news", "news")}
-                  className="hover:text-white transition-colors"
-                >
-                  ข่าวสาร
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#partner"
-                  onClick={(e) => handleNav(e, "#partner", "partner")}
-                  className="hover:text-white transition-colors"
-                >
-                  พันธมิตร
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#about"
-                  onClick={(e) => handleNav(e, "#about", "about")}
-                  className="hover:text-white transition-colors"
-                >
-                  เกี่ยวกับเรา
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#privacy"
-                  onClick={(e) => handleNav(e, "#privacy", "privacy")}
-                  className="hover:text-white transition-colors"
-                >
-                  นโยบายความเป็นส่วนตัว
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#terms"
-                  onClick={(e) => handleNav(e, "#terms", "terms")}
-                  className="hover:text-white transition-colors"
-                >
-                  ข้อกำหนดการใช้บริการ
-                </a>
-              </li>
+              {footerNavItems.map((item) => {
+                const isActive = activePage === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      onClick={(e) => handleNav(e, item.href, item.id)}
+                      className={`transition-colors cursor-pointer ${
+                        isActive
+                          ? "text-[#e11d48] font-semibold"
+                          : "hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 

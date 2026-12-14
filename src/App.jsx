@@ -246,7 +246,10 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      <Footer onNavigate={handleNavigate} />
+      <Footer
+        activePage={currentPage === "news-detail" ? "news" : currentPage}
+        onNavigate={handleNavigate}
+      />
     </div>
   );
 }
