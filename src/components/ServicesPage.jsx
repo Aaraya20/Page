@@ -1,25 +1,57 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import PageHero from "./PageHero";
 
 export default function ServicesPage({ onNavigate, onOpenDetails }) {
+  const [cardsVisible, setCardsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setCardsVisible(true), 80);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="bg-white min-h-screen text-neutral-800">
+    <div className="relative overflow-hidden bg-white min-h-screen text-neutral-800">
       <PageHero
         badge="OUR SERVICES"
         title="บริการของเรา"
         description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
       />
 
+      <style>{`
+        @keyframes floatServiceBg {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(16px, -20px, 0) scale(1.06); }
+        }
+        .animate-float-service-bg {
+          animation: floatServiceBg 10s ease-in-out infinite;
+        }
+        .animate-float-service-bg-delayed {
+          animation: floatServiceBg 12s ease-in-out 2s infinite;
+        }
+      `}</style>
+
+      {/* แสงเรืองพื้นหลังแบบนุ่มนวล */}
+      <div className="pointer-events-none absolute top-24 -right-24 w-96 h-96 rounded-full bg-rose-100/50 blur-3xl animate-float-service-bg" />
+      <div className="pointer-events-none absolute top-80 -left-24 w-80 h-80 rounded-full bg-sky-100/50 blur-3xl animate-float-service-bg-delayed" />
+
       {/* Main Services List */}
       <section
+        ref={sectionRef}
         id="abc-homey-service"
-        className="pt-12 sm:pt-16 pb-12 sm:pb-16 scroll-mt-28 sm:scroll-mt-36"
+        className="relative z-10 pt-12 sm:pt-16 pb-12 sm:pb-16 scroll-mt-28 sm:scroll-mt-36"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {/* SERVICE 1: ABC Homey (AI Water Meter Reading) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch w-full">
+          <div
+            className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch w-full transition-all duration-700 ease-out ${
+              cardsVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-6"
+            }`}
+          >
             {/* Left Blue Card */}
-            <div className="lg:col-span-6 w-full rounded-2xl bg-gradient-to-br from-[#0284c7] via-[#0277bd] to-[#0369a1] border-2 border-[#0369a1] text-white p-6 sm:p-8 lg:p-10 shadow-xl flex flex-col justify-between">
+            <div className="lg:col-span-6 w-full rounded-2xl bg-gradient-to-br from-[#0284c7] via-[#0277bd] to-[#0369a1] border-2 border-[#0369a1] text-white p-6 sm:p-8 lg:p-10 shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
               <div>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
                   ABC Homey

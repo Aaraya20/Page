@@ -206,7 +206,7 @@ export default function AboutUsPage({ onNavigate }) {
 
   return (
     <div
-      className="bg-white text-neutral-900 min-h-screen antialiased selection:bg-[#730f1b] selection:text-white"
+      className="relative overflow-hidden bg-white text-neutral-900 min-h-screen antialiased selection:bg-[#730f1b] selection:text-white"
       style={{ fontFamily: "'Prompt', 'Inter', sans-serif" }}
     >
       <PageHero
@@ -215,8 +215,25 @@ export default function AboutUsPage({ onNavigate }) {
         description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
       />
 
+      <style>{`
+        @keyframes floatAboutBg {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(16px, -20px, 0) scale(1.06); }
+        }
+        .animate-float-about-bg {
+          animation: floatAboutBg 10s ease-in-out infinite;
+        }
+        .animate-float-about-bg-delayed {
+          animation: floatAboutBg 12s ease-in-out 2s infinite;
+        }
+      `}</style>
+
+      {/* แสงเรืองพื้นหลังแบบนุ่มนวล */}
+      <div className="pointer-events-none absolute top-24 -right-24 w-96 h-96 rounded-full bg-rose-100/50 blur-3xl animate-float-about-bg" />
+      <div className="pointer-events-none absolute top-80 -left-24 w-80 h-80 rounded-full bg-sky-100/50 blur-3xl animate-float-about-bg-delayed" />
+
       {/* SECTION: About Us & Background Timeline */}
-      <section className="relative overflow-hidden pt-12 sm:pt-16 pb-16 sm:pb-24 bg-white">
+      <section className="relative z-10 overflow-hidden pt-12 sm:pt-16 pb-16 sm:pb-24 bg-white">
         <div
           className="pointer-events-none absolute inset-0 opacity-35"
           style={{
@@ -225,7 +242,7 @@ export default function AboutUsPage({ onNavigate }) {
             backgroundSize: "48px 48px",
           }}
         />
-        <div className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-rose-100/50 blur-3xl" />
+        <div className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-rose-100/50 blur-3xl animate-float-about-bg" />
 
         <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Header */}
