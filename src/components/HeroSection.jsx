@@ -18,10 +18,10 @@ export default function HeroSection({ onNavigate }) {
       <div className="relative z-10 max-w-[1240px] mx-auto px-6 w-full pt-24 pb-16 flex-grow flex flex-col justify-center">
         <div className="max-w-2xl">
           <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-3">
-            The 8th Floor
+            The8thFloor Co.,Ltd.
           </h1>
           <p className="text-xl sm:text-2xl text-neutral-300 font-light mb-8">
-            บริษัท ดิเอทฟลอร์ จำกัด
+            บริษัทดิเอทฟลอร์ จำกัด
           </p>
           <div>
             <a
