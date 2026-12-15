@@ -861,23 +861,6 @@ export default function AdminDashboard({ onLogout, adminUser }) {
             <section className="space-y-3 sm:space-y-4 mt-5 sm:mt-6">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
                 <div className="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-sm space-y-5 sm:space-y-6">
-                  <div className="bg-blue-50/70 border border-blue-100 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2.5 text-[11px] sm:text-xs text-blue-700">
-                    <svg
-                      className="w-4 h-4 shrink-0 text-blue-600"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                      />
-                    </svg>
-                    
-                  </div>
-
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                     <div className="space-y-1.5">
                       <label
