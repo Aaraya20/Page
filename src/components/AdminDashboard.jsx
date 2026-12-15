@@ -141,28 +141,7 @@ export default function AdminDashboard({ onLogout, adminUser }) {
       <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
           <div className="flex items-center space-x-4 sm:space-x-6">
-            <button
-              type="button"
-              onClick={() => setActiveTab("overview")}
-              className="flex items-center space-x-2.5 sm:space-x-3 text-slate-900 group cursor-pointer text-left"
-              title="ภาพรวมเว็บไซต์"
-            >
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#2563eb] flex items-center justify-center text-white shadow-sm">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24">
-                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                </svg>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">
-                  sarn
-                </span>
-                <span className="text-[9px] sm:text-[10px] text-slate-400 font-normal leading-none">
-                  ระบบจัดการเนื้อหา
-                </span>
-              </div>
-            </button>
-
-            <div className="hidden md:flex items-center space-x-2 pl-4 border-l border-slate-200">
+            <div className="hidden md:flex items-center space-x-2">
               <button
                 type="button"
                 onClick={() => setActiveTab("overview")}
