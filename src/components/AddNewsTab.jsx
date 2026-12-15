@@ -253,8 +253,9 @@ export default function AddNewsTab({
         </div>
       </div>
 
-      {/* พื้นที่จำลองหน้าข่าวจริง (Template แบบ NewsDetailPage) */}
-      <div className="max-w-[820px] mx-auto bg-white rounded-2xl border border-neutral-200 shadow-sm p-6 sm:p-10 space-y-6">
+      {/* พื้นที่จำลองหน้าข่าวจริง (ซ้าย) + แถบปุ่มเพิ่ม Template (ขวา) */}
+      <div className="max-w-[1080px] mx-auto flex flex-col lg:flex-row items-start gap-6">
+        <div className="w-full lg:flex-1 max-w-[820px] bg-white rounded-2xl border border-neutral-200 shadow-sm p-6 sm:p-10 space-y-6">
         {/* แถบเลือกหมวดหมู่ข่าวด้านบนบทความ */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-neutral-100">
           <div className="flex items-center gap-2">
@@ -491,27 +492,18 @@ export default function AddNewsTab({
           })}
         </div>
 
-        {/* แถบปุ่มกดเพิ่ม Template รูปภาพ + เนื้อหาข่าว */}
-        <div className="pt-6 border-t border-dashed border-neutral-200 space-y-3">
-          <div className="text-xs font-semibold text-neutral-500 text-center">
-            กดเพื่อเพิ่ม Template ลงในบทความข่าว
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => addImageAndContentTemplate(false)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer"
-            >
-              <span className="material-symbols-outlined text-[18px]">
-                view_agenda
-              </span>
-              + เพิ่ม Template รูป + เนื้อหาข่าว
-            </button>
+        </div>
 
+        {/* แถบปุ่มกดเพิ่ม Template ฝั่งด้านขวา */}
+        <aside className="w-full lg:w-[230px] shrink-0 lg:sticky lg:top-6 bg-white rounded-2xl border border-neutral-200 shadow-sm p-4 space-y-2.5">
+          <div className="text-xs font-semibold text-neutral-500 pb-1 border-b border-neutral-100">
+            เพิ่ม Template ลงในบทความ
+          </div>
+          <div className="flex flex-wrap lg:flex-col gap-2">
             <button
               type="button"
               onClick={() => addImageAndContentTemplate(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#2563eb] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#2563eb] text-xs sm:text-sm font-semibold transition-colors cursor-pointer lg:w-full"
             >
               <span className="material-symbols-outlined text-[18px]">
                 auto_awesome_mosaic
@@ -522,9 +514,9 @@ export default function AddNewsTab({
             <button
               type="button"
               onClick={() => addBlock("image")}
-              className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs sm:text-sm font-semibold text-neutral-800 transition-colors cursor-pointer lg:w-full"
             >
-              <span className="material-symbols-outlined text-[16px]">
+              <span className="material-symbols-outlined text-[17px]">
                 add_photo_alternate
               </span>
               + รูปภาพ
@@ -533,9 +525,9 @@ export default function AddNewsTab({
             <button
               type="button"
               onClick={() => addBlock("heading")}
-              className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs sm:text-sm font-semibold text-neutral-800 transition-colors cursor-pointer lg:w-full"
             >
-              <span className="material-symbols-outlined text-[16px]">
+              <span className="material-symbols-outlined text-[17px]">
                 title
               </span>
               + หัวข้อย่อย
@@ -544,15 +536,15 @@ export default function AddNewsTab({
             <button
               type="button"
               onClick={() => addBlock("paragraph")}
-              className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs sm:text-sm font-semibold text-neutral-800 transition-colors cursor-pointer lg:w-full"
             >
-              <span className="material-symbols-outlined text-[16px]">
+              <span className="material-symbols-outlined text-[17px]">
                 notes
               </span>
               + ย่อหน้าเนื้อหา
             </button>
           </div>
-        </div>
+        </aside>
       </div>
 
       {/* Modal แสดงตัวอย่างการ์ดข่าวและรายละเอียดข่าวก่อนกดยืนยันเผยแพร่ */}
