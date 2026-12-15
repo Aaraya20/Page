@@ -286,7 +286,9 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
 export default function NewsPage({ onOpenNewsDetail }) {
   const [articles, setArticles] = useState(() => getSortedAllNews());
   const [selectedFilter, setSelectedFilter] = useState("all");
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [headerVisible, setHeaderVisible] = useState(false);
+  const filterDropdownRef = useRef(null);
 
   const refreshArticles = useCallback(() => {
     setArticles(getSortedAllNews());
@@ -302,6 +304,41 @@ export default function NewsPage({ onOpenNewsDetail }) {
       window.removeEventListener("storage", refreshArticles);
     };
   }, [refreshArticles]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (
+        filterDropdownRef.current &&
+        !filterDropdownRef.current.contains(e.target)
+      ) {
+        setIsFilterOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const filterOptions = [
+    {
+      value: "all",
+      label: `ทั้งหมด (${articles.length})`,
+      dotColor: "#171717",
+    },
+    {
+      value: "homey",
+      label: "ข่าวของ ABC Homey",
+      dotColor: "#0ea5e9",
+    },
+    {
+      value: "company",
+      label: "ข่าวของบริษัท",
+      dotColor: "#730f1b",
+    },
+  ];
+
+  const activeFilterOption =
+    filterOptions.find((opt) => opt.value === selectedFilter) ||
+    filterOptions[0];
 
   const filteredArticles = articles.filter((item) => {
     const isHomey = item.serviceType === "ABC Homey";
@@ -345,46 +382,71 @@ export default function NewsPage({ onOpenNewsDetail }) {
             </h1>
           </div>
 
-          {/* ตัวกรอง 2 หมวดหมู่ */}
-          <div className="flex flex-wrap items-center gap-2">
+          {/* ตัวกรองหมวดหมู่แบบ Dropdown */}
+          <div className="relative inline-block z-30" ref={filterDropdownRef}>
             <button
               type="button"
-              onClick={() => setSelectedFilter("all")}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                selectedFilter === "all"
-                  ? "bg-neutral-900 text-white shadow-xs scale-[1.02]"
-                  : "bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-100"
-              }`}
+              onClick={() => setIsFilterOpen((prev) => !prev)}
+              aria-expanded={isFilterOpen}
+              aria-haspopup="listbox"
+              className="min-w-[200px] h-10 px-4 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-200 shadow-xs text-xs sm:text-sm font-semibold text-neutral-800 flex items-center justify-between gap-3 transition-colors cursor-pointer"
             >
-              {`ทั้งหมด (${articles.length})`}
+              <span className="flex items-center gap-2 truncate">
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: activeFilterOption.dotColor }}
+                />
+                <span className="truncate">{activeFilterOption.label}</span>
+              </span>
+              <span
+                className={`material-symbols-outlined text-[18px] text-neutral-500 transition-transform duration-200 ${
+                  isFilterOpen ? "rotate-180" : ""
+                }`}
+              >
+                expand_more
+              </span>
             </button>
-            <button
-              type="button"
-              onClick={() => setSelectedFilter("homey")}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                selectedFilter === "homey"
-                  ? "bg-[#0ea5e9] text-white shadow-xs scale-[1.02]"
-                  : "bg-white border border-neutral-200 text-neutral-700 hover:bg-sky-50"
-              }`}
-            >
-              ข่าวของ ABC Homey
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedFilter("company")}
-              style={
-                selectedFilter === "company"
-                  ? { backgroundColor: "#730f1b" }
-                  : undefined
-              }
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                selectedFilter === "company"
-                  ? "text-white shadow-xs scale-[1.02]"
-                  : "bg-white border border-neutral-200 text-neutral-700 hover:bg-rose-50"
-              }`}
-            >
-              ข่าวของบริษัท
-            </button>
+
+            {isFilterOpen && (
+              <div
+                role="listbox"
+                className="absolute right-0 mt-1.5 w-full min-w-[220px] bg-white rounded-xl shadow-lg border border-neutral-200 py-1.5 z-50"
+              >
+                {filterOptions.map((opt) => {
+                  const isActive = selectedFilter === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      role="option"
+                      aria-selected={isActive}
+                      onClick={() => {
+                        setSelectedFilter(opt.value);
+                        setIsFilterOpen(false);
+                      }}
+                      className={`w-full px-3.5 py-2.5 text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                        isActive
+                          ? "bg-neutral-100 text-neutral-900 font-semibold"
+                          : "text-neutral-700 hover:bg-neutral-50"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 truncate">
+                        <span
+                          className="w-2 h-2 rounded-full shrink-0"
+                          style={{ backgroundColor: opt.dotColor }}
+                        />
+                        <span className="truncate">{opt.label}</span>
+                      </span>
+                      {isActive && (
+                        <span className="material-symbols-outlined text-[16px] text-neutral-900 shrink-0">
+                          check
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
