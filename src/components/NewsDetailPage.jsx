@@ -126,6 +126,13 @@ export default function NewsDetailPage({
     [currentArticle]
   );
 
+  const firstBlockImage = useMemo(() => {
+    const found = blocks.find((b) => b.type === "image" && b.imageUrl);
+    return found?.imageUrl || "";
+  }, [blocks]);
+
+  const coverImage = firstBlockImage || currentArticle?.image || "";
+
   return (
     <main
       className="w-full pt-24 pb-20 bg-white min-h-[calc(100vh-80px)]"
@@ -157,10 +164,10 @@ export default function NewsDetailPage({
             {currentArticle?.date}
           </div>
 
-          {currentArticle?.image && (
+          {coverImage && (
             <div className="mb-10 rounded-xl overflow-hidden shadow-lg border border-neutral-200/80 bg-neutral-50">
               <img
-                src={currentArticle.image}
+                src={coverImage}
                 alt={currentArticle.title}
                 className="w-full max-h-[480px] object-cover"
               />
@@ -169,6 +176,17 @@ export default function NewsDetailPage({
 
           <div className="space-y-6 text-base sm:text-[17px] text-[#1e293b] leading-[1.85]">
             {blocks.map((block, idx) => {
+              // ข้ามรูปภาพแรกหากถูกใช้แสดงเป็นภาพปกด้านบนแล้ว เพื่อไม่ให้ซ้ำ
+              const firstImageIdx = blocks.findIndex(
+                (b) => b.type === "image" && b.imageUrl
+              );
+              if (
+                block.type === "image" &&
+                idx === firstImageIdx &&
+                block.imageUrl === coverImage
+              ) {
+                return null;
+              }
               if (block.type === "heading") {
                 return (
                   <h2
@@ -265,6 +283,11 @@ export default function NewsDetailPage({
                 ? "ABC Homey"
                 : "ข่าวของบริษัท";
 
+              const relFirstImg = Array.isArray(rawRel.blocks)
+                ? rawRel.blocks.find((b) => b.type === "image" && b.imageUrl)
+                : null;
+              const relImage = relFirstImg?.imageUrl || rel.image;
+
               return (
                 <article
                   key={rawRel.id}
@@ -275,7 +298,7 @@ export default function NewsDetailPage({
                 >
                   <div className="h-36 sm:h-40 overflow-hidden bg-neutral-200 relative">
                     <img
-                      src={rel.image}
+                      src={relImage}
                       alt={rel.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />

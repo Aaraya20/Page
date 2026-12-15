@@ -79,29 +79,38 @@ function getSortedHomeNews() {
   return defaultNews.slice(0, 3);
 }
 
-// ตัดเนื้อหาข่าวให้ยาวพอดีประมาณ 3 บรรทัด แล้วลงท้ายด้วย ... เสมอ
+// ดึงเนื้อหาบรรทัดแรกของข่าวมาแสดงบนการ์ด แล้วลงท้ายด้วย ... เสมอ
 function getHomeNewsSnippet(item, maxChars = 112) {
   let rawText = "";
 
   if (Array.isArray(item.blocks) && item.blocks.length > 0) {
-    rawText = item.blocks
-      .filter((b) => b.type !== "image")
-      .map((b) => b.text || b.text_th || "")
-      .join(" ");
+    const firstPara =
+      item.blocks.find(
+        (b) => b.type === "paragraph" && (b.text || b.text_th || "").trim()
+      ) ||
+      item.blocks.find(
+        (b) => b.type !== "image" && (b.text || b.text_th || "").trim()
+      );
+    rawText = firstPara ? firstPara.text || firstPara.text_th || "" : "";
   }
 
   if (!rawText) {
     rawText = item.content || item.summary || "";
   }
 
-  const normalized = rawText.replace(/\s+/g, " ").trim();
-  if (!normalized) return "";
+  const firstLine =
+    rawText
+      .split(/\r?\n/)
+      .map((line) => line.replace(/\s+/g, " ").trim())
+      .find(Boolean) || "";
 
-  if (normalized.length <= maxChars) {
-    return `${normalized}...`;
+  if (!firstLine) return "";
+
+  if (firstLine.length <= maxChars) {
+    return `${firstLine}...`;
   }
 
-  let cut = normalized.slice(0, maxChars).trimEnd();
+  let cut = firstLine.slice(0, maxChars).trimEnd();
   const lastSpace = cut.lastIndexOf(" ");
   if (lastSpace > maxChars - 22) {
     cut = cut.slice(0, lastSpace).trimEnd();
@@ -224,12 +233,15 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
         style={{ backgroundColor: accentColor }}
       />
 
-      {/* ภาพปกด้านบน */}
+      {/* ภาพปกด้านบน (ดึงจากรูปภาพแรกของข่าว) */}
       <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100 relative">
         <img
           alt={view.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
           src={
+            (Array.isArray(item.blocks) &&
+              item.blocks.find((b) => b.type === "image" && b.imageUrl)
+                ?.imageUrl) ||
             item.image ||
             "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"
           }
