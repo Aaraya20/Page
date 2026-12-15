@@ -370,7 +370,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
 
       <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <div
-          className={`flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-10 transition-all duration-700 ease-out ${
+          className={`relative z-30 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-10 transition-all duration-700 ease-out ${
             headerVisible
               ? "opacity-100 translate-y-0"
               : "opacity-0 translate-y-4"
@@ -410,7 +410,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
             {isFilterOpen && (
               <div
                 role="listbox"
-                className="absolute right-0 mt-1.5 w-full min-w-[220px] bg-white rounded-xl shadow-lg border border-neutral-200 py-1.5 z-50"
+                className="absolute left-0 md:left-auto md:right-0 mt-1.5 w-full min-w-[220px] bg-white rounded-xl shadow-lg border border-neutral-200 py-1.5 z-50"
               >
                 {filterOptions.map((opt) => {
                   const isActive = selectedFilter === opt.value;
