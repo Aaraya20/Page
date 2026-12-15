@@ -35,6 +35,13 @@ export default function App() {
     return () => window.removeEventListener("hashchange", checkHash);
   }, []);
 
+  // เลื่อนกลับขึ้นบนสุดเสมอหลังเปลี่ยนหน้าหรือเปิดข่าวใหม่
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [currentPage, selectedNews]);
+
   const navItems = [
     { label: "หน้าแรก", href: "#top", id: "home" },
     { label: "บริการ", href: "#services", id: "services" },
@@ -54,7 +61,6 @@ export default function App() {
     setPreviousPage(currentPage);
     setSelectedNews(articleItem);
     setCurrentPage("news-detail");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleBackFromDetails = () => {
@@ -222,7 +228,6 @@ export default function App() {
             onBack={handleBackFromDetails}
             onSelectArticle={(item) => {
               setSelectedNews(item);
-              window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             onNavigate={handleNavigate}
           />
