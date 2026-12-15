@@ -20,7 +20,7 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState("home");
   const [previousPage, setPreviousPage] = useState("home");
   const [selectedNews, setSelectedNews] = useState(null);
-  const [adminUser, setAdminUser] = useState("ศิริพร");
+  const [adminUser, setAdminUser] = useState("Admin");
 
   // เข้าหน้าแอดมินเมื่อ URL ลงท้ายด้วย #admin (ไม่มีปุ่มบนหน้าเว็บ)
   useEffect(() => {
@@ -64,7 +64,7 @@ export default function App() {
 
   const handleLoginSuccess = ({ username }) => {
     if (username && username.trim()) {
-      setAdminUser(username.split("@")[0]);
+      setAdminUser(username.trim());
     }
     setCurrentPage("admin-dashboard");
     window.scrollTo({ top: 0, behavior: "smooth" });

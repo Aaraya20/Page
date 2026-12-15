@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 export default function AddNewsTab({
-  adminUser = "ศิริพร วัฒนากุล",
+  adminUser = "Admin",
   onNewsPublished,
   onSaved,
 }) {

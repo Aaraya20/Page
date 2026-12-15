@@ -1,10 +1,131 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import AddNewsTab from "./AddNewsTab";
 import NewsHistoryTab from "./NewsHistoryTab";
 import InquiriesTab from "./InquiriesTab";
 
+const ANALYTICS_RANGES = [
+  {
+    key: "30d",
+    label: "1 – 31 ต.ค. 2569",
+    shortDesc: "รายเดือน (31 วัน)",
+    prevLabel: "31 ส.ค. – 30 ก.ย. 2569",
+    totalViews: "24,860",
+    prevViewsText: "จาก 22,039 ครั้งในช่วงก่อนหน้า",
+    changeText: "↑ 12.8%",
+    isPositive: true,
+    homeyCurrent: "2,760",
+    homeyPrev: "2,500",
+    homeyChange: "+10.4%",
+    homeyPositive: true,
+    xLabels: ["1 ต.ค.", "6 ต.ค.", "11 ต.ค.", "16 ต.ค.", "21 ต.ค.", "26 ต.ค.", "31 ต.ค."],
+    prevPath:
+      "M 30,135 L 55,128 L 85,125 L 115,130 L 140,118 L 168,124 L 195,138 L 222,122 L 250,115 L 278,128 L 305,108 L 332,130 L 360,115 L 388,124 L 415,102 L 442,120 L 470,126 L 498,112 L 525,106",
+    currPath:
+      "M 30,130 L 55,123 L 85,130 L 115,115 L 140,105 L 168,110 L 195,132 L 222,125 L 250,120 L 278,127 L 305,112 L 332,118 L 360,108 L 388,122 L 415,115 L 442,124 L 470,98 L 498,108 L 525,95",
+  },
+  {
+    key: "7d-0",
+    label: "25 – 31 ต.ค. 2569",
+    shortDesc: "ย้อนหลัง 7 วันล่าสุด",
+    prevLabel: "18 – 24 ต.ค. 2569",
+    totalViews: "6,140",
+    prevViewsText: "จาก 5,420 ครั้งในช่วงก่อนหน้า",
+    changeText: "↑ 13.3%",
+    isPositive: true,
+    homeyCurrent: "720",
+    homeyPrev: "635",
+    homeyChange: "+13.4%",
+    homeyPositive: true,
+    xLabels: ["25 ต.ค.", "26 ต.ค.", "27 ต.ค.", "28 ต.ค.", "29 ต.ค.", "30 ต.ค.", "31 ต.ค."],
+    prevPath:
+      "M 30,126 L 112,118 L 195,129 L 278,114 L 360,122 L 442,110 L 525,116",
+    currPath:
+      "M 30,118 L 112,106 L 195,114 L 278,96 L 360,102 L 442,88 L 525,82",
+  },
+  {
+    key: "7d-1",
+    label: "18 – 24 ต.ค. 2569",
+    shortDesc: "7 วัน (สัปดาห์ก่อนหน้า)",
+    prevLabel: "11 – 17 ต.ค. 2569",
+    totalViews: "5,420",
+    prevViewsText: "จาก 5,180 ครั้งในช่วงก่อนหน้า",
+    changeText: "↑ 4.6%",
+    isPositive: true,
+    homeyCurrent: "635",
+    homeyPrev: "600",
+    homeyChange: "+5.8%",
+    homeyPositive: true,
+    xLabels: ["18 ต.ค.", "19 ต.ค.", "20 ต.ค.", "21 ต.ค.", "22 ต.ค.", "23 ต.ค.", "24 ต.ค."],
+    prevPath:
+      "M 30,130 L 112,122 L 195,126 L 278,132 L 360,118 L 442,125 L 525,120",
+    currPath:
+      "M 30,124 L 112,116 L 195,120 L 278,112 L 360,118 L 442,106 L 525,110",
+  },
+  {
+    key: "7d-2",
+    label: "11 – 17 ต.ค. 2569",
+    shortDesc: "7 วัน (ย้อนหลัง 2 สัปดาห์)",
+    prevLabel: "4 – 10 ต.ค. 2569",
+    totalViews: "5,180",
+    prevViewsText: "จาก 5,310 ครั้งในช่วงก่อนหน้า",
+    changeText: "↓ 2.4%",
+    isPositive: false,
+    homeyCurrent: "600",
+    homeyPrev: "620",
+    homeyChange: "-3.2%",
+    homeyPositive: false,
+    xLabels: ["11 ต.ค.", "12 ต.ค.", "13 ต.ค.", "14 ต.ค.", "15 ต.ค.", "16 ต.ค.", "17 ต.ค."],
+    prevPath:
+      "M 30,118 L 112,114 L 195,122 L 278,110 L 360,116 L 442,112 L 525,108",
+    currPath:
+      "M 30,122 L 112,126 L 195,118 L 278,125 L 360,114 L 442,120 L 525,116",
+  },
+  {
+    key: "7d-3",
+    label: "4 – 10 ต.ค. 2569",
+    shortDesc: "7 วัน (ย้อนหลัง 3 สัปดาห์)",
+    prevLabel: "27 ก.ย. – 3 ต.ค. 2569",
+    totalViews: "5,310",
+    prevViewsText: "จาก 4,890 ครั้งในช่วงก่อนหน้า",
+    changeText: "↑ 8.6%",
+    isPositive: true,
+    homeyCurrent: "620",
+    homeyPrev: "565",
+    homeyChange: "+9.7%",
+    homeyPositive: true,
+    xLabels: ["4 ต.ค.", "5 ต.ค.", "6 ต.ค.", "7 ต.ค.", "8 ต.ค.", "9 ต.ค.", "10 ต.ค."],
+    prevPath:
+      "M 30,136 L 112,132 L 195,128 L 278,134 L 360,126 L 442,128 L 525,122",
+    currPath:
+      "M 30,128 L 112,120 L 195,116 L 278,122 L 360,110 L 442,115 L 525,106",
+  },
+];
+
 export default function AdminDashboard({ onLogout, adminUser }) {
   const [activeTab, setActiveTab] = useState("overview");
+  const [selectedRangeKey, setSelectedRangeKey] = useState("30d");
+  const [isRangeOpen, setIsRangeOpen] = useState(false);
+  const rangeDropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (
+        rangeDropdownRef.current &&
+        !rangeDropdownRef.current.contains(e.target)
+      ) {
+        setIsRangeOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
+
+  const currentRange =
+    ANALYTICS_RANGES.find((r) => r.key === selectedRangeKey) ||
+    ANALYTICS_RANGES[0];
+
+  const currentAdmin = (adminUser || "Admin").trim();
+  const adminInitial = currentAdmin.charAt(0).toUpperCase() || "A";
 
   const [activeUsers, setActiveUsers] = useState(() => {
     return localStorage.getItem("stat_active_users") || "300";
@@ -22,13 +143,13 @@ export default function AdminDashboard({ onLogout, adminUser }) {
       time: "28 ต.ค. 2569 · 10:42 น.",
       label: "ผู้ใช้งานจริง",
       change: "280 → 300",
-      by: "ศิริพร วัฒนากุล",
+      by: "Admin",
     },
     {
       time: "24 ต.ค. 2569 · 14:15 น.",
       label: "ผู้ทดลองใช้",
       change: "200 → 250",
-      by: "ศิริพร วัฒนากุล",
+      by: "Admin",
     },
   ]);
 
@@ -109,7 +230,7 @@ export default function AdminDashboard({ onLogout, adminUser }) {
         time: timeStr,
         label: "ผู้ใช้งานจริง",
         change: `${prevActive} → ${activeUsers}`,
-        by: adminUser || "ศิริพร วัฒนากุล",
+        by: currentAdmin,
       });
     }
     if (prevPilot !== pilotUsers) {
@@ -117,7 +238,7 @@ export default function AdminDashboard({ onLogout, adminUser }) {
         time: timeStr,
         label: "ผู้ทดลองใช้",
         change: `${prevPilot} → ${pilotUsers}`,
-        by: adminUser || "ศิริพร วัฒนากุล",
+        by: currentAdmin,
       });
     }
 
@@ -286,10 +407,10 @@ export default function AdminDashboard({ onLogout, adminUser }) {
 
             <div className="flex items-center space-x-1.5 sm:space-x-2 pl-1">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs sm:text-sm font-semibold">
-                ศ
+                {adminInitial}
               </div>
               <span className="text-xs sm:text-sm font-medium text-slate-700">
-                {adminUser || "ศิริพร"}
+                {currentAdmin}
               </span>
             </div>
 
@@ -400,16 +521,13 @@ export default function AdminDashboard({ onLogout, adminUser }) {
           <>
             <div>
               <nav className="flex items-center space-x-1.5 text-[11px] sm:text-xs text-slate-400 mb-1">
-                <span>จัดการเนื้อหา</span>
-                <span>/</span>
+              
                 <span className="text-slate-600 font-normal">ภาพรวมเว็บไซต์</span>
               </nav>
               <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                 ภาพรวมเว็บไซต์
               </h1>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                ติดตามการเข้าชม จัดการผลิตภัณฑ์ และอัปเดตตัวเลขความสำเร็จได้ในที่เดียว
-              </p>
+            
             </div>
 
             <section className="bg-white rounded-xl border border-slate-200/90 p-4 sm:p-6 shadow-sm">
@@ -439,25 +557,80 @@ export default function AdminDashboard({ onLogout, adminUser }) {
                   </span>
                 </div>
 
-                <button
-                  className="inline-flex items-center space-x-2 px-3 py-1.5 border border-slate-200 rounded-lg text-[11px] sm:text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer self-start sm:self-auto"
-                  type="button"
-                >
-                  <svg
-                    className="w-4 h-4 text-slate-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+                <div className="relative self-start sm:self-auto" ref={rangeDropdownRef}>
+                  <button
+                    onClick={() => setIsRangeOpen((prev) => !prev)}
+                    aria-expanded={isRangeOpen}
+                    className="inline-flex items-center space-x-2 px-3 py-1.5 border border-slate-200 rounded-lg text-[11px] sm:text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                    type="button"
                   >
-                    <path
-                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                    />
-                  </svg>
-                  <span>1 – 31 ต.ค. 2569</span>
-                </button>
+                    <svg
+                      className="w-4 h-4 text-slate-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                    <span>{currentRange.label}</span>
+                    <svg
+                      className={`w-3.5 h-3.5 text-slate-400 transition-transform ${
+                        isRangeOpen ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M19 9l-7 7-7-7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </button>
+
+                  {isRangeOpen && (
+                    <div className="absolute right-0 mt-1.5 w-60 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 z-40">
+                      <div className="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        เลือกช่วงเวลาย้อนหลัง (7 วัน / 1 เดือน)
+                      </div>
+                      {ANALYTICS_RANGES.map((range) => {
+                        const isActive = range.key === selectedRangeKey;
+                        return (
+                          <button
+                            key={range.key}
+                            type="button"
+                            onClick={() => {
+                              setSelectedRangeKey(range.key);
+                              setIsRangeOpen(false);
+                            }}
+                            className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                              isActive
+                                ? "bg-blue-50 text-blue-700 font-semibold"
+                                : "text-slate-700 hover:bg-slate-50"
+                            }`}
+                          >
+                            <div className="flex flex-col">
+                              <span>{range.label}</span>
+                              <span className="text-[10px] text-slate-400 font-normal">
+                                {range.shortDesc}
+                              </span>
+                            </div>
+                            {isActive && (
+                              <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 sm:pt-5">
@@ -474,13 +647,19 @@ export default function AdminDashboard({ onLogout, adminUser }) {
 
                     <div className="flex flex-wrap items-baseline gap-2 sm:gap-3 mb-4">
                       <span className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-                        24,860
+                        {currentRange.totalViews}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] sm:text-xs font-semibold bg-emerald-50 text-emerald-700">
-                        ↑ 12.8%
+                      <span
+                        className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] sm:text-xs font-semibold ${
+                          currentRange.isPositive
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-rose-50 text-rose-600"
+                        }`}
+                      >
+                        {currentRange.changeText}
                       </span>
                       <span className="text-[11px] sm:text-xs text-slate-400">
-                        จาก 22,039 ครั้งในช่วงก่อนหน้า
+                        {currentRange.prevViewsText}
                       </span>
                     </div>
 
@@ -558,7 +737,7 @@ export default function AdminDashboard({ onLogout, adminUser }) {
                           </text>
 
                           <path
-                            d="M 30,135 L 55,128 L 85,125 L 115,130 L 140,118 L 168,124 L 195,138 L 222,122 L 250,115 L 278,128 L 305,108 L 332,130 L 360,115 L 388,124 L 415,102 L 442,120 L 470,126 L 498,112 L 525,106"
+                            d={currentRange.prevPath}
                             fill="none"
                             stroke="#cbd5e1"
                             strokeDasharray="3,3"
@@ -566,12 +745,12 @@ export default function AdminDashboard({ onLogout, adminUser }) {
                           />
 
                           <path
-                            d="M 30,130 L 55,123 L 85,130 L 115,115 L 140,105 L 168,110 L 195,132 L 222,125 L 250,120 L 278,127 L 305,112 L 332,118 L 360,108 L 388,122 L 415,115 L 442,124 L 470,98 L 498,108 L 525,95 L 525,150 L 30,150 Z"
+                            d={`${currentRange.currPath} L 525,150 L 30,150 Z`}
                             fill="url(#areaGradient)"
                           />
 
                           <path
-                            d="M 30,130 L 55,123 L 85,130 L 115,115 L 140,105 L 168,110 L 195,132 L 222,125 L 250,120 L 278,127 L 305,112 L 332,118 L 360,108 L 388,122 L 415,115 L 442,124 L 470,98 L 498,108 L 525,95"
+                            d={currentRange.currPath}
                             fill="none"
                             stroke="#2563eb"
                             strokeLinecap="round"
@@ -582,33 +761,28 @@ export default function AdminDashboard({ onLogout, adminUser }) {
                       </div>
 
                       <div className="flex justify-between text-[10px] sm:text-[11px] text-slate-400 pt-1.5 px-2 sm:px-4">
-                        <span>1 ต.ค.</span>
-                        <span>6 ต.ค.</span>
-                        <span>11 ต.ค.</span>
-                        <span>16 ต.ค.</span>
-                        <span>21 ต.ค.</span>
-                        <span>26 ต.ค.</span>
-                        <span>31 ต.ค.</span>
+                        {currentRange.xLabels.map((lbl) => (
+                          <span key={lbl}>{lbl}</span>
+                        ))}
                       </div>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4 mt-4 text-[11px] sm:text-xs">
                       <div className="flex items-center space-x-2">
                         <span className="w-4 h-0.5 bg-blue-600 rounded" />
-                        <span className="text-slate-600">1 – 31 ต.ค. 2569</span>
+                        <span className="text-slate-600">
+                          {currentRange.label}
+                        </span>
                       </div>
                       <div className="flex items-center space-x-2">
                         <span className="w-4 h-0.5 border-b border-dashed border-slate-400" />
                         <span className="text-slate-400">
-                          31 ส.ค. – 30 ก.ย. 2569
+                          {currentRange.prevLabel}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-[10px] sm:text-[11px] text-slate-400 mt-3 pt-3 border-t border-slate-100">
-                    นับการเปิดดูทุกเพจบนเว็บไซต์ รวมการเข้าชมซ้ำ ไม่ใช่จำนวนผู้ใช้ที่ไม่ซ้ำกัน
-                  </p>
                 </div>
 
                 <div className="lg:col-span-5 lg:border-l lg:border-slate-100 lg:pl-6 flex flex-col justify-between">
@@ -618,17 +792,24 @@ export default function AdminDashboard({ onLogout, adminUser }) {
                         ยอดเข้าชม Services แต่ละรายการ
                       </span>
                       <span className="text-[10px] sm:text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full font-medium">
-                        3 รายการ
+                        1 รายการ
                       </span>
                     </div>
 
                     <div className="flex items-baseline space-x-2 mb-4">
                       <span className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-                        8,420
+                        {currentRange.homeyCurrent}
                       </span>
                       <span className="text-xs text-slate-500">ครั้ง</span>
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] sm:text-[11px] font-semibold bg-emerald-50 text-emerald-700 ml-1">
-                        ↑ 9.1%
+                      <span
+                        className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] sm:text-[11px] font-semibold ml-1 ${
+                          currentRange.homeyPositive
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-rose-50 text-rose-600"
+                        }`}
+                      >
+                        {currentRange.homeyPositive ? "↑" : "↓"}{" "}
+                        {currentRange.homeyChange.replace(/^[+-]/, "")}
                       </span>
                     </div>
 
@@ -640,31 +821,7 @@ export default function AdminDashboard({ onLogout, adminUser }) {
                         <div className="col-span-2 text-right">เทียบ (%)</div>
                       </div>
 
-                      <div className="grid grid-cols-12 items-center py-2.5 sm:py-3 border-b border-slate-100">
-                        <div className="col-span-6 pr-2">
-                          <div className="flex items-center space-x-1.5 font-medium text-slate-800 text-[11px] sm:text-xs">
-                            <span className="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0" />
-                            <span className="truncate">ABC Gauge Reader</span>
-                          </div>
-                          <div className="w-full bg-slate-100 h-1.5 rounded-full mt-1.5 overflow-hidden">
-                            <div
-                              className="bg-blue-600 h-full rounded-full"
-                              style={{ width: "65%" }}
-                            />
-                          </div>
-                        </div>
-                        <div className="col-span-2 text-right font-semibold text-slate-800 text-[11px] sm:text-xs">
-                          4,280
-                        </div>
-                        <div className="col-span-2 text-right text-slate-400 text-[11px] sm:text-xs">
-                          3,770
-                        </div>
-                        <div className="col-span-2 text-right font-semibold text-emerald-600 text-[11px] sm:text-xs">
-                          +13.5%
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-12 items-center py-2.5 sm:py-3 border-b border-slate-100">
+                      <div className="grid grid-cols-12 items-center py-2.5 sm:py-3">
                         <div className="col-span-6 pr-2">
                           <div className="flex items-center space-x-1.5 font-medium text-slate-800 text-[11px] sm:text-xs">
                             <span className="w-2 h-2 rounded-full bg-sky-400 flex-shrink-0" />
@@ -673,86 +830,35 @@ export default function AdminDashboard({ onLogout, adminUser }) {
                           <div className="w-full bg-slate-100 h-1.5 rounded-full mt-1.5 overflow-hidden">
                             <div
                               className="bg-sky-400 h-full rounded-full"
-                              style={{ width: "45%" }}
+                              style={{ width: "100%" }}
                             />
                           </div>
                         </div>
                         <div className="col-span-2 text-right font-semibold text-slate-800 text-[11px] sm:text-xs">
-                          2,760
+                          {currentRange.homeyCurrent}
                         </div>
                         <div className="col-span-2 text-right text-slate-400 text-[11px] sm:text-xs">
-                          2,500
+                          {currentRange.homeyPrev}
                         </div>
-                        <div className="col-span-2 text-right font-semibold text-emerald-600 text-[11px] sm:text-xs">
-                          +10.4%
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-12 items-center py-2.5 sm:py-3">
-                        <div className="col-span-6 pr-2">
-                          <div className="flex items-center space-x-1.5 font-medium text-slate-800 text-[11px] sm:text-xs">
-                            <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />
-                            <span className="truncate">SGD platform</span>
-                          </div>
-                          <div className="w-full bg-slate-100 h-1.5 rounded-full mt-1.5 overflow-hidden">
-                            <div
-                              className="bg-emerald-500 h-full rounded-full"
-                              style={{ width: "25%" }}
-                            />
-                          </div>
-                        </div>
-                        <div className="col-span-2 text-right font-semibold text-slate-800 text-[11px] sm:text-xs">
-                          1,380
-                        </div>
-                        <div className="col-span-2 text-right text-slate-400 text-[11px] sm:text-xs">
-                          1,450
-                        </div>
-                        <div className="col-span-2 text-right font-semibold text-rose-500 text-[11px] sm:text-xs">
-                          -4.8%
+                        <div
+                          className={`col-span-2 text-right font-semibold text-[11px] sm:text-xs ${
+                            currentRange.homeyPositive
+                              ? "text-emerald-600"
+                              : "text-rose-500"
+                          }`}
+                        >
+                          {currentRange.homeyChange}
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-[10px] sm:text-[11px] text-slate-400 mt-4 pt-3 border-t border-slate-100">
-                    ยอดเปิดดูหน้ารายละเอียด Services เป็นส่วนหนึ่งของยอดเข้าชมเพจทั้งหมด ไม่ใช่ยอดที่นำมาบวกเพิ่ม
-                  </p>
+                
                 </div>
               </div>
             </section>
 
             <section className="space-y-3 sm:space-y-4 mt-5 sm:mt-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <div className="text-blue-600">
-                    <svg
-                      className="w-5 h-5 sm:w-6 sm:h-6"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                      />
-                    </svg>
-                  </div>
-                  <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-                    Trust &amp; Statistics
-                  </h2>
-                </div>
-                <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-600 border border-blue-100 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />{" "}
-                  REQ-005
-                </span>
-              </div>
-
-              <p className="text-xs text-slate-500">
-                อัปเดตตัวเลขความสำเร็จที่แสดงบนเว็บไซต์ได้ตลอดเวลา
-              </p>
-
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
                 <div className="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-sm space-y-5 sm:space-y-6">
                   <div className="bg-blue-50/70 border border-blue-100 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2.5 text-[11px] sm:text-xs text-blue-700">
@@ -769,9 +875,7 @@ export default function AdminDashboard({ onLogout, adminUser }) {
                         strokeWidth="2"
                       />
                     </svg>
-                    <span>
-                      ตัวเลขที่แอดมินกรอกเอง ไม่ใช่ Analytics อัตโนมัติ · ใช้สำหรับแสดงในหน้า Home และหน้า Partner
-                    </span>
+                    
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
@@ -827,7 +931,7 @@ export default function AdminDashboard({ onLogout, adminUser }) {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-4 border-t border-slate-100">
                     <div className="text-[11px] sm:text-xs text-slate-400 space-y-0.5">
                       <div>
-                        อัปเดตล่าสุดโดย {adminUser || "ศิริพร วัฒนากุล"}
+                        อัปเดตล่าสุดโดย {currentAdmin}
                       </div>
                       <div>{lastUpdated}</div>
                     </div>
@@ -905,9 +1009,7 @@ export default function AdminDashboard({ onLogout, adminUser }) {
                     ))}
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 text-[10px] sm:text-[11px] text-slate-400 leading-relaxed">
-                    แยกจากรายงานการเข้าชมด้านบน เพื่อให้ตรวจสอบการปรับตัวเลขโดยผู้ดูแลได้ชัดเจน
-                  </div>
+              
                 </div>
               </div>
             </section>
