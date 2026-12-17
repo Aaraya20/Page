@@ -155,24 +155,28 @@ const statusOptions = [
     label: "รอติดต่อกลับ",
     btnClass: "bg-amber-50 text-amber-700 border-amber-200",
     dotClass: "bg-amber-500",
+    rowClass: "bg-amber-50/55 hover:bg-amber-50/90",
   },
   {
     value: "progress",
     label: "กำลังดำเนินการ",
     btnClass: "bg-blue-50 text-blue-700 border-blue-200",
     dotClass: "bg-blue-600",
+    rowClass: "bg-blue-50/55 hover:bg-blue-50/90",
   },
   {
     value: "completed",
     label: "ปิดการขายแล้ว",
     btnClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
     dotClass: "bg-emerald-500",
+    rowClass: "bg-emerald-50/55 hover:bg-emerald-50/90",
   },
   {
     value: "cancelled",
     label: "ยกเลิก / ไม่ผ่าน",
     btnClass: "bg-slate-100 text-slate-600 border-slate-300",
     dotClass: "bg-slate-400",
+    rowClass: "bg-slate-100/75 hover:bg-slate-100",
   },
 ];
 
@@ -847,8 +851,8 @@ export default function InquiriesTab({ onBackOverview }) {
                 return (
                   <tr
                     key={row.id}
-                    className={`hover:bg-slate-50/70 transition-colors group ${
-                      row.isNew ? "bg-amber-50/40" : ""
+                    className={`transition-colors group ${
+                      currentStatusObj.rowClass
                     } ${isDropdownOpen ? "relative z-40" : ""}`}
                   >
                     <td className="py-3.5 px-3 text-center">
