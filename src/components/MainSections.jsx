@@ -264,13 +264,7 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
                 {firstImgCaption}
               </div>
             )}
-            <AbcHomeyVideoModal
-        isOpen={isVideoOpen}
-        onClose={() => setIsVideoOpen(false)}
-        onOpenDetails={onOpenDetails}
-        onNavigateContact={onNavigate}
-      />
-    </>
+          </>
         );
       })()}
 
