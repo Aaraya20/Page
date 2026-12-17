@@ -314,6 +314,20 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
     showNotice("บันทึกการแก้ไขเนื้อหาข่าวเรียบร้อยแล้ว");
   };
 
+  const handleToggleStatus = (row) => {
+    const nextStatus = row.status === "published" ? "draft" : "published";
+    const nextRows = articles.map((a) =>
+      a.id === row.id ? { ...a, status: nextStatus } : a
+    );
+    setArticles(nextRows);
+    persistRowsToStorage(nextRows);
+    showNotice(
+      nextStatus === "draft"
+        ? `เปลี่ยน "${row.title}" เป็นฉบับร่างแล้ว (ซ่อนจากหน้าเว็บ)`
+        : `เผยแพร่ "${row.title}" ขึ้นหน้าเว็บแล้ว`
+    );
+  };
+
   const handleDeleteRow = (row) => {
     if (!confirm(`ยืนยันการลบข่าวสาร "${row.title}" ?`)) return;
     const nextRows = articles.filter((a) => a.id !== row.id);
@@ -882,9 +896,14 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
                         </div>
 
                         <div className="flex flex-col min-w-0">
-                          <span className="text-[15px] font-bold text-slate-900 group-hover:text-blue-700 transition-colors line-clamp-1">
+                          <button
+                            type="button"
+                            onClick={() => setPreviewItem(row)}
+                            className="text-left text-[15px] font-bold text-slate-900 hover:text-blue-700 hover:underline transition-colors line-clamp-1 cursor-pointer"
+                            title="คลิกเพื่อดูตัวอย่างข่าว"
+                          >
                             {row.title}
-                          </span>
+                          </button>
                           <p className="text-[13px] text-slate-500 line-clamp-1 mt-0.5">
                             {row.summary}
                           </p>
@@ -980,12 +999,20 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
                       <div className="flex items-center justify-center gap-1">
                         <button
                           type="button"
-                          onClick={() => setPreviewItem(row)}
-                          title="ดูรายละเอียด"
-                          className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                          onClick={() => handleToggleStatus(row)}
+                          title={
+                            isPublished
+                              ? "เปลี่ยนเป็นฉบับร่าง (ซ่อนจากหน้าเว็บ)"
+                              : "เผยแพร่ข่าวขึ้นหน้าเว็บ"
+                          }
+                          className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                            isPublished
+                              ? "text-slate-500 hover:text-amber-600 hover:bg-amber-50"
+                              : "text-amber-600 hover:text-blue-600 hover:bg-blue-50"
+                          }`}
                         >
                           <span className="material-symbols-outlined text-[18px]">
-                            visibility
+                            {isPublished ? "visibility" : "visibility_off"}
                           </span>
                         </button>
                         <button

@@ -63,11 +63,13 @@ function getSortedHomeNews() {
     const stored = localStorage.getItem("the8thfloor_news");
     if (stored) {
       const parsed = JSON.parse(stored);
-      const published = Array.isArray(parsed)
-        ? parsed.filter((item) => item.status === "published")
-        : [];
-      if (published.length > 0) {
-        const combined = [...published, ...defaultNews].sort(
+      if (Array.isArray(parsed)) {
+        const storedIds = new Set(parsed.map((item) => String(item.id)));
+        const published = parsed.filter((item) => item.status === "published");
+        const remainingDefaults = defaultNews.filter(
+          (d) => !storedIds.has(String(d.id))
+        );
+        const combined = [...published, ...remainingDefaults].sort(
           (a, b) => (b.timestampMs || b.id || 0) - (a.timestampMs || a.id || 0)
         );
         return combined.slice(0, 3);

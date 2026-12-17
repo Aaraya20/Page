@@ -50,18 +50,23 @@ const fallbackArticles = [
 
 function getAllPublishedArticles() {
   let published = [];
+  let remainingDefaults = fallbackArticles;
   try {
     const stored = localStorage.getItem("the8thfloor_news");
     if (stored) {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed)) {
+        const storedIds = new Set(parsed.map((item) => String(item.id)));
         published = parsed.filter((item) => item.status === "published");
+        remainingDefaults = fallbackArticles.filter(
+          (d) => !storedIds.has(String(d.id))
+        );
       }
     }
   } catch (err) {
     console.error("Failed to read published news:", err);
   }
-  return [...published, ...fallbackArticles].sort(
+  return [...published, ...remainingDefaults].sort(
     (a, b) => (b.timestampMs || b.id || 0) - (a.timestampMs || a.id || 0)
   );
 }
