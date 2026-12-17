@@ -586,15 +586,26 @@ export default function AddNewsTab({
                 <div className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                   1. ตัวอย่างการแสดงผลบนหน้าปกการ์ดข่าว (รูปแรก + เนื้อหาบรรทัดแรก)
                 </div>
-                <div className="max-w-[380px] bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-sm">
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100">
-                    <img
-                      src={previewArticle.image}
-                      alt={previewArticle.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-5 space-y-2.5">
+                {(() => {
+                  const firstImgCaption =
+                    previewArticle.blocks
+                      .find((b) => b.type === "image" && b.imageUrl)
+                      ?.caption?.trim() || "";
+                  return (
+                    <div className="max-w-[380px] bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-sm">
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100">
+                        <img
+                          src={previewArticle.image}
+                          alt={firstImgCaption || previewArticle.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      {firstImgCaption && (
+                        <div className="px-4 py-1.5 text-center text-xs text-neutral-500 bg-neutral-50 border-b border-neutral-100">
+                          {firstImgCaption}
+                        </div>
+                      )}
+                      <div className="p-5 space-y-2.5">
                     <h3 className="text-base font-bold text-[#1e293b] leading-snug">
                       {previewArticle.title}
                     </h3>
@@ -617,6 +628,8 @@ export default function AddNewsTab({
                     </p>
                   </div>
                 </div>
+                  );
+                })()}
               </div>
 
               {/* 2. ตัวอย่างหน้ารายละเอียดข่าวจริง */}
@@ -632,15 +645,26 @@ export default function AddNewsTab({
                     By {previewArticle.author} / {previewArticle.date}
                   </div>
 
-                  {previewArticle.image && (
-                    <div className="mb-8 rounded-xl overflow-hidden shadow-md border border-neutral-200/80 bg-neutral-50">
-                      <img
-                        src={previewArticle.image}
-                        alt={previewArticle.title}
-                        className="w-full max-h-[420px] object-cover"
-                      />
-                    </div>
-                  )}
+                  {previewArticle.image && (() => {
+                    const firstImgCaption =
+                      previewArticle.blocks
+                        .find((b) => b.type === "image" && b.imageUrl)
+                        ?.caption?.trim() || "";
+                    return (
+                      <figure className="mb-8 rounded-xl overflow-hidden shadow-md border border-neutral-200/80 bg-neutral-50">
+                        <img
+                          src={previewArticle.image}
+                          alt={firstImgCaption || previewArticle.title}
+                          className="w-full max-h-[420px] object-cover"
+                        />
+                        {firstImgCaption && (
+                          <figcaption className="px-4 py-2.5 text-center text-xs sm:text-sm text-neutral-500 bg-white border-t border-neutral-200/70">
+                            {firstImgCaption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    );
+                  })()}
 
                   <div className="space-y-6 text-base sm:text-[17px] text-[#1e293b] leading-[1.85]">
                     {previewArticle.blocks.map((block, idx) => {

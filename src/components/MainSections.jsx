@@ -234,23 +234,36 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
       />
 
       {/* ภาพปกด้านบน (ดึงจากรูปภาพแรกของข่าว) */}
-      <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100 relative">
-        <img
-          alt={view.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-          src={
-            (Array.isArray(item.blocks) &&
-              item.blocks.find((b) => b.type === "image" && b.imageUrl)
-                ?.imageUrl) ||
-            item.image ||
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"
-          }
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = isHomey ? "/A5.jpg" : "/A1.png";
-          }}
-        />
-      </div>
+      {(() => {
+        const firstImgBlock = Array.isArray(item.blocks)
+          ? item.blocks.find((b) => b.type === "image" && b.imageUrl)
+          : null;
+        const firstImgCaption = firstImgBlock?.caption?.trim() || "";
+        return (
+          <>
+            <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100 relative">
+              <img
+                alt={firstImgCaption || view.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                src={
+                  firstImgBlock?.imageUrl ||
+                  item.image ||
+                  "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"
+                }
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = isHomey ? "/A5.jpg" : "/A1.png";
+                }}
+              />
+            </div>
+            {firstImgCaption && (
+              <div className="px-4 py-1.5 text-center text-xs text-slate-500 bg-neutral-50 border-b border-neutral-100">
+                {firstImgCaption}
+              </div>
+            )}
+          </>
+        );
+      })()}
 
       {/* เนื้อหาในการ์ด */}
       <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between">

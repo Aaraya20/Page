@@ -126,12 +126,13 @@ export default function NewsDetailPage({
     [currentArticle]
   );
 
-  const firstBlockImage = useMemo(() => {
-    const found = blocks.find((b) => b.type === "image" && b.imageUrl);
-    return found?.imageUrl || "";
-  }, [blocks]);
+  const firstImageBlock = useMemo(
+    () => blocks.find((b) => b.type === "image" && b.imageUrl) || null,
+    [blocks]
+  );
 
-  const coverImage = firstBlockImage || currentArticle?.image || "";
+  const coverImage = firstImageBlock?.imageUrl || currentArticle?.image || "";
+  const coverCaption = firstImageBlock?.caption?.trim() || "";
 
   return (
     <main
@@ -165,13 +166,18 @@ export default function NewsDetailPage({
           </div>
 
           {coverImage && (
-            <div className="mb-10 rounded-xl overflow-hidden shadow-lg border border-neutral-200/80 bg-neutral-50">
+            <figure className="mb-10 rounded-xl overflow-hidden shadow-lg border border-neutral-200/80 bg-neutral-50">
               <img
                 src={coverImage}
-                alt={currentArticle.title}
+                alt={coverCaption || currentArticle.title}
                 className="w-full max-h-[480px] object-cover"
               />
-            </div>
+              {coverCaption && (
+                <figcaption className="px-4 py-2.5 text-center text-xs sm:text-sm text-neutral-500 bg-white border-t border-neutral-200/70">
+                  {coverCaption}
+                </figcaption>
+              )}
+            </figure>
           )}
 
           <div className="space-y-6 text-base sm:text-[17px] text-[#1e293b] leading-[1.85]">
