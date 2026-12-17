@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import PageHero from "./PageHero";
+import AbcHomeyVideoModal from "./AbcHomeyVideoModal";
 
 export default function ServicesPage({ onNavigate, onOpenDetails }) {
   const [cardsVisible, setCardsVisible] = useState(false);
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -72,7 +74,10 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
 
                   <a
                     href="#abc-homey-video"
-                    onClick={(e) => e.preventDefault()}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setIsVideoOpen(true);
+                    }}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[18px]">
@@ -189,6 +194,12 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
           </div>
         </div>
       </section>
+      <AbcHomeyVideoModal
+        isOpen={isVideoOpen}
+        onClose={() => setIsVideoOpen(false)}
+        onOpenDetails={onOpenDetails}
+        onNavigateContact={onNavigate}
+      />
     </div>
   );
 }

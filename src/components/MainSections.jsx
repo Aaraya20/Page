@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import AbcHomeyVideoModal from "./AbcHomeyVideoModal";
 
 const defaultNews = [
   {
@@ -263,7 +264,13 @@ function HomeNewsCard({ item, index, onOpenNewsDetail, onNavigate }) {
                 {firstImgCaption}
               </div>
             )}
-          </>
+            <AbcHomeyVideoModal
+        isOpen={isVideoOpen}
+        onClose={() => setIsVideoOpen(false)}
+        onOpenDetails={onOpenDetails}
+        onNavigateContact={onNavigate}
+      />
+    </>
         );
       })()}
 
@@ -325,6 +332,7 @@ export default function MainSections({
 }) {
   const [stats, setStats] = useState(() => getStatsFromStorage());
   const [latestNews, setLatestNews] = useState(() => getSortedHomeNews());
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
 
   const syncAll = useCallback(() => {
     setStats(getStatsFromStorage());
@@ -507,7 +515,10 @@ export default function MainSections({
                   <a
                     className="inline-flex items-center gap-1.5 sm:gap-2 text-white hover:text-sky-200 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
                     href="#abc-homey-video"
-                    onClick={(e) => e.preventDefault()}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setIsVideoOpen(true);
+                    }}
                   >
                     <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/20 flex items-center justify-center">
                       <span className="material-symbols-outlined text-[15px] sm:text-[18px]">
@@ -586,6 +597,12 @@ export default function MainSections({
           </div>
         </div>
       </section>
+      <AbcHomeyVideoModal
+        isOpen={isVideoOpen}
+        onClose={() => setIsVideoOpen(false)}
+        onOpenDetails={onOpenDetails}
+        onNavigateContact={onNavigate}
+      />
     </>
   );
 }

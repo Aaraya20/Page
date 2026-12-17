@@ -328,6 +328,33 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
     );
   };
 
+  const handleBulkStatus = (nextStatus) => {
+    if (selectedIds.length === 0) return;
+    const idSet = new Set(selectedIds);
+    const nextRows = articles.map((a) =>
+      idSet.has(a.id) ? { ...a, status: nextStatus } : a
+    );
+    setArticles(nextRows);
+    persistRowsToStorage(nextRows);
+    setSelectedIds([]);
+    showNotice(
+      nextStatus === "published"
+        ? `เผยแพร่ ${idSet.size} บทความที่เลือกแล้ว`
+        : `เปลี่ยน ${idSet.size} บทความที่เลือกเป็นฉบับร่างแล้ว`
+    );
+  };
+
+  const handleBulkDelete = () => {
+    if (selectedIds.length === 0) return;
+    if (!confirm(`ยืนยันการลบ ${selectedIds.length} บทความที่เลือก ?`)) return;
+    const idSet = new Set(selectedIds);
+    const nextRows = articles.filter((a) => !idSet.has(a.id));
+    setArticles(nextRows);
+    persistRowsToStorage(nextRows);
+    setSelectedIds([]);
+    showNotice(`ลบ ${idSet.size} บทความเรียบร้อยแล้ว`);
+  };
+
   const handleDeleteRow = (row) => {
     if (!confirm(`ยืนยันการลบข่าวสาร "${row.title}" ?`)) return;
     const nextRows = articles.filter((a) => a.id !== row.id);
@@ -839,6 +866,36 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
 
       {/* News Data Table Container */}
       <section className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+        {selectedIds.length > 0 && (
+          <div className="px-4 py-2.5 bg-blue-50 border-b border-blue-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-blue-900">
+              เลือกอยู่ {selectedIds.length} รายการ
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleBulkStatus("published")}
+                className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold cursor-pointer"
+              >
+                เผยแพร่ที่เลือก
+              </button>
+              <button
+                type="button"
+                onClick={() => handleBulkStatus("draft")}
+                className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold cursor-pointer"
+              >
+                เปลี่ยนเป็นฉบับร่าง
+              </button>
+              <button
+                type="button"
+                onClick={handleBulkDelete}
+                className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold cursor-pointer"
+              >
+                ลบที่เลือก
+              </button>
+            </div>
+          </div>
+        )}
         <div className="overflow-x-auto w-full">
           <table className="w-full text-left border-collapse">
             <thead>
