@@ -4,70 +4,71 @@ const STORAGE_KEY = "the8thfloor_news";
 
 const defaultArticles = [
   {
-    id: 1025,
-    code: "ID: 025",
-    timestampMs: new Date("2025-04-20T09:30:00").getTime(),
+    id: "default-1",
+    code: "ID: 001",
+    timestampMs: new Date("2025-04-20T10:00:00").getTime(),
     dateLabel: "20 เม.ย. 2568",
-    timeLabel: "09:30 น.",
+    timeLabel: "10:00 น.",
     categoryKey: "pr",
-    categoryLabel: "ข่าวประชาสัมพันธ์องค์กร / PR",
+    categoryLabel: "ข่าวของบริษัท",
     service: "Corporate",
-    serviceBadgeText: "ภาพรวมบริษัท (Corporate)",
+    serviceBadgeText: "ข่าวของบริษัท",
     serviceSubText: "The 8th Floor Ltd.",
     status: "published",
     author: "ศิริพร วัฒนากุล",
     views: 2450,
     title:
-      "The 8th Floor ร่วมลงนาม MOU พัฒนาสมาร์ตซิตี้และโครงข่าย IoT ระดับภูมิภาค",
+      "บริษัท ดิเอทฟลอร์ จำกัด ลงนามความร่วมมือวิจัยและพัฒนาอุปกรณ์ IoT เพื่อความยั่งยืน",
     summary:
-      "ผลักดันโครงสร้างพื้นฐาน IoT อัจฉริยะและการใช้ข้อมูลเพื่อพัฒนาคุณภาพชีวิตในเขตเมืองอุตสาหกรรม",
+      "เดินหน้าผลักดันโซลูชันด้านการประหยัดพลังงานและการนำเทคโนโลยีอัตโนมัติมาประยุกต์ใช้ในอุตสาหกรรมไทย เพื่อยกระดับมาตรฐานการบริหารจัดการพลังงานอย่างยั่งยืน",
     content:
-      "ผลักดันโครงสร้างพื้นฐาน IoT อัจฉริยะและการใช้ข้อมูลเพื่อพัฒนาคุณภาพชีวิตในเขตเมืองอุตสาหกรรมและชุมชนท้องถิ่นอย่างยั่งยืน",
+      "บริษัท ดิเอทฟลอร์ จำกัด (The 8th Floor Co., Ltd.) เดินหน้าผลักดันโซลูชันด้านการประหยัดพลังงานและการนำเทคโนโลยีอัตโนมัติมาประยุกต์ใช้ในภาคอุตสาหกรรมและสาธารณูปโภค เพื่อเพิ่มประสิทธิภาพการติดตามข้อมูลและลดต้นทุนการดำเนินงานอย่างยั่งยืน\n\nความร่วมมือครั้งนี้มุ่งเน้นการพัฒนาอุปกรณ์ตรวจวัดและระบบประมวลผลอัจฉริยะที่สามารถทำงานร่วมกับระบบโครงสร้างพื้นฐานเดิมได้จริง พร้อมสนับสนุนการตรวจสอบข้อมูลย้อนหลังและการบริหารจัดการทรัพยากรอย่างโปร่งใส",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuB17xME1rXtpK19bHr7LYY_sk64fORybhQyXXDiegbeahFTYJYzJ6BUGIdQgb1ii-VEJ_tTm2KJaEQE1ilhnNES3kkM0lfnzYfMOf-denxJ3rRjRk4VPkLuER86CCoadRPR0_05O2AZUArS5I_d6b_ZnIZXCeF66kCX2iLtruysu_1vuirOilEVwFhQvxEMgUcTT_pQemY1yZm51fyoHn1HJXrlM3SiJPfzfUri6dg",
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ",
   },
   {
-    id: 1022,
-    code: "ID: 022",
-    timestampMs: new Date("2025-04-18T11:20:00").getTime(),
+    id: "default-2",
+    code: "ID: 002",
+    timestampMs: new Date("2025-04-18T10:00:00").getTime(),
     dateLabel: "18 เม.ย. 2568",
-    timeLabel: "11:20 น.",
-    categoryKey: "tech",
-    categoryLabel: "เทคนิค / เอกสารงานวิจัย",
+    timeLabel: "10:00 น.",
+    categoryKey: "pr",
+    categoryLabel: "ข่าวของ ABC Homey",
     service: "ABC Homey",
     serviceBadgeText: "ABC Homey",
     serviceSubText: "Home Ecosystem",
-    status: "draft",
-    author: "วิศวกรระบบ",
-    views: 890,
-    title: "แนวโน้มสถาปัตยกรรม Smart Home และมาตรฐาน Matter ในปี 2024",
-    summary:
-      "รายงานทางเทคนิคเพื่อเชื่อมต่อระบบ IoT ในบ้านเรือนอย่างไร้รอยต่อ",
-    content:
-      "รายงานทางเทคนิคเพื่อเชื่อมต่อระบบ IoT และระบบบริหารจัดการสาธารณูปโภคในที่พักอาศัยและชุมชนอย่างปลอดภัยและแม่นยำ",
-    image:
-      "https://lh3.googleusercontent.com/aida/ALJJyrCbnTpg9Fp9vea74GvNzq7iWySA0WIpCWWQf4-HahQCSjJhfDvGr-TIAJdDkWksmxlZqFvQJWq_jTYITXwOBRUHAYyEOVCHoRQGyXbvj8jyYbUT2r-p_4mMsjkHQsCTEuNA6UvkBvSj5ct_aDjRoozw6i0jWWIpcFFB24cjE73Nywv3c2gjNsNrt5SZEGy38N9yf5QnKcPcQtb4WFuqlKKlHP9wvuaeCxz1WupbkAiG",
-  },
-  {
-    id: 1020,
-    code: "ID: 020",
-    timestampMs: new Date("2025-03-12T14:10:00").getTime(),
-    dateLabel: "12 มี.ค. 2568",
-    timeLabel: "14:10 น.",
-    categoryKey: "pr",
-    categoryLabel: "ข่าวประชาสัมพันธ์ / PR",
-    service: "ABC Homey",
-    serviceBadgeText: "ABC Homey",
-    serviceSubText: "Smart Living",
     status: "published",
     author: "ศิริพร วัฒนากุล",
     views: 3240,
     title:
-      "ABC Homey เปิดตัวฟีเจอร์ Smart Energy Saver ลดการใช้พลังงานในบ้านสูงสุด 30%",
+      "เปิดตัวระบบ ABC Homey เวอร์ชันล่าสุด เพิ่มความแม่นยำ AI จดมิเตอร์ทะลุ 98%",
     summary:
-      "ระบบวิเคราะห์พฤติกรรมการใช้เครื่องปรับอากาศและเครื่องใช้ไฟฟ้าอัตโนมัติแบบเรียลไทม์",
+      "อัปเกรดระบบ AI OCR สแกนตัวเลขมิเตอร์น้ำพร้อมประมวลผลอัตโนมัติ ใช้งานได้แม้อยู่ในที่แสงน้อย ลดภาระงานจดบันทึกและเพิ่มความโปร่งใสในการออกบิล",
     content:
-      "ระบบวิเคราะห์ข้อมูลการใช้น้ำและพลังงานอัจฉริยะ ช่วยให้หน่วยงานและผู้ใช้งานลดความสูญเสียและตรวจสอบย้อนหลังได้ง่ายขึ้น",
+      "อัปเกรดระบบ AI OCR สแกนตัวเลขมิเตอร์น้ำและป้ายรหัส Label พร้อมประมวลผลอัตโนมัติ ใช้งานได้แม้อยู่ในสภาพหน้าปัดหลากหลาย ช่วยลดระยะเวลาการทำงานและจัดทำฐานข้อมูลสำหรับออกใบแจ้งหนี้ได้อย่างเป็นระบบ\n\nรองรับการทำงานทั้งบน Mobile Application สำหรับเจ้าหน้าที่ลงพื้นที่ และ Web Application สำหรับคณะกรรมการประปาหรือผู้ดูแลบัญชีในการตรวจสอบประวัติย้อนหลังและออกรายงาน",
+    image:
+      "https://lh3.googleusercontent.com/aida/ALJJyrCbnTpg9Fp9vea74GvNzq7iWySA0WIpCWWQf4-HahQCSjJhfDvGr-TIAJdDkWksmxlZqFvQJWq_jTYITXwOBRUHAYyEOVCHoRQGyXbvj8jyYbUT2r-p_4mMsjkHQsCTEuNA6UvkBvSj5ct_aDjRoozw6i0jWWIpcFFB24cjE73Nywv3c2gjNsNrt5SZEGy38N9yf5QnKcPcQtb4WFuqlKKlHP9wvuaeCxz1WupbkAiG",
+  },
+  {
+    id: "default-3",
+    code: "ID: 003",
+    timestampMs: new Date("2025-03-12T10:00:00").getTime(),
+    dateLabel: "12 มี.ค. 2568",
+    timeLabel: "10:00 น.",
+    categoryKey: "pr",
+    categoryLabel: "ข่าวของบริษัท",
+    service: "Corporate",
+    serviceBadgeText: "ข่าวของบริษัท",
+    serviceSubText: "The 8th Floor Ltd.",
+    status: "published",
+    author: "ศิริพร วัฒนากุล",
+    views: 1890,
+    title:
+      "The 8th Floor ได้รับรางวัลนวัตกรรมดีเด่นด้าน Smart City Solutions ประจำปี",
+    summary:
+      "เชิดชูเกียรติผลงานเทคโนโลยีอัจฉริยะที่ช่วยยกระดับการบริหารโครงสร้างพื้นฐานสาธารณะและสิ่งแวดล้อม ทั้งระบบประปาชุมชน โรงอบแห้งพลังงานแสงอาทิตย์ และ IoT Telemetry",
+    content:
+      "เชิดชูเกียรติผลงานเทคโนโลยีอัจฉริยะที่ช่วยยกระดับการบริหารโครงสร้างพื้นฐานสาธารณะและสิ่งแวดล้อม ครอบคลุมทั้งระบบบริหารจัดการน้ำประปาชุมชน ระบบตรวจวัดและควบคุมระยะไกล และโซลูชันเพื่อความยั่งยืน\n\nทีมงาน The 8th Floor Co., Ltd. ยังคงมุ่งมั่นพัฒนาเทคโนโลยีที่ใช้งานได้จริงในพื้นที่จริง เพื่อให้ชุมชนและองค์กรเติบโตไปพร้อมกับระบบดิจิทัลที่เชื่อถือได้",
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuANOTgpMjImVuhAhdASDkhvTPqdTcrq3Rpm0r2tNJlu1WgvzFr6LXILuo6uT4uYxwFkTyaGHjEDwzCwUdPeVdb3gZFC17eMk52QDcQ-sdanm0l0VUPe3aeE5FS9V71Tday6veWj6VQUrdwngo7gFtB_B_L_4zM0_wXj1UpWw5irknUbHaKKPN7Clb5kbyi83e-w-w1GLpb-RjQ0u7yGYe25Jh-qpzTnI-SscOeGbgI",
   },
@@ -87,10 +88,10 @@ function mapStoredNewsToRow(item) {
   const isSgd =
     item.serviceType === "SGD platform" ||
     item.serviceSubText === "SGD Smart Dome";
-  const serviceBadgeText =
-    item.serviceBadgeText ||
-    item.serviceType ||
-    (isHomey ? "ABC Homey" : "ภาพรวมบริษัท (Corporate)");
+  const serviceBadgeText = isHomey ? "ABC Homey" : "ข่าวของบริษัท";
+  const firstImgBlock = Array.isArray(item.blocks)
+    ? item.blocks.find((b) => b.type === "image" && b.imageUrl)
+    : null;
 
   return {
     ...item,
@@ -125,6 +126,7 @@ function mapStoredNewsToRow(item) {
     summary: item.summary || "",
     content: item.content || item.summary || "",
     image:
+      firstImgBlock?.imageUrl ||
       item.image ||
       "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ",
     isFromStorage: true,
@@ -168,17 +170,16 @@ function persistRowsToStorage(nextRows) {
 
 export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
   const [articles, setArticles] = useState(() => getMergedArticles());
-  const [openDropdown, setOpenDropdown] = useState(null); // 'category' | 'status' | 'sort' | null
+  const [openDropdown, setOpenDropdown] = useState(null); // 'service' | 'status' | 'sort' | null
 
   const [filterState, setFilterState] = useState({
     search: "",
-    category: "all",
-    categoryLabel: "หมวดหมู่ทั้งหมด",
+    service: "all",
+    serviceLabel: "หัวข้อข่าวทั้งหมด",
     status: "all",
     statusLabel: "สถานะทั้งหมด",
     sort: "newest",
     sortLabel: "วันที่เผยแพร่ (ล่าสุด)",
-    service: "all",
   });
 
   const [selectedIds, setSelectedIds] = useState([]);
@@ -293,7 +294,7 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
         editForm.categoryLabel.trim() || editingItem.categoryLabel,
       service: isHomey ? "ABC Homey" : "Corporate",
       serviceType: isHomey ? "ABC Homey" : "Corporate",
-      serviceBadgeText: isHomey ? "ABC Homey" : "ภาพรวมบริษัท (Corporate)",
+      serviceBadgeText: isHomey ? "ABC Homey" : "ข่าวของบริษัท",
       serviceSubText: isHomey ? "Home Ecosystem" : "The 8th Floor Ltd.",
       status: editForm.status,
       author: editForm.author.trim() || editingItem.author,
@@ -374,17 +375,13 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
         row.code.toLowerCase().includes(q) ||
         row.author.toLowerCase().includes(q);
 
-      const matchCategory =
-        filterState.category === "all" ||
-        row.categoryKey === filterState.category;
-
       const matchStatus =
         filterState.status === "all" || row.status === filterState.status;
 
       const matchService =
         filterState.service === "all" || row.service === filterState.service;
 
-      return matchSearch && matchCategory && matchStatus && matchService;
+      return matchSearch && matchStatus && matchService;
     })
     .sort((a, b) => {
       if (filterState.sort === "oldest") {
@@ -399,13 +396,12 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
   const resetAllFilters = () => {
     setFilterState({
       search: "",
-      category: "all",
-      categoryLabel: "หมวดหมู่ทั้งหมด",
+      service: "all",
+      serviceLabel: "หัวข้อข่าวทั้งหมด",
       status: "all",
       statusLabel: "สถานะทั้งหมด",
       sort: "newest",
       sortLabel: "วันที่เผยแพร่ (ล่าสุด)",
-      service: "all",
     });
   };
 
@@ -620,7 +616,7 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
         </div>
       </section>
 
-      {/* Filter Bar & Segmented Pill Controls */}
+      {/* Filter Bar */}
       <section className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex flex-col gap-4">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
           {/* Search Input */}
@@ -641,33 +637,40 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
 
           {/* Dropdowns */}
           <div className="flex flex-wrap items-center gap-2 relative z-20">
-            {/* Category Dropdown */}
+            {/* Topic / Service Dropdown */}
             <div className="relative inline-block" data-filter-dropdown>
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setOpenDropdown((prev) =>
-                    prev === "category" ? null : "category"
+                    prev === "service" ? null : "service"
                   );
                 }}
                 className="h-11 pl-3.5 pr-3 bg-white hover:bg-slate-50 rounded-lg text-[13px] font-medium text-slate-800 flex items-center justify-between gap-2 shadow-sm transition-colors min-w-[185px] cursor-pointer border border-slate-200"
               >
-                <span className="truncate">{filterState.categoryLabel}</span>
+                <span className="truncate">{filterState.serviceLabel}</span>
                 <span className="material-symbols-outlined text-slate-500 text-[18px]">
                   expand_more
                 </span>
               </button>
 
-              {openDropdown === "category" && (
+              {openDropdown === "service" && (
                 <div className="absolute top-full left-0 mt-1.5 w-[225px] bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50">
                   {[
-                    { value: "all", label: "หมวดหมู่ทั้งหมด" },
-                    { value: "pr", label: "ข่าวประชาสัมพันธ์ / PR" },
-                    { value: "tech", label: "เทคนิค / เอกสารงานวิจัย" },
-                    { value: "interview", label: "ประกาศสำคัญ / บทความ" },
+                    { value: "all", label: "หัวข้อข่าวทั้งหมด", dotColor: "#171717" },
+                    {
+                      value: "ABC Homey",
+                      label: `ABC Homey (${homeyCount})`,
+                      dotColor: "#0ea5e9",
+                    },
+                    {
+                      value: "Corporate",
+                      label: `ข่าวของบริษัท (${corporateCount})`,
+                      dotColor: "#730f1b",
+                    },
                   ].map((opt) => {
-                    const active = filterState.category === opt.value;
+                    const active = filterState.service === opt.value;
                     return (
                       <button
                         key={opt.value}
@@ -675,8 +678,8 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
                         onClick={() => {
                           setFilterState((prev) => ({
                             ...prev,
-                            category: opt.value,
-                            categoryLabel: opt.label,
+                            service: opt.value,
+                            serviceLabel: opt.label,
                           }));
                           setOpenDropdown(null);
                         }}
@@ -686,7 +689,13 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
                             : "text-slate-700"
                         }`}
                       >
-                        <span>{opt.label}</span>
+                        <span className="flex items-center gap-2 truncate">
+                          <span
+                            className="w-2 h-2 rounded-full shrink-0"
+                            style={{ backgroundColor: opt.dotColor }}
+                          />
+                          <span>{opt.label}</span>
+                        </span>
                         {active && (
                           <span className="material-symbols-outlined text-[16px] text-blue-600">
                             check
@@ -811,60 +820,6 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
               )}
             </div>
           </div>
-        </div>
-
-        {/* Service Tags Segmented Filter Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1">
-          <span className="text-xs font-bold text-slate-500 uppercase mr-2 shrink-0">
-            บริการ:
-          </span>
-
-          <button
-            type="button"
-            onClick={() =>
-              setFilterState((prev) => ({ ...prev, service: "all" }))
-            }
-            className={`px-4 py-1.5 rounded-full text-[13px] font-medium shadow-sm shrink-0 cursor-pointer transition-colors ${
-              filterState.service === "all"
-                ? "bg-blue-600 text-white"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-            }`}
-          >
-            ทั้งหมด ({articles.length})
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              setFilterState((prev) => ({ ...prev, service: "ABC Homey" }))
-            }
-            className={`px-4 py-1.5 rounded-full text-[13px] font-medium shrink-0 transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer ${
-              filterState.service === "ABC Homey"
-                ? "bg-blue-600 text-white"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-            }`}
-          >
-            <span
-              className="w-2 h-2 rounded-full"
-              style={{ backgroundColor: "#0284c7" }}
-            />
-            ABC Homey ({homeyCount})
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              setFilterState((prev) => ({ ...prev, service: "Corporate" }))
-            }
-            className={`px-4 py-1.5 rounded-full text-[13px] font-medium shrink-0 transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer ${
-              filterState.service === "Corporate"
-                ? "bg-blue-600 text-white"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-[#800020]" />
-            ภาพรวมบริษัท (Corporate) ({corporateCount})
-          </button>
         </div>
       </section>
 
@@ -1072,7 +1027,7 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
                 ไม่พบบทความข่าวสารที่ตรงกับเงื่อนไข
               </h4>
               <p className="text-[13px] text-slate-500 mt-1 max-w-sm">
-                กรุณาปรับเปลี่ยนคำค้นหา หรือเลือกหมวดหมู่และสถานะอื่นเพื่อแสดงผลข้อมูล
+                กรุณาปรับเปลี่ยนคำค้นหา หรือเลือกหัวข้อข่าวและสถานะอื่นเพื่อแสดงผลข้อมูล
               </p>
               <button
                 type="button"
@@ -1195,7 +1150,7 @@ export default function NewsHistoryTab({ onNavigateAddNews, onBackOverview }) {
                     className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-500"
                   >
                     <option value="ABC Homey">ABC Homey</option>
-                    <option value="Corporate">ภาพรวมบริษัท (Corporate)</option>
+                    <option value="Corporate">ข่าวของบริษัท</option>
                   </select>
                 </div>
 
