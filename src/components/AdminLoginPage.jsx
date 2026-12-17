@@ -54,9 +54,9 @@ export default function AdminLoginPage({ onBackHome, onLoginSuccess }) {
           </span>
         </button>
 
-        <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/40 border border-red-900/50 text-[11px] font-medium text-red-300 tracking-wide">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-          Internal Network Only
+        <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-[11px] font-semibold text-amber-300 tracking-wide">
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+          SANDBOX MODE (Demo Admin)
         </div>
       </header>
 
@@ -214,7 +214,7 @@ export default function AdminLoginPage({ onBackHome, onLoginSuccess }) {
             </div>
 
             {/* Submit Button: SIGN IN */}
-            <div className="pt-2">
+            <div className="pt-2 space-y-2.5">
               <button
                 type="submit"
                 className="w-full py-3.5 px-6 rounded-xl font-bold text-sm tracking-wider uppercase text-white bg-gradient-to-r from-[#800020] via-[#a3082c] to-[#800020] hover:brightness-110 active:scale-[0.99] transition-all duration-200 shadow-lg shadow-[#800020]/30 hover:shadow-[#800020]/50 flex items-center justify-center gap-2 group cursor-pointer border border-red-500/20"
@@ -229,8 +229,30 @@ export default function AdminLoginPage({ onBackHome, onLoginSuccess }) {
                   </span>
                 </span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const demoUser =
+                    username.trim() || "sandbox-admin@the8thfloor.co.th";
+                  if (onLoginSuccess) {
+                    onLoginSuccess({ username: demoUser, rememberMe: true });
+                  }
+                }}
+                className="w-full py-2.5 px-4 rounded-xl font-semibold text-xs text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[16px] text-amber-300">
+                  science
+                </span>
+                <span>เข้าสู่ระบบ Sandbox ทันที (สำหรับทีมทดลองใช้)</span>
+              </button>
             </div>
           </form>
+
+          {/* Sandbox Notice */}
+          <div className="mt-5 rounded-xl bg-amber-500/10 border border-amber-400/25 px-3.5 py-2.5 text-[11px] text-amber-200/90 leading-relaxed">
+            <strong>โหมดทดลองใช้งาน (Sandbox):</strong> ข่าวที่เพิ่มหรือข้อมูลที่แก้ไขจะถูกบันทึกเฉพาะในเบราว์เซอร์เครื่องนี้เท่านั้น
+          </div>
 
           {/* Security Note */}
           <div className="mt-6 pt-5 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-400">

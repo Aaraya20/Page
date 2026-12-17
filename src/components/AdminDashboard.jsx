@@ -251,6 +251,25 @@ export default function AdminDashboard({ onLogout, adminUser }) {
     );
   };
 
+  const handleResetSandboxData = () => {
+    if (
+      !confirm(
+        "ต้องการรีเซ็ตข้อมูล Sandbox ทั้งหมด (ข่าวที่เพิ่ม, รายการติดต่อ, ตัวเลขสถิติ) กลับเป็นค่าเริ่มต้นใช่หรือไม่?"
+      )
+    ) {
+      return;
+    }
+    localStorage.removeItem("the8thfloor_news");
+    localStorage.removeItem("the8thfloor_inquiries");
+    localStorage.removeItem("stat_active_users");
+    localStorage.removeItem("stat_pilot_users");
+    setActiveUsers("300");
+    setPilotUsers("250");
+    window.dispatchEvent(new Event("the8thfloor_news_updated"));
+    window.dispatchEvent(new Event("storage"));
+    window.location.reload();
+  };
+
   return (
     <div
       className="bg-[#f8fafc] text-slate-800 antialiased min-h-screen"
@@ -258,6 +277,43 @@ export default function AdminDashboard({ onLogout, adminUser }) {
         fontFamily: "'Sarabun', 'Inter', -apple-system, sans-serif",
       }}
     >
+      {/* Sandbox Mode Banner */}
+      <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-3 sm:px-6 py-2">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2">
+            <span className="px-2 py-0.5 rounded-full bg-amber-500 text-white font-bold text-[10px] uppercase tracking-wider">
+              SANDBOX
+            </span>
+            <span>
+              <strong>โหมดทดลองใช้งานฝั่งแอดมิน:</strong> ข้อมูลที่เพิ่มหรือแก้ไขจะเก็บเฉพาะในเบราว์เซอร์ของคุณ (ไม่กระทบข้อมูลจริง)
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.open(window.location.pathname, "_blank")}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100/70 border border-amber-300 text-amber-900 font-semibold transition-colors cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-[14px]">
+                open_in_new
+              </span>
+              <span>เปิดหน้าเว็บหลัก</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleResetSandboxData}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold transition-colors cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-[14px]">
+                restart_alt
+              </span>
+              <span>รีเซ็ตข้อมูล Sandbox</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       {/* BEGIN: MainHeader */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
