@@ -530,7 +530,7 @@ export default function MainSections({
 
               <div className="w-full md:w-2/5 flex justify-center md:justify-end z-10">
                 <img
-                  src={`${import.meta.env.BASE_URL}logo_homey.svg`}
+                  src={`${import.meta.env.BASE_URL}logo_homey.webp`}
                   alt="ABC Homey"
                   className="w-32 h-32 sm:w-56 sm:h-56 lg:w-64 lg:h-64 object-contain drop-shadow-2xl select-none"
                   draggable={false}

@@ -110,7 +110,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
               {/* ABC Homey Logo */}
               <div className="w-full sm:w-60 flex items-center justify-center sm:justify-start select-none">
                 <img
-                  src={`${import.meta.env.BASE_URL}logo_homey.svg`}
+                  src={`${import.meta.env.BASE_URL}logo_homey.webp`}
                   alt="ABC Homey"
                   className="w-44 h-44 sm:w-52 sm:h-52 object-contain drop-shadow-xl"
                   draggable={false}
