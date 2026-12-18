@@ -160,7 +160,7 @@ export default function ContactUsPage() {
                       className="text-sm sm:text-base text-[#565e74] hover:text-[#570013] mt-0.5 transition-colors font-normal"
                       href="tel:0884992642"
                     >
-                      0884992642
+                      0927425652
                     </a>
                   </div>
                 </div>
