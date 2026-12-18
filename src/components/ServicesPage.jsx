@@ -64,15 +64,6 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                   จดง่าย ออกบิลไว จัดเก็บค่าน้ำสะดวก
                 </h3>
 
-                {/* Description */}
-                <p className="text-sky-100 text-sm sm:text-base leading-relaxed mb-6">
-                  เปลี่ยนการจดมิเตอร์น้ำแบบเดิมให้เป็นเรื่องง่าย
-                  ด้วยเทคโนโลยี AI OCR ตั้งแต่การอ่านค่ามิเตอร์
-                  บันทึกข้อมูล คำนวณค่าน้ำ
-                  ไปจนถึงออกใบแจ้งหนี้พร้อม QR Code
-                  ลดภาระงานและเพิ่มประสิทธิภาพการจัดเก็บค่าน้ำ
-                </p>
-
                 {/* Buttons */}
                 <div className="flex flex-wrap items-center gap-3 mb-8">
                   <button
