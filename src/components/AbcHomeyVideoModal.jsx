@@ -1,13 +1,7 @@
 
 import React from "react";
 
-const FACEBOOK_VIDEO_URL =
-  "https://www.facebook.com/share/v/1A7bN5j14K/?mibextid=wwXIfr";
-
-const FACEBOOK_EMBED_URL =
-  `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
-    FACEBOOK_VIDEO_URL
-  )}&show_text=false&width=1280`;
+const VIDEO_URL = `${import.meta.env.BASE_URL}abc-homey.mp4`;
 
 export default function AbcHomeyVideoModal({
   isOpen,
@@ -52,6 +46,7 @@ export default function AbcHomeyVideoModal({
             onClick={onClose}
             className="p-1.5 rounded-lg hover:bg-neutral-200 text-neutral-500 hover:text-neutral-900 cursor-pointer"
             title="ปิดหน้าต่าง"
+            aria-label="ปิดหน้าต่าง"
           >
             <span className="material-symbols-outlined text-[20px]">
               close
@@ -62,15 +57,21 @@ export default function AbcHomeyVideoModal({
         {/* Video Content */}
         <div className="p-5 sm:p-6 bg-slate-900 text-white space-y-4">
 
-          {/* Facebook Video Player */}
-          <div className="relative rounded-xl overflow-hidden border border-white/10 bg-black aspect-video">
-            <iframe
-              src={FACEBOOK_EMBED_URL}
-              title="วิดีโอแนะนำระบบ ABC Homey"
-              className="absolute inset-0 w-full h-full border-0"
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen"
-              allowFullScreen
-            />
+          {/* Local MP4 Video Player */}
+          <div className="relative rounded-xl overflow-hidden border border-white/10 bg-black flex items-center justify-center">
+            <video
+              className="block w-full max-h-[55vh] object-contain"
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+            >
+              <source
+                src={VIDEO_URL}
+                type="video/mp4"
+              />
+              เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+            </video>
           </div>
 
           {/* System Highlights */}
@@ -91,24 +92,6 @@ export default function AbcHomeyVideoModal({
               คำนวณหน่วยน้ำ และออกใบแจ้งหนี้ QR Code ได้ทันที
             </p>
           </div>
-
-          {/* Facebook Fallback Link */}
-          <a
-            href={FACEBOOK_VIDEO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] text-white text-xs sm:text-sm font-semibold transition-colors"
-          >
-            <span className="material-symbols-outlined text-[20px]">
-              play_circle
-            </span>
-
-            ดูวิดีโอบน Facebook
-
-            <span className="material-symbols-outlined text-[16px]">
-              open_in_new
-            </span>
-          </a>
         </div>
 
         {/* Footer */}
