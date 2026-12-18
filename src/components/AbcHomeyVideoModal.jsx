@@ -6,122 +6,40 @@ const VIDEO_URL = `${import.meta.env.BASE_URL}abc-homey.mp4`;
 export default function AbcHomeyVideoModal({
   isOpen,
   onClose,
-  onOpenDetails,
-  onNavigateContact,
 }) {
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-neutral-200"
+        className="relative max-w-full"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="px-5 py-4 border-b border-neutral-200 flex items-center justify-between bg-slate-50">
-          <div className="flex items-center gap-2">
-            <span className="w-8 h-8 shrink-0 rounded-lg bg-[#0ea5e9] text-white flex items-center justify-center">
-              <span className="material-symbols-outlined text-[20px]">
-                smart_display
-              </span>
-            </span>
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="ปิดวิดีโอ"
+          className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center cursor-pointer transition-colors"
+        >
+          <span className="material-symbols-outlined text-[22px]">
+            close
+          </span>
+        </button>
 
-            <div>
-              <h3 className="text-base font-bold text-slate-900">
-                วิดีโอแนะนำระบบ ABC Homey
-                (AI OCR จดมิเตอร์น้ำอัจฉริยะ)
-              </h3>
-
-              <p className="text-xs text-slate-500">
-                ตัวอย่างการทำงานตั้งแต่ถ่ายภาพมิเตอร์จนถึงออกใบแจ้งหนี้
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-neutral-200 text-neutral-500 hover:text-neutral-900 cursor-pointer"
-            title="ปิดหน้าต่าง"
-            aria-label="ปิดหน้าต่าง"
-          >
-            <span className="material-symbols-outlined text-[20px]">
-              close
-            </span>
-          </button>
-        </div>
-
-        {/* Video Content */}
-        <div className="p-5 sm:p-6 bg-slate-900 text-white space-y-4">
-
-          {/* Local MP4 Video Player */}
-          <div className="relative rounded-xl overflow-hidden border border-white/10 bg-black flex items-center justify-center">
-            <video
-              className="block w-full max-h-[55vh] object-contain"
-              controls
-              autoPlay
-              playsInline
-              preload="metadata"
-            >
-              <source
-                src={VIDEO_URL}
-                type="video/mp4"
-              />
-              เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
-            </video>
-          </div>
-
-          {/* System Highlights */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#0ea5e9] text-white text-[11px] font-bold">
-                AI OCR แม่นยำ &gt; 95%
-              </span>
-
-              <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-semibold">
-                ลดงานจดมิเตอร์จาก 8 ขั้นตอน เหลือแค่ถ่ายภาพ
-              </span>
-            </div>
-
-            <p className="text-xs sm:text-sm text-slate-200">
-              ถ่ายภาพหน้าปัดมิเตอร์น้ำผ่านมือถือ
-              ระบบอ่านค่าอัตโนมัติ บันทึกภาพหลักฐาน
-              คำนวณหน่วยน้ำ และออกใบแจ้งหนี้ QR Code ได้ทันที
-            </p>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div className="px-5 py-4 bg-white border-t border-neutral-200 flex flex-wrap items-center justify-end gap-2.5">
-          {onOpenDetails && (
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onOpenDetails();
-              }}
-              className="px-4 py-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-50 text-neutral-800 text-xs sm:text-sm font-semibold cursor-pointer"
-            >
-              ดูรายละเอียดระบบทั้งหมด
-            </button>
-          )}
-
-          {onNavigateContact && (
-            <button
-              type="button"
-              onClick={(e) => {
-                onClose();
-                onNavigateContact(e, "#contact", "contact");
-              }}
-              className="px-4 py-2 rounded-xl bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs sm:text-sm font-semibold shadow-xs cursor-pointer"
-            >
-              ติดต่อขอทดลองใช้งาน
-            </button>
-          )}
-        </div>
+        {/* Video Player */}
+        <video
+          className="block max-w-full max-h-[90dvh] w-auto h-auto rounded-2xl shadow-2xl object-contain bg-black"
+          controls
+          autoPlay
+          playsInline
+          preload="metadata"
+        >
+          <source src={VIDEO_URL} type="video/mp4" />
+        </video>
       </div>
     </div>
   );
