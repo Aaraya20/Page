@@ -495,8 +495,12 @@ export default function MainSections({
                 <h3 className="text-xl sm:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4 tracking-tight">
                   ABC Homey
                 </h3>
+                <h4 className="text-sm sm:text-xl lg:text-2xl font-bold text-white mb-3">
+                  จดง่าย ออกบิลไว จัดเก็บค่าน้ำสะดวก
+                </h4>
+
                 <p className="text-sky-100 text-xs sm:text-base lg:text-lg mb-5 sm:mb-8 leading-relaxed max-w-xl">
-                  Application for smart water meter reading with AI OCR, building automation, and facility orchestration (ระบบจดมิเตอร์น้ำอัจฉริยะและบริหารจัดการสาธารณูปโภค)
+                  ระบบบริหารจัดการน้ำประปาอัจฉริยะด้วย AI OCR เพียงถ่ายภาพมิเตอร์ ระบบอ่านค่า คำนวณหน่วยน้ำ และออกใบแจ้งหนี้อัตโนมัติ ช่วยลดขั้นตอนการทำงาน เพิ่มความแม่นยำ และจัดเก็บข้อมูลอย่างเป็นระบบ ครบจบในแอปเดียว
                 </p>
                 <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                   <button
@@ -526,7 +530,7 @@ export default function MainSections({
 
               <div className="w-full md:w-2/5 flex justify-center md:justify-end z-10">
                 <img
-                  src={`${import.meta.env.BASE_URL}logo_homey.webp`}
+                  src={`${import.meta.env.BASE_URL}logo_homey.svg`}
                   alt="ABC Homey"
                   className="w-32 h-32 sm:w-56 sm:h-56 lg:w-64 lg:h-64 object-contain drop-shadow-2xl select-none"
                   draggable={false}

@@ -18,7 +18,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
       <PageHero
         badge="OUR SERVICES"
         title="บริการของเรา"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
+        description="ยกระดับการบริหารจัดการสาธารณูปโภคด้วยเทคโนโลยีอัจฉริยะ ลดขั้นตอนการทำงาน เพิ่มความแม่นยำ และสร้างประสิทธิภาพอย่างยั่งยืน"
       />
 
       <style>{`
@@ -34,18 +34,17 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
         }
       `}</style>
 
-      {/* แสงเรืองพื้นหลังแบบนุ่มนวล */}
+      {/* Background */}
       <div className="pointer-events-none absolute top-24 -right-24 w-96 h-96 rounded-full bg-rose-100/50 blur-3xl animate-float-service-bg" />
       <div className="pointer-events-none absolute top-80 -left-24 w-80 h-80 rounded-full bg-sky-100/50 blur-3xl animate-float-service-bg-delayed" />
 
-      {/* Main Services List */}
+      {/* Main Services */}
       <section
         ref={sectionRef}
         id="abc-homey-service"
         className="relative z-10 pt-12 sm:pt-16 pb-12 sm:pb-16 scroll-mt-28 sm:scroll-mt-36"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {/* SERVICE 1: ABC Homey */}
           <div
             className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch w-full transition-all duration-700 ease-out ${
               cardsVisible
@@ -53,17 +52,28 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                 : "opacity-0 translate-y-6"
             }`}
           >
-            {/* Left Blue Card */}
+            {/* ABC Homey Card */}
             <div className="lg:col-span-6 w-full rounded-2xl bg-gradient-to-br from-[#0284c7] via-[#0277bd] to-[#0369a1] border-2 border-[#0369a1] text-white p-6 sm:p-8 lg:p-10 shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
               <div>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
                   ABC Homey
                 </h2>
 
+                {/* Slogan */}
+                <h3 className="text-base sm:text-xl font-bold text-white mb-3">
+                  จดง่าย ออกบิลไว จัดเก็บค่าน้ำสะดวก
+                </h3>
+
+                {/* Description */}
                 <p className="text-sky-100 text-sm sm:text-base leading-relaxed mb-6">
-                  แอปจดมิเตอร์น้ำประปาด้วย AI ถ่ายภาพ อ่านค่า บันทึกข้อมูล และจัดทำฐานข้อมูลออกบิลครบในแอปเดียว
+                  เปลี่ยนการจดมิเตอร์น้ำแบบเดิมให้เป็นเรื่องง่าย
+                  ด้วยเทคโนโลยี AI OCR ตั้งแต่การอ่านค่ามิเตอร์
+                  บันทึกข้อมูล คำนวณค่าน้ำ
+                  ไปจนถึงออกใบแจ้งหนี้พร้อม QR Code
+                  ลดภาระงานและเพิ่มประสิทธิภาพการจัดเก็บค่าน้ำ
                 </p>
 
+                {/* Buttons */}
                 <div className="flex flex-wrap items-center gap-3 mb-8">
                   <button
                     type="button"
@@ -73,19 +83,16 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                     รายละเอียดเพิ่มเติม
                   </button>
 
-                  <a
-                    href="#abc-homey-video"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setIsVideoOpen(true);
-                    }}
+                  <button
+                    type="button"
+                    onClick={() => setIsVideoOpen(true)}
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[18px]">
                       play_arrow
                     </span>
                     <span>ดูวิดีโอ</span>
-                  </a>
+                  </button>
 
                   <a
                     href="#contact"
@@ -100,10 +107,10 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                 </div>
               </div>
 
-              {/* ABC Homey Logo ใหม่ */}
+              {/* ABC Homey Logo */}
               <div className="w-full sm:w-60 flex items-center justify-center sm:justify-start select-none">
                 <img
-                  src={`${import.meta.env.BASE_URL}logo_homey.webp`}
+                  src={`${import.meta.env.BASE_URL}logo_homey.svg`}
                   alt="ABC Homey"
                   className="w-44 h-44 sm:w-52 sm:h-52 object-contain drop-shadow-xl"
                   draggable={false}
@@ -111,7 +118,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
               </div>
             </div>
 
-            {/* Right Service Overview Card */}
+            {/* Service Overview */}
             <div className="lg:col-span-6 w-full rounded-2xl bg-slate-50/70 border-2 border-slate-300 p-6 sm:p-8 lg:p-10 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
@@ -126,54 +133,69 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                 </h3>
 
                 <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
-                  ระบบจดมิเตอร์น้ำประปาอัจฉริยะด้วย AI
+                  ระบบบริหารจัดการน้ำประปาอัจฉริยะแบบครบวงจร
                 </p>
 
                 <div className="space-y-3">
+                  {/* Feature 1 */}
                   <div className="rounded-xl bg-white border border-slate-300 p-4 flex items-start gap-3.5 shadow-2xs">
                     <div className="w-9 h-9 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-[#0284c7] shrink-0">
                       <span className="material-symbols-outlined text-[20px]">
                         verified
                       </span>
                     </div>
+
                     <div>
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                        อ่านค่าแม่นยำกว่า 95% (20 วินาที/ครัวเรือน)
+                        อ่านค่าแม่นยำ รวดเร็ว
                       </div>
-                      <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                        ผ่านการเทรนและทดสอบมากกว่า 10,000 ภาพ
+
+                      <p className="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed">
+                        AI OCR แม่นยำกว่า 95%
+                        ใช้เวลาเพียง 20 วินาทีต่อครัวเรือน
+                        ผ่านการเทรนและทดสอบกว่า 10,000 ภาพ
                       </p>
                     </div>
                   </div>
 
+                  {/* Feature 2 */}
                   <div className="rounded-xl bg-white border border-slate-300 p-4 flex items-start gap-3.5 shadow-2xs">
                     <div className="w-9 h-9 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-[#0284c7] shrink-0">
                       <span className="material-symbols-outlined text-[20px]">
                         devices
                       </span>
                     </div>
+
                     <div>
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                        ใช้งานง่ายผ่านโทรศัพท์ (Android/iOS)
+                        ใช้งานง่ายผ่านสมาร์ตโฟน
                       </div>
-                      <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                        คนจดมิเตอร์ถ่ายภาพหน้างานผ่านมือถือ
+
+                      <p className="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed">
+                        เพียงถ่ายภาพมิเตอร์
+                        ระบบอ่านค่าและบันทึกข้อมูลอัตโนมัติ
+                        รองรับ Android และ iOS
                       </p>
                     </div>
                   </div>
 
+                  {/* Feature 3 */}
                   <div className="rounded-xl bg-white border border-slate-300 p-4 flex items-start gap-3.5 shadow-2xs">
                     <div className="w-9 h-9 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-[#0284c7] shrink-0">
                       <span className="material-symbols-outlined text-[20px]">
                         receipt_long
                       </span>
                     </div>
+
                     <div>
                       <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                        ออกใบแจ้งหนี้พร้อมรูปหลักฐาน & QR Code
+                        ออกบิลและชำระเงินสะดวก
                       </div>
-                      <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                        คำนวณหน่วยน้ำอัตโนมัติ แนบภาพถ่ายมิเตอร์รอบก่อนหน้า-ปัจจุบัน และสแกนจ่ายผ่าน QR Code ได้ทันที
+
+                      <p className="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed">
+                        คำนวณค่าน้ำอัตโนมัติ
+                        ออกใบแจ้งหนี้พร้อมภาพหลักฐาน
+                        และ QR Code สำหรับชำระเงิน
                       </p>
                     </div>
                   </div>
@@ -184,6 +206,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
         </div>
       </section>
 
+      {/* Video Modal */}
       <AbcHomeyVideoModal
         isOpen={isVideoOpen}
         onClose={() => setIsVideoOpen(false)}
