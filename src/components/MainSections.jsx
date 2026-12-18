@@ -525,29 +525,12 @@ export default function MainSections({
               </div>
 
               <div className="w-full md:w-2/5 flex justify-center md:justify-end z-10">
-                <div className="w-32 h-32 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-2xl sm:rounded-3xl bg-[#0ea5e9] p-3.5 sm:p-6 shadow-xl sm:shadow-2xl flex flex-col items-center justify-center border-2 sm:border-4 border-white/20 relative select-none">
-                  <div className="w-full h-full flex flex-col items-center justify-center text-center">
-                    <div className="flex items-center justify-center gap-1 sm:gap-1.5 text-white mb-1 sm:mb-2">
-                      <span className="material-symbols-outlined text-[20px] sm:text-[28px]">
-                        home_iot_device
-                      </span>
-                      <span className="material-symbols-outlined text-[18px] sm:text-[24px]">
-                        bolt
-                      </span>
-                    </div>
-                    <div className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
-                      ABC
-                    </div>
-                    <div className="text-[9px] sm:text-xs font-semibold tracking-wider text-sky-100 mt-0.5 sm:mt-1 uppercase">
-                      HOMEY SYSTEM
-                    </div>
-                    <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-2 sm:mt-3">
-                      <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-white" />
-                      <div className="h-1 sm:h-1.5 w-10 sm:w-14 bg-white rounded-full" />
-                      <span className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-white" />
-                    </div>
-                  </div>
-                </div>
+                <img
+                  src={`${import.meta.env.BASE_URL}logo_homey.webp`}
+                  alt="ABC Homey"
+                  className="w-32 h-32 sm:w-56 sm:h-56 lg:w-64 lg:h-64 object-contain drop-shadow-2xl select-none"
+                  draggable={false}
+                />
               </div>
             </div>
           </div>

@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from "react";
 import PageHero from "./PageHero";
 import AbcHomeyVideoModal from "./AbcHomeyVideoModal";
@@ -44,7 +45,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
         className="relative z-10 pt-12 sm:pt-16 pb-12 sm:pb-16 scroll-mt-28 sm:scroll-mt-36"
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {/* SERVICE 1: ABC Homey (AI Water Meter Reading) */}
+          {/* SERVICE 1: ABC Homey */}
           <div
             className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch w-full transition-all duration-700 ease-out ${
               cardsVisible
@@ -99,26 +100,14 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
                 </div>
               </div>
 
-              <div className="w-full sm:w-60 h-44 sm:h-52 rounded-2xl bg-[#0ea5e9] border-2 border-white/30 shadow-lg flex flex-col items-center justify-center text-center p-4 select-none">
-                <div className="flex items-center gap-1.5 text-white mb-1">
-                  <span className="material-symbols-outlined text-[24px]">
-                    water_drop
-                  </span>
-                  <span className="material-symbols-outlined text-[22px]">
-                    photo_camera
-                  </span>
-                </div>
-                <div className="text-3xl sm:text-4xl font-black tracking-tight text-white">
-                  ABC
-                </div>
-                <div className="text-[10px] font-bold tracking-widest text-sky-100 uppercase mt-0.5">
-                  HOMEY SYSTEM
-                </div>
-                <div className="flex items-center gap-2 mt-3">
-                  <span className="w-2.5 h-2.5 rounded-full bg-white" />
-                  <div className="h-1 w-12 bg-white rounded-full" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-white" />
-                </div>
+              {/* ABC Homey Logo ใหม่ */}
+              <div className="w-full sm:w-60 flex items-center justify-center sm:justify-start select-none">
+                <img
+                  src={`${import.meta.env.BASE_URL}logo_homey.webp`}
+                  alt="ABC Homey"
+                  className="w-44 h-44 sm:w-52 sm:h-52 object-contain drop-shadow-xl"
+                  draggable={false}
+                />
               </div>
             </div>
 
@@ -194,6 +183,7 @@ export default function ServicesPage({ onNavigate, onOpenDetails }) {
           </div>
         </div>
       </section>
+
       <AbcHomeyVideoModal
         isOpen={isVideoOpen}
         onClose={() => setIsVideoOpen(false)}
