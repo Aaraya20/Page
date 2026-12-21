@@ -20,6 +20,7 @@ function TimelineNode({ item, index, isLeft }) {
     );
 
     observer.observe(el);
+
     return () => observer.disconnect();
   }, []);
 
@@ -33,7 +34,6 @@ function TimelineNode({ item, index, isLeft }) {
           : "md:mr-auto md:pl-6 lg:pl-10 text-left"
       }`}
     >
-      {/* แถวบน: ตัวเลขปี/ช่วงเวลาขนาดใหญ่คู่กับไอคอนลายเส้น */}
       <div className="flex items-end gap-4 mb-3">
         {isLeft ? (
           <>
@@ -43,6 +43,7 @@ function TimelineNode({ item, index, isLeft }) {
             >
               {item.year}
             </span>
+
             <span
               className="material-symbols-outlined text-[38px] sm:text-[46px] font-light leading-none select-none"
               style={{
@@ -64,6 +65,7 @@ function TimelineNode({ item, index, isLeft }) {
             >
               {item.icon}
             </span>
+
             <span
               className="text-3xl sm:text-5xl font-black tracking-tight leading-none"
               style={{ color: accentColor }}
@@ -74,25 +76,22 @@ function TimelineNode({ item, index, isLeft }) {
         )}
       </div>
 
-      {/* หัวข้อหลัก */}
       <h3
-        className="text-sm sm:text-base font-extrabold uppercase tracking-wide leading-snug mb-1"
+        className="text-sm sm:text-base font-extrabold tracking-wide leading-snug mb-1"
         style={{ color: accentColor }}
       >
         {item.subtitle}
       </h3>
 
-      {/* หน่วยงาน / คำอธิบายรอง */}
       {item.org && (
         <div className="text-xs sm:text-sm font-medium italic text-neutral-500 mb-2.5">
           {item.org}
         </div>
       )}
 
-      {/* รายละเอียดเนื้อหา */}
       <ul className="space-y-1.5 text-xs sm:text-sm text-neutral-800 leading-relaxed">
-        {item.bullets.map((bullet, bIdx) => (
-          <li key={bIdx} className="flex items-start gap-2">
+        {item.bullets.map((bullet, bulletIndex) => (
+          <li key={bulletIndex} className="flex items-start gap-2">
             <span
               className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
               style={{ backgroundColor: accentColor }}
@@ -102,7 +101,14 @@ function TimelineNode({ item, index, isLeft }) {
         ))}
       </ul>
 
-      {/* ป้ายอ้างอิง */}
+      {item.image && (
+        <img
+          src={item.image}
+          alt={item.imageAlt || item.subtitle}
+          className="mt-4 w-full rounded-xl object-cover shadow-sm"
+        />
+      )}
+
       <div className="mt-3 text-[10px] sm:text-[11px] font-mono text-neutral-400 uppercase tracking-wider">
         {item.badge}
       </div>
@@ -119,13 +125,12 @@ function TimelineNode({ item, index, isLeft }) {
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
       }`}
     >
-      {/* มุมมองเดสก์ท็อป (md ขึ้นไป) */}
       <div className="hidden md:grid md:grid-cols-2 items-end">
-        {/* คอลัมน์ซ้าย */}
         <div className="relative">
           {isLeft && (
             <>
               {contentBlock}
+
               <div className="relative w-full flex items-center">
                 <span className="w-3 h-3 rounded-full bg-neutral-900 shrink-0 -ml-1.5" />
                 <div className="h-[2px] flex-grow bg-neutral-900" />
@@ -134,11 +139,11 @@ function TimelineNode({ item, index, isLeft }) {
           )}
         </div>
 
-        {/* คอลัมน์ขวา */}
         <div className="relative">
           {!isLeft && (
             <>
               {contentBlock}
+
               <div className="relative w-full flex items-center">
                 <div className="h-[2px] flex-grow bg-neutral-900" />
                 <span className="w-3 h-3 rounded-full bg-neutral-900 shrink-0 -mr-1.5" />
@@ -148,9 +153,9 @@ function TimelineNode({ item, index, isLeft }) {
         </div>
       </div>
 
-      {/* มุมมองมือถือ / แท็บเล็ตเล็ก */}
       <div className="block md:hidden pl-6">
         {contentBlock}
+
         <div className="relative w-full flex items-center -ml-6">
           <div className="h-[2px] flex-grow bg-neutral-900" />
           <span className="w-2.5 h-2.5 rounded-full bg-neutral-900 shrink-0" />
@@ -164,43 +169,80 @@ export default function AboutUsPage({ onNavigate }) {
   const timelineItems = [
     {
       year: "มากกว่า 20 ปี",
-      subtitle: "ประสบการณ์ในการเป็นที่ปรึกษาด้านการบริหารจัดการพลังงานในโรงงาน",
+      subtitle: "ประสบการณ์ด้านการบริหารจัดการพลังงานในโรงงาน",
       org: "ความเชี่ยวชาญของเรา",
       badge: "ENERGY CONSULTING & MANAGEMENT",
       icon: "bolt",
       accentColor: "#73141f",
       bullets: [
-        "การวิเคราะห์การใช้พลังงาน",
+        "การตรวจวิเคราะห์การใช้พลังงาน",
         "การอนุรักษ์พลังงาน",
-        "การจัดการด้านพลังงาน",
+        "การจัดการด้านพลังงานในอาคารธุรกิจและโรงงานอุตสาหกรรม",
       ],
+      image: "/images/energy-research.webp",
+      imageAlt: "การตรวจวิเคราะห์และจัดการพลังงานในโรงงาน",
     },
     {
       year: "พ.ศ. 2555",
-      subtitle: "ศูนย์วิจัยเทคโนโลยีพลังงานเพื่อสิ่งแวดล้อม (ETE) คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่",
-      org: "ความเป็นมา • จากศูนย์วิจัย สู่สตาร์ทอัป",
+      subtitle:
+        "ศูนย์วิจัยเทคโนโลยีพลังงานเพื่อสิ่งแวดล้อม (ETE) คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่",
+      org: "จากศูนย์วิจัย สู่การพัฒนาโซลูชันด้านพลังงาน",
       badge: "ETE • CMU ENGINEERING",
       icon: "account_balance",
       accentColor: "#730f1b",
-      bullets: ["เป็นที่ปรึกษาด้านการตรวจวิเคราะห์การใช้พลังงาน", "ให้คำปรึกษาด้านการอนุรักษ์พลังงานและการจัดการพลังงานในอาคารธุรกิจและโรงงานอุตสาหกรรมทั่วประเทศ"],
+      bullets: [
+        "ให้คำปรึกษาด้านการตรวจวิเคราะห์การใช้พลังงาน",
+        "ให้บริการด้านการอนุรักษ์พลังงานและการจัดการพลังงาน",
+        "สนับสนุนอาคารธุรกิจและโรงงานอุตสาหกรรมทั่วประเทศ",
+      ],
+      image: "/images/energy-research.webp",
+      imageAlt: "ศูนย์วิจัยเทคโนโลยีพลังงานเพื่อสิ่งแวดล้อม",
     },
     {
       year: "พ.ศ. 2565",
-      subtitle: "คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่",
-      org: "ความเป็นมา • จากศูนย์วิจัย สู่สตาร์ทอัป",
-      badge: "บพข. (PMUC) RESEARCH GRANT",
+      subtitle: "ต่อยอดงานวิจัยสู่การพัฒนาแพลตฟอร์มด้านพลังงาน",
+      org: "การพัฒนาเทคโนโลยีเพื่อเพิ่มประสิทธิภาพการใช้พลังงาน",
+      badge: "PMUC RESEARCH GRANT",
       icon: "memory",
       accentColor: "#0284c7",
-      bullets: ["ได้รับงบประมาณจากหน่วยบริหารและจัดการทุนด้านการเพิ่มความสามารถในการแข่งขันของประเทศ (บพข.) เพื่อดำเนินโครงการแพลตฟอร์มปัญญาประดิษฐ์สำหรับการตรวจวัดค่าและบริหารจัดการพลังงานในสถานประกอบการประเภท SMEs", "มีผลงานวิจัย ABC Gauge Reader Platform"],
+      bullets: [
+        "ได้รับการสนับสนุนงบประมาณเพื่อเพิ่มขีดความสามารถในการแข่งขันของประเทศ",
+        "พัฒนาแพลตฟอร์มสำหรับการตรวจวัดและบริหารจัดการพลังงานในสถานประกอบการ SMEs",
+        "พัฒนาผลงานวิจัย ABC Gauge Reader Platform",
+      ],
+      image: "/images/abc-gauge-reader.webp",
+      imageAlt: "แพลตฟอร์ม ABC Gauge Reader",
     },
     {
       year: "พฤศจิกายน พ.ศ. 2565",
-      subtitle: "แยกตัวออกมาเป็นบริษัท (Spin-off)",
-      org: "ความเป็นมา • จากศูนย์วิจัย สู่สตาร์ทอัป",
+      subtitle: "ก่อตั้งบริษัทในรูปแบบ Spin-off",
+      org: "จากผลงานวิจัย สู่ธุรกิจที่ให้บริการเชิงพาณิชย์",
       badge: "THE 8TH FLOOR • ANG KAEW HOLDING",
       icon: "rocket_launch",
       accentColor: "#730f1b",
-      bullets: ["นำผลงานจากโครงการวิจัยไปขยายผลเชิงพาณิชย์ โดยก่อตั้ง บริษัท ดิเอทฟลอร์ จำกัด (THE 8TH FLOOR CO., LTD.)", "ปัจจุบันเป็นบริษัทในเครือโฮลดิ้งของมหาวิทยาลัยเชียงใหม่ (บริษัท อ่างแก้ว โฮลดิ้ง จำกัด)"],
+      bullets: [
+        "นำผลงานจากโครงการวิจัยไปขยายผลเชิงพาณิชย์",
+        "ก่อตั้งบริษัท เดอะเอทฟลอร์ จำกัด (THE 8TH FLOOR CO., LTD.)",
+        "ปัจจุบันเป็นบริษัทในเครือของมหาวิทยาลัยเชียงใหม่",
+      ],
+      image: "/images/abc-homey.webp",
+      imageAlt: "บริษัท เดอะเอทฟลอร์ จำกัด",
+    },
+    {
+      year: "ปัจจุบัน",
+      subtitle: "พัฒนาแอปพลิเคชัน ABC Homey",
+      org: "เทคโนโลยีเพื่อการจัดการพลังงานที่เข้าถึงง่ายและใช้งานได้จริง",
+      badge: "ABC HOMEY • SMART ENERGY MANAGEMENT",
+      icon: "smartphone",
+      accentColor: "#16803c",
+      bullets: [
+        "พัฒนาแอปพลิเคชัน ABC Homey สำหรับติดตามและบริหารจัดการการใช้พลังงาน",
+        "ช่วยให้ผู้ใช้งานตรวจสอบข้อมูลและวิเคราะห์การใช้พลังงานได้สะดวก",
+        "สนับสนุนการลดค่าใช้จ่ายและส่งเสริมการใช้พลังงานอย่างมีประสิทธิภาพ",
+        "มุ่งพัฒนาเทคโนโลยีด้านพลังงานเพื่อสร้างความยั่งยืนให้กับธุรกิจและสังคม",
+      ],
+      image: "/images/abc-homey.webp",
+      imageAlt: "แอปพลิเคชัน ABC Homey",
     },
   ];
 
@@ -212,27 +254,33 @@ export default function AboutUsPage({ onNavigate }) {
       <PageHero
         badge="ABOUT US"
         title="เกี่ยวกับเรา"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
+        description="ประสบการณ์และความเชี่ยวชาญด้านการตรวจวิเคราะห์ อนุรักษ์ และบริหารจัดการพลังงาน พร้อมพัฒนาเทคโนโลยีเพื่อการใช้พลังงานอย่างมีประสิทธิภาพและยั่งยืน"
       />
 
       <style>{`
         @keyframes floatAboutBg {
-          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(16px, -20px, 0) scale(1.06); }
+          0%, 100% {
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+
+          50% {
+            transform: translate3d(16px, -20px, 0) scale(1.06);
+          }
         }
+
         .animate-float-about-bg {
           animation: floatAboutBg 10s ease-in-out infinite;
         }
+
         .animate-float-about-bg-delayed {
           animation: floatAboutBg 12s ease-in-out 2s infinite;
         }
       `}</style>
 
-      {/* แสงเรืองพื้นหลังแบบนุ่มนวล */}
       <div className="pointer-events-none absolute top-24 -right-24 w-96 h-96 rounded-full bg-rose-100/50 blur-3xl animate-float-about-bg" />
+
       <div className="pointer-events-none absolute top-80 -left-24 w-80 h-80 rounded-full bg-sky-100/50 blur-3xl animate-float-about-bg-delayed" />
 
-      {/* SECTION: About Us & Background Timeline */}
       <section className="relative z-10 overflow-hidden pt-12 sm:pt-16 pb-16 sm:pb-24 bg-white">
         <div
           className="pointer-events-none absolute inset-0 opacity-35"
@@ -242,19 +290,18 @@ export default function AboutUsPage({ onNavigate }) {
             backgroundSize: "48px 48px",
           }}
         />
+
         <div className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-rose-100/50 blur-3xl animate-float-about-bg" />
 
         <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Header */}
           <div className="border-b border-neutral-200 pb-6 space-y-2">
             <div className="flex flex-wrap items-baseline gap-3 sm:gap-4">
               <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900">
-                บริษัท ดิเอทฟลอร์ จำกัด
+                บริษัท เดอะเอทฟลอร์ จำกัด
               </h1>
             </div>
           </div>
 
-          {/* พื้นที่เส้น Timeline */}
           <div className="relative py-6">
             <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] bg-neutral-900">
               <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-neutral-900" />
@@ -267,12 +314,12 @@ export default function AboutUsPage({ onNavigate }) {
             </div>
 
             <div className="space-y-8 md:space-y-4">
-              {timelineItems.map((item, idx) => (
+              {timelineItems.map((item, index) => (
                 <TimelineNode
-                  key={idx}
+                  key={index}
                   item={item}
-                  index={idx}
-                  isLeft={idx % 2 === 0}
+                  index={index}
+                  isLeft={index % 2 === 0}
                 />
               ))}
             </div>
