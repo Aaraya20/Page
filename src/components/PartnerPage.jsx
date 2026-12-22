@@ -198,7 +198,7 @@ export default function PartnerPage({ onNavigate }) {
       <PageHero
         badge="OUR PARTNERS"
         title="พันธมิตรของเรา"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
+        description="พบกับพันธมิตรของบริษัท เดอะเอทฟลอร์ จำกัด ที่ร่วมสนับสนุนการพัฒนาและนำเทคโนโลยี ABC Homey ไปประยุกต์ใช้ เพื่อยกระดับการบริหารจัดการระบบประปาหมู่บ้านอย่างมีประสิทธิภาพ"
       />
 
       {/* Custom Keyframes สำหรับแสงลอยพื้นหลังและเส้นแสง Shimmer */}

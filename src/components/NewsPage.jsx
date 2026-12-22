@@ -60,13 +60,11 @@ function getSortedAllNews() {
     const stored = localStorage.getItem("the8thfloor_news");
     if (stored) {
       const parsed = JSON.parse(stored);
-      if (Array.isArray(parsed)) {
-        const storedIds = new Set(parsed.map((item) => String(item.id)));
-        const published = parsed.filter((item) => item.status === "published");
-        const remainingDefaults = defaultNewsData.filter(
-          (d) => !storedIds.has(String(d.id))
-        );
-        return [...published, ...remainingDefaults].sort(
+      const published = Array.isArray(parsed)
+        ? parsed.filter((item) => item.status === "published")
+        : [];
+      if (published.length > 0) {
+        return [...published, ...defaultNewsData].sort(
           (a, b) => (b.timestampMs || b.id || 0) - (a.timestampMs || a.id || 0)
         );
       }
@@ -79,38 +77,29 @@ function getSortedAllNews() {
   );
 }
 
-// ดึงเนื้อหาบรรทัดแรกของข่าวมาแสดงบนการ์ด แล้วลงท้ายด้วย ... เสมอ
+// ตัดเนื้อหาข่าวให้ยาวพอดีประมาณ 3 บรรทัด แล้วลงท้ายด้วย ... เสมอ
 function getNewsSnippet(item, maxChars = 112) {
   let rawText = "";
 
   if (Array.isArray(item.blocks) && item.blocks.length > 0) {
-    const firstPara =
-      item.blocks.find(
-        (b) => b.type === "paragraph" && (b.text || b.text_th || "").trim()
-      ) ||
-      item.blocks.find(
-        (b) => b.type !== "image" && (b.text || b.text_th || "").trim()
-      );
-    rawText = firstPara ? firstPara.text || firstPara.text_th || "" : "";
+    rawText = item.blocks
+      .filter((b) => b.type !== "image")
+      .map((b) => b.text || b.text_th || "")
+      .join(" ");
   }
 
   if (!rawText) {
     rawText = item.content || item.summary || "";
   }
 
-  const firstLine =
-    rawText
-      .split(/\r?\n/)
-      .map((line) => line.replace(/\s+/g, " ").trim())
-      .find(Boolean) || "";
+  const normalized = rawText.replace(/\s+/g, " ").trim();
+  if (!normalized) return "";
 
-  if (!firstLine) return "";
-
-  if (firstLine.length <= maxChars) {
-    return `${firstLine}...`;
+  if (normalized.length <= maxChars) {
+    return `${normalized}...`;
   }
 
-  let cut = firstLine.slice(0, maxChars).trimEnd();
+  let cut = normalized.slice(0, maxChars).trimEnd();
   const lastSpace = cut.lastIndexOf(" ");
   if (lastSpace > maxChars - 22) {
     cut = cut.slice(0, lastSpace).trimEnd();
@@ -228,37 +217,21 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
         style={{ backgroundColor: accentColor }}
       />
 
-      {/* ภาพปกด้านบน (ดึงจากรูปภาพแรกของข่าว) */}
-      {(() => {
-        const firstImgBlock = Array.isArray(item.blocks)
-          ? item.blocks.find((b) => b.type === "image" && b.imageUrl)
-          : null;
-        const firstImgCaption = firstImgBlock?.caption?.trim() || "";
-        return (
-          <>
-            <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100 relative">
-              <img
-                alt={firstImgCaption || view.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                src={
-                  firstImgBlock?.imageUrl ||
-                  item.image ||
-                  "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"
-                }
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = isHomey ? "/A5.jpg" : "/A1.png";
-                }}
-              />
-            </div>
-            {firstImgCaption && (
-              <div className="px-4 py-1.5 text-center text-xs text-slate-500 bg-neutral-50 border-b border-neutral-100">
-                {firstImgCaption}
-              </div>
-            )}
-          </>
-        );
-      })()}
+      {/* ภาพปกด้านบน */}
+      <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100 relative">
+        <img
+          alt={view.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+          src={
+            item.image ||
+            "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ"
+          }
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = isHomey ? "/A5.jpg" : "/A1.png";
+          }}
+        />
+      </div>
 
       {/* เนื้อหาในการ์ด */}
       <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between min-w-0">
@@ -379,7 +352,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
       <PageHero
         badge="NEWS & UPDATES"
         title="ข่าวสารและบทความ"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
+        description="ติดตามข่าวสาร กิจกรรม การลงพื้นที่ และบทความที่เกี่ยวข้องกับ ABC Homey รวมถึงความเคลื่อนไหวด้านการพัฒนาเทคโนโลยีสำหรับการบริหารจัดการระบบประปาหมู่บ้าน"
       />
       <style>{`
         @keyframes floatNewsBg {
