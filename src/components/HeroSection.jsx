@@ -2,7 +2,7 @@ import React from "react";
 
 export default function HeroSection({ onNavigate }) {
   const heroDescription =
-    "บริษัท เดอะเอทฟลอร์ จำกัด พัฒนาเทคโนโลยี Image Processing และ Artificial Intelligence เพื่อเปลี่ยนข้อมูลจากภาพให้เป็นข้อมูลดิจิทัลที่นำไปใช้งานได้จริง พร้อมต่อยอดเป็น ABC Homey แพลตฟอร์มบริหารจัดการระบบประปาหมู่บ้าน";
+    "บริษัท เดอะเอทฟลอร์ จำกัด ";
 
   return (
     <section className="relative min-h-[92vh] pt-20 flex flex-col justify-between bg-[#15171b] text-white overflow-hidden">

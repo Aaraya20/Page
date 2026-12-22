@@ -1,7 +1,7 @@
 import React from "react";
 
 const DEFAULT_DESCRIPTION =
-  "บริษัท เดอะเอทฟลอร์ จำกัด ";
+  "บริษัท เดอะเอทฟลอร์ จำกัด เป็นบริษัทสตาร์ทอัปที่ต่อยอดผลงานวิจัยจากมหาวิทยาลัยเชียงใหม่ โดยพัฒนาเทคโนโลยี Image Processing และ Artificial Intelligence เพื่อเปลี่ยนข้อมูลจากภาพให้เป็นข้อมูลดิจิทัลที่นำไปใช้งานได้จริง ปัจจุบันเทคโนโลยีดังกล่าวถูกนำมาพัฒนาเป็น ABC Homey แพลตฟอร์มบริหารจัดการระบบประปาหมู่บ้าน";
 
 const HERO_BG_IMAGE =
   "https://lh3.googleusercontent.com/aida-public/AB6AXuANOTgpMjImVuhAhdASDkhvTPqdTcrq3Rpm0r2tNJlu1WgvzFr6LXILuo6uT4uYxwFkTyaGHjEDwzCwUdPeVdb3gZFC17eMk52QDcQ-sdanm0l0VUPe3aeE5FS9V71Tday6veWj6VQUrdwngo7gFtB_B_L_4zM0_wXj1UpWw5irknUbHaKKPN7Clb5kbyi83e-w-w1GLpb-RjQ0u7yGYe25Jh-qpzTnI-SscOeGbgI";
