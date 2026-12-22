@@ -1,9 +1,6 @@
 import React from "react";
 
 export default function HeroSection({ onNavigate }) {
-  const heroDescription =
-    "บริษัท เดอะเอทฟลอร์ จำกัด ";
-
   return (
     <section className="relative min-h-[92vh] pt-20 flex flex-col justify-between bg-[#15171b] text-white overflow-hidden">
       {/* Background Image */}
@@ -23,10 +20,7 @@ export default function HeroSection({ onNavigate }) {
           <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-3">
             The8thFloor Co.,Ltd.
           </h1>
-          <p className="text-xl sm:text-2xl text-neutral-300 font-light mb-8 leading-relaxed">
-            {heroDescription}
-          </p>
-          <p className="hidden">
+          <p className="text-xl sm:text-2xl text-neutral-300 font-light mb-8">
             บริษัทดิเอทฟลอร์ จำกัด
           </p>
           <div>
@@ -151,7 +145,7 @@ export default function HeroSection({ onNavigate }) {
                   โทรศัพท์
                 </div>
                 <div className="text-sm font-medium text-white group-hover:text-amber-300 transition-colors truncate">
-                  0884992642
+                  0927425652
                 </div>
               </div>
             </a>
