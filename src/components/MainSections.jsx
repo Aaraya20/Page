@@ -420,64 +420,52 @@ export default function MainSections({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 max-w-[1240px] mx-auto">
             {/* การ์ด 1 */}
             <div className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
-              <div className="h-44 sm:h-60 overflow-hidden bg-neutral-200 relative">
+              <div className="aspect-video overflow-hidden bg-white relative">
                 <img
-                  alt={"จ.เชียงใหม่"}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrCbnTpg9Fp9vea74GvNzq7iWySA0WIpCWWQf4-HahQCSjJhfDvGr-TIAJdDkWksmxlZqFvQJWq_jTYITXwOBRUHAYyEOVCHoRQGyXbvj8jyYbUT2r-p_4mMsjkHQsCTEuNA6UvkBvSj5ct_aDjRoozw6i0jWWIpcFFB24cjE73Nywv3c2gjNsNrt5SZEGy38N9yf5QnKcPcQtb4WFuqlKKlHP9wvuaeCxz1WupbkAiG"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/A5.jpg";
-                  }}
+                  alt={"เทศบาลตำบลตลาดใหญ่ อ.ดอยสะเก็ด จ.เชียงใหม่"}
+                  className="w-full h-full object-contain transition-transform duration-300"
+                  src={`${import.meta.env.BASE_URL}field-visit-1.webp`}
                 />
               </div>
               <div className="p-3.5 sm:p-5 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-neutral-900">
                 <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-[#730f1b]">
                   location_on
                 </span>
-                <span>จ.เชียงใหม่</span>
+                <span>เทศบาลตำบลตลาดใหญ่ อ.ดอยสะเก็ด จ.เชียงใหม่</span>
               </div>
             </div>
 
             {/* การ์ด 2 */}
             <div className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
-              <div className="h-44 sm:h-60 overflow-hidden bg-neutral-200 relative">
+              <div className="aspect-video overflow-hidden bg-white relative">
                 <img
-                  alt={"จ.ลำพูน"}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrCeyPHuFT2YOH30gXtsRCw9LBHfUWS0Pibsh5-pxlg5J-DJGhPIYROxGCP9XAxW_70Sssb6AbzksCZCj0SBFyLaTbVKt6FgQiJ3E2LU64ccXEyZkhBQjl6hSI27SdW2jWB8QdpZB8d7ck79CyIJcjwoJZJ64AbWjYkmCxQ6piEJErGkS-RljDntN1vgC_FCm0VQMMy39agu7ba-OtV5VUNLIWHDoU6jHrhbnbOdj_5Y"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/A1.png";
-                  }}
+                  alt={"เทศบาลตำบลบ้านแม อ.สันป่าตอง จ.เชียงใหม่"}
+                  className="w-full h-full object-contain transition-transform duration-300"
+                  src={`${import.meta.env.BASE_URL}field-visit-2.webp`}
                 />
               </div>
               <div className="p-3.5 sm:p-5 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-neutral-900">
                 <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-[#730f1b]">
                   location_on
                 </span>
-                <span>จ.ลำพูน</span>
+                <span>เทศบาลตำบลบ้านแม อ.สันป่าตอง จ.เชียงใหม่</span>
               </div>
             </div>
 
             {/* การ์ด 3 */}
             <div className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
-              <div className="h-44 sm:h-60 overflow-hidden bg-neutral-200 relative">
+              <div className="aspect-video overflow-hidden bg-white relative">
                 <img
-                  alt={"จ.เชียงใหม่"}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrAcZtCDLSKQq6SBq1VjDVj37Z-loM_SXO_xi9Cpfmyq1UibQbKHRM-BeTd4pUSRy-O6cLYUqtphw6ZpJ37A0XFf4zvIhvaHENTTYgX-4XIICBfoRKldl7GxVaeDx24t-exgiSoKqZKTFfhLEOszY1GXypvy0KuUGXWoLmAvvZpohE94HQdGlPCK5DB7Ul76apgOhXeNrvEv32ADcO6MGZZMoGbWFvnfUOAHczvuSqS2"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/A1.png";
-                  }}
+                  alt={"เทศบาลตำบลสันป่าเปา อ.สันทราย จ.เชียงใหม่"}
+                  className="w-full h-full object-contain transition-transform duration-300"
+                  src={`${import.meta.env.BASE_URL}field-visit-3.webp`}
                 />
               </div>
               <div className="p-3.5 sm:p-5 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-neutral-900">
                 <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-[#730f1b]">
                   location_on
                 </span>
-                <span>จ.เชียงใหม่</span>
+                <span>เทศบาลตำบลสันป่าเปา อ.สันทราย จ.เชียงใหม่</span>
               </div>
             </div>
           </div>
