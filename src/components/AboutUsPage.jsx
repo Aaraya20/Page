@@ -109,6 +109,18 @@ function TimelineNode({ item, index, isLeft }) {
     </div>
   );
 
+  const photoBlock = item.image ? (
+    <figure className="w-full max-w-[460px] mx-auto mb-5 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
+      <img
+        src={`${import.meta.env.BASE_URL}${item.image}`}
+        alt={`${item.year} - ${item.subtitle}`}
+        className="block w-full h-auto object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  ) : null;
+
   return (
     <div
       ref={nodeRef}
@@ -123,7 +135,7 @@ function TimelineNode({ item, index, isLeft }) {
       <div className="hidden md:grid md:grid-cols-2 items-end">
         {/* คอลัมน์ซ้าย */}
         <div className="relative">
-          {isLeft && (
+          {isLeft ? (
             <>
               {contentBlock}
               <div className="relative w-full flex items-center">
@@ -131,12 +143,14 @@ function TimelineNode({ item, index, isLeft }) {
                 <div className="h-[2px] flex-grow bg-neutral-900" />
               </div>
             </>
+          ) : (
+            <div className="md:pr-6 lg:pr-10">{photoBlock}</div>
           )}
         </div>
 
         {/* คอลัมน์ขวา */}
         <div className="relative">
-          {!isLeft && (
+          {!isLeft ? (
             <>
               {contentBlock}
               <div className="relative w-full flex items-center">
@@ -144,6 +158,8 @@ function TimelineNode({ item, index, isLeft }) {
                 <span className="w-3 h-3 rounded-full bg-neutral-900 shrink-0 -mr-1.5" />
               </div>
             </>
+          ) : (
+            <div className="md:pl-6 lg:pl-10">{photoBlock}</div>
           )}
         </div>
       </div>
@@ -151,6 +167,7 @@ function TimelineNode({ item, index, isLeft }) {
       {/* มุมมองมือถือ / แท็บเล็ตเล็ก */}
       <div className="block md:hidden pl-6">
         {contentBlock}
+        {photoBlock}
         <div className="relative w-full flex items-center -ml-6">
           <div className="h-[2px] flex-grow bg-neutral-900" />
           <span className="w-2.5 h-2.5 rounded-full bg-neutral-900 shrink-0" />
@@ -181,6 +198,7 @@ export default function AboutUsPage({ onNavigate }) {
       org: "ความเป็นมา • จากศูนย์วิจัย สู่สตาร์ทอัป",
       badge: "ETE • CMU ENGINEERING",
       icon: "account_balance",
+      image: "bg-2555.webp",
       accentColor: "#730f1b",
       bullets: ["เป็นที่ปรึกษาด้านการตรวจวิเคราะห์การใช้พลังงาน", "ให้คำปรึกษาด้านการอนุรักษ์พลังงานและการจัดการพลังงานในอาคารธุรกิจและโรงงานอุตสาหกรรมทั่วประเทศ"],
     },
@@ -190,6 +208,7 @@ export default function AboutUsPage({ onNavigate }) {
       org: "ความเป็นมา • จากศูนย์วิจัย สู่สตาร์ทอัป",
       badge: "บพข. (PMUC) RESEARCH GRANT",
       icon: "memory",
+      image: "bg-2565.webp",
       accentColor: "#0284c7",
       bullets: ["ได้รับงบประมาณจากหน่วยบริหารและจัดการทุนด้านการเพิ่มความสามารถในการแข่งขันของประเทศ (บพข.) เพื่อดำเนินโครงการแพลตฟอร์มปัญญาประดิษฐ์สำหรับการตรวจวัดค่าและบริหารจัดการพลังงานในสถานประกอบการประเภท SMEs", "มีผลงานวิจัย ABC Gauge Reader Platform"],
     },
@@ -199,6 +218,7 @@ export default function AboutUsPage({ onNavigate }) {
       org: "ความเป็นมา • จากศูนย์วิจัย สู่สตาร์ทอัป",
       badge: "THE 8TH FLOOR • ANG KAEW HOLDING",
       icon: "rocket_launch",
+      image: "bg-2566.webp",
       accentColor: "#730f1b",
       bullets: ["นำผลงานจากโครงการวิจัยไปขยายผลเชิงพาณิชย์ โดยก่อตั้ง บริษัท ดิเอทฟลอร์ จำกัด (THE 8TH FLOOR CO., LTD.)", "ปัจจุบันเป็นบริษัทในเครือโฮลดิ้งของมหาวิทยาลัยเชียงใหม่ (บริษัท อ่างแก้ว โฮลดิ้ง จำกัด)"],
     },
@@ -212,7 +232,7 @@ export default function AboutUsPage({ onNavigate }) {
       <PageHero
         badge="ABOUT US"
         title="เกี่ยวกับเรา"
-        description="บริษัท เดอะเอทฟลอร์ จำกัด พัฒนาเทคโนโลยี Image Processing และ Artificial Intelligence เพื่อเปลี่ยนข้อมูลจากภาพให้เป็นข้อมูลดิจิทัลที่นำไปใช้งานได้จริง พร้อมต่อยอดเป็น ABC Homey แพลตฟอร์มบริหารจัดการระบบประปาหมู่บ้าน"
+        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
       />
 
       <style>{`
