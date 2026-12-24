@@ -4,73 +4,73 @@ import PageHero from "./PageHero";
 const defaultNewsData = [
   {
     id: "numdib-abc-homey-2569",
-    date: "15 ธ.ค. 2569",
+    date: "15 \u0e18.\u0e04. 2569",
     timestampMs: new Date("2026-12-15T10:00:00").getTime(),
-    category: "ข่าวของ ABC Homey",
+    category: "\u0e02\u0e48\u0e32\u0e27\u0e02\u0e2d\u0e07 ABC Homey",
     serviceType: "ABC Homey",
     badgeColor: "bg-[#0ea5e9]",
-    author: "องค์การบริหารส่วนตำบลน้ำดิบ",
+    author: "\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e33\u0e1a\u0e25\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a",
     tags: [
       "ABC Homey",
-      "อบต.น้ำดิบ",
-      "มหาวิทยาลัยเชียงใหม่",
-      "ระบบประปา",
+      "\u0e2d\u0e1a\u0e15.\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a",
+      "\u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48",
+      "\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e23\u0e30\u0e1b\u0e32",
       "AI OCR",
     ],
     title:
-      "อบต.น้ำดิบ ร่วมกับ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ พัฒนาระบบจัดเก็บค่าน้ำประปาด้วย ABC Homey",
+      "\u0e2d\u0e1a\u0e15.\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a \u0e23\u0e48\u0e27\u0e21\u0e01\u0e31\u0e1a \u0e04\u0e13\u0e30\u0e27\u0e34\u0e28\u0e27\u0e01\u0e23\u0e23\u0e21\u0e28\u0e32\u0e2a\u0e15\u0e23\u0e4c \u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48 \u0e1e\u0e31\u0e12\u0e19\u0e32\u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e31\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e04\u0e48\u0e32\u0e19\u0e49\u0e33\u0e1b\u0e23\u0e30\u0e1b\u0e32\u0e14\u0e49\u0e27\u0e22 ABC Homey",
     content:
-      "อบต.น้ำดิบ ร่วมกับ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ จัดประชุมซักซ้อมความเข้าใจในการจัดทำบันทึกข้อตกลงความร่วมมือทางวิชาการ เพื่อพัฒนาการบริหารจัดการระบบจัดเก็บค่าน้ำประปาของหมู่บ้านในตำบลน้ำดิบ โดยนำแอปพลิเคชัน ABC Homey มาใช้เพื่อเพิ่มความทันสมัย สะดวก และรวดเร็วในการบริหารจัดการ",
+      "\u0e2d\u0e1a\u0e15.\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a \u0e23\u0e48\u0e27\u0e21\u0e01\u0e31\u0e1a \u0e04\u0e13\u0e30\u0e27\u0e34\u0e28\u0e27\u0e01\u0e23\u0e23\u0e21\u0e28\u0e32\u0e2a\u0e15\u0e23\u0e4c \u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48 \u0e08\u0e31\u0e14\u0e1b\u0e23\u0e30\u0e0a\u0e38\u0e21\u0e0b\u0e31\u0e01\u0e0b\u0e49\u0e2d\u0e21\u0e04\u0e27\u0e32\u0e21\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08\u0e43\u0e19\u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e17\u0e33\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e49\u0e2d\u0e15\u0e01\u0e25\u0e07\u0e04\u0e27\u0e32\u0e21\u0e23\u0e48\u0e27\u0e21\u0e21\u0e37\u0e2d\u0e17\u0e32\u0e07\u0e27\u0e34\u0e0a\u0e32\u0e01\u0e32\u0e23 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e31\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e04\u0e48\u0e32\u0e19\u0e49\u0e33\u0e1b\u0e23\u0e30\u0e1b\u0e32\u0e02\u0e2d\u0e07\u0e2b\u0e21\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19\u0e43\u0e19\u0e15\u0e33\u0e1a\u0e25\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a \u0e42\u0e14\u0e22\u0e19\u0e33\u0e41\u0e2d\u0e1b\u0e1e\u0e25\u0e34\u0e40\u0e04\u0e0a\u0e31\u0e19 ABC Homey \u0e21\u0e32\u0e43\u0e0a\u0e49\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e04\u0e27\u0e32\u0e21\u0e17\u0e31\u0e19\u0e2a\u0e21\u0e31\u0e22 \u0e2a\u0e30\u0e14\u0e27\u0e01 \u0e41\u0e25\u0e30\u0e23\u0e27\u0e14\u0e40\u0e23\u0e47\u0e27\u0e43\u0e19\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23",
     image: `${import.meta.env.BASE_URL}Q2.webp`,
     blocks: [
       {
         type: "paragraph",
         text:
-          "วันที่ 15 ธันวาคม พ.ศ. 2569 องค์การบริหารส่วนตำบลน้ำดิบ ร่วมกับ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ จัดประชุมซักซ้อมความเข้าใจในการจัดทำบันทึกข้อตกลงความร่วมมือทางวิชาการ เพื่อพัฒนาการบริหารจัดการระบบจัดเก็บค่าน้ำประปาของหมู่บ้านในตำบลน้ำดิบ",
+          "\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 15 \u0e18\u0e31\u0e19\u0e27\u0e32\u0e04\u0e21 \u0e1e.\u0e28. 2569 \u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e33\u0e1a\u0e25\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a \u0e23\u0e48\u0e27\u0e21\u0e01\u0e31\u0e1a \u0e04\u0e13\u0e30\u0e27\u0e34\u0e28\u0e27\u0e01\u0e23\u0e23\u0e21\u0e28\u0e32\u0e2a\u0e15\u0e23\u0e4c \u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48 \u0e08\u0e31\u0e14\u0e1b\u0e23\u0e30\u0e0a\u0e38\u0e21\u0e0b\u0e31\u0e01\u0e0b\u0e49\u0e2d\u0e21\u0e04\u0e27\u0e32\u0e21\u0e40\u0e02\u0e49\u0e32\u0e43\u0e08\u0e43\u0e19\u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e17\u0e33\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e49\u0e2d\u0e15\u0e01\u0e25\u0e07\u0e04\u0e27\u0e32\u0e21\u0e23\u0e48\u0e27\u0e21\u0e21\u0e37\u0e2d\u0e17\u0e32\u0e07\u0e27\u0e34\u0e0a\u0e32\u0e01\u0e32\u0e23 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e31\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e04\u0e48\u0e32\u0e19\u0e49\u0e33\u0e1b\u0e23\u0e30\u0e1b\u0e32\u0e02\u0e2d\u0e07\u0e2b\u0e21\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19\u0e43\u0e19\u0e15\u0e33\u0e1a\u0e25\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a",
       },
       {
         type: "image",
         imageUrl: `${import.meta.env.BASE_URL}Q2.webp`,
         caption:
-          "การประชุมสภาองค์การบริหารส่วนตำบลน้ำดิบ เพื่อหารือแนวทางความร่วมมือในการพัฒนาระบบบริหารจัดการน้ำประปา",
+          "\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e0a\u0e38\u0e21\u0e2a\u0e20\u0e32\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e33\u0e1a\u0e25\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e2b\u0e32\u0e23\u0e37\u0e2d\u0e41\u0e19\u0e27\u0e17\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e23\u0e48\u0e27\u0e21\u0e21\u0e37\u0e2d\u0e43\u0e19\u0e01\u0e32\u0e23\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e23\u0e30\u0e1a\u0e1a\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e19\u0e49\u0e33\u0e1b\u0e23\u0e30\u0e1b\u0e32",
       },
       {
         type: "paragraph",
         text:
-          "ความร่วมมือดังกล่าวมีเป้าหมายในการนำแอปพลิเคชัน ABC Homey โดย บริษัท ดิเอทฟลอร์ จำกัด ซึ่งเป็น Spin-off จากคณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ มาใช้ในการบริหารจัดการระบบจัดเก็บค่าน้ำประปาของหมู่บ้านในตำบลน้ำดิบ",
+          "\u0e04\u0e27\u0e32\u0e21\u0e23\u0e48\u0e27\u0e21\u0e21\u0e37\u0e2d\u0e14\u0e31\u0e07\u0e01\u0e25\u0e48\u0e32\u0e27\u0e21\u0e35\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e43\u0e19\u0e01\u0e32\u0e23\u0e19\u0e33\u0e41\u0e2d\u0e1b\u0e1e\u0e25\u0e34\u0e40\u0e04\u0e0a\u0e31\u0e19 ABC Homey \u0e42\u0e14\u0e22 \u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17 \u0e14\u0e34\u0e40\u0e2d\u0e17\u0e1f\u0e25\u0e2d\u0e23\u0e4c \u0e08\u0e33\u0e01\u0e31\u0e14 \u0e0b\u0e36\u0e48\u0e07\u0e40\u0e1b\u0e47\u0e19 Spin-off \u0e08\u0e32\u0e01\u0e04\u0e13\u0e30\u0e27\u0e34\u0e28\u0e27\u0e01\u0e23\u0e23\u0e21\u0e28\u0e32\u0e2a\u0e15\u0e23\u0e4c \u0e21\u0e2b\u0e32\u0e27\u0e34\u0e17\u0e22\u0e32\u0e25\u0e31\u0e22\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48 \u0e21\u0e32\u0e43\u0e0a\u0e49\u0e43\u0e19\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e31\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e04\u0e48\u0e32\u0e19\u0e49\u0e33\u0e1b\u0e23\u0e30\u0e1b\u0e32\u0e02\u0e2d\u0e07\u0e2b\u0e21\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19\u0e43\u0e19\u0e15\u0e33\u0e1a\u0e25\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a",
       },
       {
         type: "image",
         imageUrl: `${import.meta.env.BASE_URL}Q3.webp`,
         caption:
-          "ตัวแทนหน่วยงานร่วมรับมอบอุปกรณ์สำหรับการดำเนินงานด้านระบบจัดเก็บค่าน้ำประปา",
+          "\u0e15\u0e31\u0e27\u0e41\u0e17\u0e19\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e07\u0e32\u0e19\u0e23\u0e48\u0e27\u0e21\u0e23\u0e31\u0e1a\u0e21\u0e2d\u0e1a\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e07\u0e32\u0e19\u0e14\u0e49\u0e32\u0e19\u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e31\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e04\u0e48\u0e32\u0e19\u0e49\u0e33\u0e1b\u0e23\u0e30\u0e1b\u0e32",
       },
       {
         type: "paragraph",
         text:
-          "ระบบ ABC Homey จะช่วยยกระดับการทำงานให้มีความทันสมัย สะดวก และรวดเร็วมากขึ้น พร้อมสนับสนุนการบูรณาการข้อมูลร่วมกับการบริหารจัดการระบบประปาขนาดใหญ่ขององค์การบริหารส่วนตำบลน้ำดิบ",
+          "\u0e23\u0e30\u0e1a\u0e1a ABC Homey \u0e08\u0e30\u0e0a\u0e48\u0e27\u0e22\u0e22\u0e01\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e17\u0e33\u0e07\u0e32\u0e19\u0e43\u0e2b\u0e49\u0e21\u0e35\u0e04\u0e27\u0e32\u0e21\u0e17\u0e31\u0e19\u0e2a\u0e21\u0e31\u0e22 \u0e2a\u0e30\u0e14\u0e27\u0e01 \u0e41\u0e25\u0e30\u0e23\u0e27\u0e14\u0e40\u0e23\u0e47\u0e27\u0e21\u0e32\u0e01\u0e02\u0e36\u0e49\u0e19 \u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e2a\u0e19\u0e31\u0e1a\u0e2a\u0e19\u0e38\u0e19\u0e01\u0e32\u0e23\u0e1a\u0e39\u0e23\u0e13\u0e32\u0e01\u0e32\u0e23\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e23\u0e48\u0e27\u0e21\u0e01\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e23\u0e30\u0e1b\u0e32\u0e02\u0e19\u0e32\u0e14\u0e43\u0e2b\u0e0d\u0e48\u0e02\u0e2d\u0e07\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e33\u0e1a\u0e25\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a",
       },
       {
         type: "image",
         imageUrl: `${import.meta.env.BASE_URL}Q4.webp`,
         caption:
-          "พื้นที่ระบบประปาขององค์การบริหารส่วนตำบลน้ำดิบ จังหวัดลำพูน",
+          "\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e23\u0e30\u0e1b\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e33\u0e1a\u0e25\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a \u0e08\u0e31\u0e07\u0e2b\u0e27\u0e31\u0e14\u0e25\u0e33\u0e1e\u0e39\u0e19",
       },
       {
         type: "image",
         imageUrl: `${import.meta.env.BASE_URL}Q5.webp`,
         caption:
-          "การลงพื้นที่สำรวจระบบประปา เพื่อเตรียมความพร้อมสำหรับการพัฒนาระบบบริหารจัดการ",
+          "\u0e01\u0e32\u0e23\u0e25\u0e07\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e2a\u0e33\u0e23\u0e27\u0e08\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e23\u0e30\u0e1b\u0e32 \u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e04\u0e27\u0e32\u0e21\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e23\u0e30\u0e1a\u0e1a\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23",
       },
       {
         type: "paragraph",
         text:
-          "การประชุมจัดขึ้นในวาระการประชุมสภาองค์การบริหารส่วนตำบลน้ำดิบ สมัยวิสามัญ ที่ 3/2569 ครั้งที่ 2 ณ ห้องประชุมน้ำฮ่อง อบต.น้ำดิบ อำเภอป่าซาง จังหวัดลำพูน",
+          "\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e0a\u0e38\u0e21\u0e08\u0e31\u0e14\u0e02\u0e36\u0e49\u0e19\u0e43\u0e19\u0e27\u0e32\u0e23\u0e30\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e0a\u0e38\u0e21\u0e2a\u0e20\u0e32\u0e2d\u0e07\u0e04\u0e4c\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e2a\u0e48\u0e27\u0e19\u0e15\u0e33\u0e1a\u0e25\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a \u0e2a\u0e21\u0e31\u0e22\u0e27\u0e34\u0e2a\u0e32\u0e21\u0e31\u0e0d \u0e17\u0e35\u0e48 3/2569 \u0e04\u0e23\u0e31\u0e49\u0e07\u0e17\u0e35\u0e48 2 \u0e13 \u0e2b\u0e49\u0e2d\u0e07\u0e1b\u0e23\u0e30\u0e0a\u0e38\u0e21\u0e19\u0e49\u0e33\u0e2e\u0e48\u0e2d\u0e07 \u0e2d\u0e1a\u0e15.\u0e19\u0e49\u0e33\u0e14\u0e34\u0e1a \u0e2d\u0e33\u0e40\u0e20\u0e2d\u0e1b\u0e48\u0e32\u0e0b\u0e32\u0e07 \u0e08\u0e31\u0e07\u0e2b\u0e27\u0e31\u0e14\u0e25\u0e33\u0e1e\u0e39\u0e19",
       },
       {
         type: "paragraph",
         text:
-          "การประยุกต์ใช้ ABC Homey ในครั้งนี้เป็นอีกหนึ่งแนวทางในการนำเทคโนโลยีดิจิทัลและ AI มาช่วยเพิ่มประสิทธิภาพการบริหารจัดการระบบน้ำประปาชุมชน ตั้งแต่การจดมิเตอร์ การจัดเก็บข้อมูล ไปจนถึงการจัดทำข้อมูลสำหรับการเรียกเก็บค่าน้ำอย่างเป็นระบบ",
+          "\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e30\u0e22\u0e38\u0e01\u0e15\u0e4c\u0e43\u0e0a\u0e49 ABC Homey \u0e43\u0e19\u0e04\u0e23\u0e31\u0e49\u0e07\u0e19\u0e35\u0e49\u0e40\u0e1b\u0e47\u0e19\u0e2d\u0e35\u0e01\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e41\u0e19\u0e27\u0e17\u0e32\u0e07\u0e43\u0e19\u0e01\u0e32\u0e23\u0e19\u0e33\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\u0e41\u0e25\u0e30 AI \u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e1b\u0e23\u0e30\u0e2a\u0e34\u0e17\u0e18\u0e34\u0e20\u0e32\u0e1e\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e23\u0e30\u0e1a\u0e1a\u0e19\u0e49\u0e33\u0e1b\u0e23\u0e30\u0e1b\u0e32\u0e0a\u0e38\u0e21\u0e0a\u0e19 \u0e15\u0e31\u0e49\u0e07\u0e41\u0e15\u0e48\u0e01\u0e32\u0e23\u0e08\u0e14\u0e21\u0e34\u0e40\u0e15\u0e2d\u0e23\u0e4c \u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25 \u0e44\u0e1b\u0e08\u0e19\u0e16\u0e36\u0e07\u0e01\u0e32\u0e23\u0e08\u0e31\u0e14\u0e17\u0e33\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e40\u0e23\u0e35\u0e22\u0e01\u0e40\u0e01\u0e47\u0e1a\u0e04\u0e48\u0e32\u0e19\u0e49\u0e33\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e23\u0e30\u0e1a\u0e1a",
       },
     ],
   },
@@ -80,7 +80,7 @@ function getSortedAllNews() {
   return [...defaultNewsData];
 }
 
-// ตัดเนื้อหาข่าวให้ยาวพอดีประมาณ 3 บรรทัด แล้วลงท้ายด้วย ... เสมอ
+// \u0e15\u0e31\u0e14\u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e02\u0e48\u0e32\u0e27\u0e43\u0e2b\u0e49\u0e22\u0e32\u0e27\u0e1e\u0e2d\u0e14\u0e35\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13 3 \u0e1a\u0e23\u0e23\u0e17\u0e31\u0e14 \u0e41\u0e25\u0e49\u0e27\u0e25\u0e07\u0e17\u0e49\u0e32\u0e22\u0e14\u0e49\u0e27\u0e22 ... \u0e40\u0e2a\u0e21\u0e2d
 function getNewsSnippet(item, maxChars = 112) {
   let rawText = "";
 
@@ -162,7 +162,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
   const accentColor = isHomey ? "#0ea5e9" : "#730f1b";
   const categoryLabel =
     view.category ||
-    (isHomey ? "ข่าวของ ABC Homey" : "ข่าวของบริษัท");
+    (isHomey ? "\u0e02\u0e48\u0e32\u0e27\u0e02\u0e2d\u0e07 ABC Homey" : "\u0e02\u0e48\u0e32\u0e27\u0e02\u0e2d\u0e07\u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17");
   const borderHoverClass = isHomey
     ? "hover:border-[#0ea5e9]/60"
     : "hover:border-[#730f1b]/50";
@@ -205,7 +205,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      {/* แสง Spotlight ตามตำแหน่งเมาส์ */}
+      {/* \u0e41\u0e2a\u0e07 Spotlight \u0e15\u0e32\u0e21\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e40\u0e21\u0e32\u0e2a\u0e4c */}
       <div
         className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
         style={{
@@ -214,13 +214,13 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
         }}
       />
 
-      {/* แถบสีด้านบนเมื่อ Hover */}
+      {/* \u0e41\u0e16\u0e1a\u0e2a\u0e35\u0e14\u0e49\u0e32\u0e19\u0e1a\u0e19\u0e40\u0e21\u0e37\u0e48\u0e2d Hover */}
       <div
         className="absolute top-0 left-0 z-30 h-1 w-0 group-hover:w-full transition-all duration-500 ease-out"
         style={{ backgroundColor: accentColor }}
       />
 
-      {/* ภาพปกด้านบน */}
+      {/* \u0e20\u0e32\u0e1e\u0e1b\u0e01\u0e14\u0e49\u0e32\u0e19\u0e1a\u0e19 */}
       <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100 relative">
         <img
           alt={view.title}
@@ -236,7 +236,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
         />
       </div>
 
-      {/* เนื้อหาในการ์ด */}
+      {/* \u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e43\u0e19\u0e01\u0e32\u0e23\u0e4c\u0e14 */}
       <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between min-w-0">
         <div className="min-w-0">
           <h2
@@ -245,7 +245,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
             {view.title}
           </h2>
 
-          {/* แถวไอคอนปฏิทิน + วันที่ และ ไอคอนโฟลเดอร์ + หมวดหมู่ */}
+          {/* \u0e41\u0e16\u0e27\u0e44\u0e2d\u0e04\u0e2d\u0e19\u0e1b\u0e0f\u0e34\u0e17\u0e34\u0e19 + \u0e27\u0e31\u0e19\u0e17\u0e35\u0e48 \u0e41\u0e25\u0e30 \u0e44\u0e2d\u0e04\u0e2d\u0e19\u0e42\u0e1f\u0e25\u0e40\u0e14\u0e2d\u0e23\u0e4c + \u0e2b\u0e21\u0e27\u0e14\u0e2b\u0e21\u0e39\u0e48 */}
           <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-500 mb-4">
             <span className="inline-flex items-center gap-1.5">
               <span className="material-symbols-outlined text-[17px] text-slate-400">
@@ -262,13 +262,13 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
             </span>
           </div>
 
-          {/* เนื้อหาข่าวเล็กน้อยแล้วต่อท้ายด้วย ... */}
+          {/* \u0e40\u0e19\u0e37\u0e49\u0e2d\u0e2b\u0e32\u0e02\u0e48\u0e32\u0e27\u0e40\u0e25\u0e47\u0e01\u0e19\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e49\u0e27\u0e15\u0e48\u0e2d\u0e17\u0e49\u0e32\u0e22\u0e14\u0e49\u0e27\u0e22 ... */}
           <p className="text-slate-700 text-sm sm:text-[15px] leading-[1.6] mb-6 break-words [overflow-wrap:anywhere]">
             {snippet}
           </p>
         </div>
 
-        {/* ปุ่ม Read More กรอบสี่เหลี่ยมมุมมนด้านขวาล่าง */}
+        {/* \u0e1b\u0e38\u0e48\u0e21 Read More \u0e01\u0e23\u0e2d\u0e1a\u0e2a\u0e35\u0e48\u0e40\u0e2b\u0e25\u0e35\u0e48\u0e22\u0e21\u0e21\u0e38\u0e21\u0e21\u0e19\u0e14\u0e49\u0e32\u0e19\u0e02\u0e27\u0e32\u0e25\u0e48\u0e32\u0e07 */}
         <div className="flex justify-end pt-2">
           <button
             type="button"
@@ -278,7 +278,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
             }}
             className={`px-5 py-2 rounded-lg border border-neutral-300 bg-white text-neutral-800 text-sm font-medium transition-colors cursor-pointer ${buttonHoverClass}`}
           >
-            อ่านเพิ่มเติม
+            {"\u0e2d\u0e48\u0e32\u0e19\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e40\u0e15\u0e34\u0e21"}
           </button>
         </div>
       </div>
@@ -324,17 +324,17 @@ export default function NewsPage({ onOpenNewsDetail }) {
   const filterOptions = [
     {
       value: "all",
-      label: `ทั้งหมด (${articles.length})`,
+      label: `\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14 (${articles.length})`,
       dotColor: "#171717",
     },
     {
       value: "homey",
-      label: "ข่าวของ ABC Homey",
+      label: "\u0e02\u0e48\u0e32\u0e27\u0e02\u0e2d\u0e07 ABC Homey",
       dotColor: "#0ea5e9",
     },
     {
       value: "company",
-      label: "ข่าวของบริษัท",
+      label: "\u0e02\u0e48\u0e32\u0e27\u0e02\u0e2d\u0e07\u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17",
       dotColor: "#730f1b",
     },
   ];
@@ -354,8 +354,8 @@ export default function NewsPage({ onOpenNewsDetail }) {
     <main className="relative overflow-hidden w-full bg-[#FAFAFA] min-h-[calc(100vh-80px)]">
       <PageHero
         badge="NEWS & UPDATES"
-        title="ข่าวสารและบทความ"
-        description="ติดตามข่าวสาร กิจกรรม การลงพื้นที่ และบทความที่เกี่ยวข้องกับ ABC Homey รวมถึงความเคลื่อนไหวด้านการพัฒนาเทคโนโลยีสำหรับการบริหารจัดการระบบประปาหมู่บ้าน"
+        title={"\u0e02\u0e48\u0e32\u0e27\u0e2a\u0e32\u0e23\u0e41\u0e25\u0e30\u0e1a\u0e17\u0e04\u0e27\u0e32\u0e21"}
+        description={"\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e02\u0e48\u0e32\u0e27\u0e2a\u0e32\u0e23 \u0e01\u0e34\u0e08\u0e01\u0e23\u0e23\u0e21 \u0e01\u0e32\u0e23\u0e25\u0e07\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48 \u0e41\u0e25\u0e30\u0e1a\u0e17\u0e04\u0e27\u0e32\u0e21\u0e17\u0e35\u0e48\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e02\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e1a ABC Homey \u0e23\u0e27\u0e21\u0e16\u0e36\u0e07\u0e04\u0e27\u0e32\u0e21\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e2b\u0e27\u0e14\u0e49\u0e32\u0e19\u0e01\u0e32\u0e23\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e23\u0e30\u0e1b\u0e32\u0e2b\u0e21\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19"}
       />
       <style>{`
         @keyframes floatNewsBg {
@@ -367,7 +367,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
         }
       `}</style>
 
-      {/* แสงเรืองพื้นหลังแบบนุ่มนวล */}
+      {/* \u0e41\u0e2a\u0e07\u0e40\u0e23\u0e37\u0e2d\u0e07\u0e1e\u0e37\u0e49\u0e19\u0e2b\u0e25\u0e31\u0e07\u0e41\u0e1a\u0e1a\u0e19\u0e38\u0e48\u0e21\u0e19\u0e27\u0e25 */}
       <div className="pointer-events-none absolute top-24 -right-24 w-96 h-96 rounded-full bg-rose-100/50 blur-3xl animate-float-news-bg" />
       <div className="pointer-events-none absolute top-80 -left-24 w-80 h-80 rounded-full bg-sky-100/50 blur-3xl animate-float-news-bg" />
 
@@ -381,11 +381,11 @@ export default function NewsPage({ onOpenNewsDetail }) {
         >
           <div>
             <h1 className="text-2xl sm:text-4xl font-bold text-neutral-900 tracking-tight">
-              ข่าวสาร
+              {"\u0e02\u0e48\u0e32\u0e27\u0e2a\u0e32\u0e23"}
             </h1>
           </div>
 
-          {/* ตัวกรองหมวดหมู่แบบ Dropdown */}
+          {/* \u0e15\u0e31\u0e27\u0e01\u0e23\u0e2d\u0e07\u0e2b\u0e21\u0e27\u0e14\u0e2b\u0e21\u0e39\u0e48\u0e41\u0e1a\u0e1a Dropdown */}
           <div className="relative inline-block z-30" ref={filterDropdownRef}>
             <button
               type="button"
