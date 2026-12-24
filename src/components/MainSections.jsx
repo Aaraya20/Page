@@ -424,7 +424,7 @@ export default function MainSections({
                 <img
                   alt={"เทศบาลตำบลตลาดใหญ่ อ.ดอยสะเก็ด จ.เชียงใหม่"}
                   className="w-full h-full object-contain transition-transform duration-300"
-                  src={`${import.meta.env.BASE_URL}field-visit-1.webp`}
+                  src={`${import.meta.env.BASE_URL}${encodeURIComponent("\u0e25\u0e07\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48.webp")}`}
                 />
               </div>
               <div className="p-3.5 sm:p-5 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-neutral-900">
@@ -441,7 +441,7 @@ export default function MainSections({
                 <img
                   alt={"เทศบาลตำบลบ้านแม อ.สันป่าตอง จ.เชียงใหม่"}
                   className="w-full h-full object-contain transition-transform duration-300"
-                  src={`${import.meta.env.BASE_URL}field-visit-2.webp`}
+                  src={`${import.meta.env.BASE_URL}${encodeURIComponent("\u0e25\u0e07\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e481.webp")}`}
                 />
               </div>
               <div className="p-3.5 sm:p-5 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-neutral-900">
@@ -458,7 +458,7 @@ export default function MainSections({
                 <img
                   alt={"เทศบาลตำบลสันป่าเปา อ.สันทราย จ.เชียงใหม่"}
                   className="w-full h-full object-contain transition-transform duration-300"
-                  src={`${import.meta.env.BASE_URL}field-visit-3.webp`}
+                  src={`${import.meta.env.BASE_URL}${encodeURIComponent("\u0e25\u0e07\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e483.webp")}`}
                 />
               </div>
               <div className="p-3.5 sm:p-5 flex items-center gap-1.5 text-xs sm:text-sm font-bold text-neutral-900">
