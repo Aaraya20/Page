@@ -235,7 +235,7 @@ export default function AboutUsPage({ onNavigate }) {
       <PageHero
         badge="ABOUT US"
         title="เกี่ยวกับเรา"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut."
+        description="บริษัท ดิเอทฟลอร์ จำกัด เป็นบริษัทสตาร์ตอัปที่ริเริ่มจากงานวิจัยของคณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ โดยพัฒนาเทคโนโลยีการประมวลผลภาพและปัญญาประดิษฐ์ (Image Processing and Artificial Intelligence) เพื่อแปลงข้อมูลภาพเป็นตัวเลขและนำไปประมวลผลในรูปแบบต่าง ๆ โดยผู้ใช้งานไม่ต้องลงทุนติดตั้งอุปกรณ์เพิ่มเติม เพียงใช้โทรศัพท์มือถือถ่ายภาพ"
       />
 
       <style>{`
