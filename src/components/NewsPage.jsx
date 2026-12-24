@@ -77,25 +77,7 @@ const defaultNewsData = [
 ];
 
 function getSortedAllNews() {
-  try {
-    const stored = localStorage.getItem("the8thfloor_news");
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      const published = Array.isArray(parsed)
-        ? parsed.filter((item) => item.status === "published" && !["default-1", "default-2", "default-3"].includes(String(item.id)))
-        : [];
-      if (published.length > 0) {
-        return [...published, ...defaultNewsData.filter((d) => !published.some((item) => String(item.id) === String(d.id)))].sort(
-          (a, b) => (b.timestampMs || b.id || 0) - (a.timestampMs || a.id || 0)
-        );
-      }
-    }
-  } catch (e) {
-    // ignore error
-  }
-  return [...defaultNewsData].sort(
-    (a, b) => (b.timestampMs || b.id || 0) - (a.timestampMs || a.id || 0)
-  );
+  return [...defaultNewsData];
 }
 
 // ตัดเนื้อหาข่าวให้ยาวพอดีประมาณ 3 บรรทัด แล้วลงท้ายด้วย ... เสมอ

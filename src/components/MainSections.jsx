@@ -21,7 +21,7 @@ const defaultNews = [
       "อบต.น้ำดิบ ร่วมกับ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ พัฒนาระบบจัดเก็บค่าน้ำประปาด้วย ABC Homey",
     content:
       "อบต.น้ำดิบ ร่วมกับ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ จัดประชุมซักซ้อมความเข้าใจในการจัดทำบันทึกข้อตกลงความร่วมมือทางวิชาการ เพื่อพัฒนาการบริหารจัดการระบบจัดเก็บค่าน้ำประปาของหมู่บ้านในตำบลน้ำดิบ โดยนำแอปพลิเคชัน ABC Homey มาใช้เพื่อเพิ่มความทันสมัย สะดวก และรวดเร็วในการบริหารจัดการ",
-    image: "/Q2.webp",
+    image: `${import.meta.env.BASE_URL}Q2.webp`,
     blocks: [
       {
         type: "paragraph",
@@ -30,7 +30,7 @@ const defaultNews = [
       },
       {
         type: "image",
-        imageUrl: "/Q2.webp",
+        imageUrl: `${import.meta.env.BASE_URL}Q2.webp`,
         caption:
           "การประชุมสภาองค์การบริหารส่วนตำบลน้ำดิบ เพื่อหารือแนวทางความร่วมมือในการพัฒนาระบบบริหารจัดการน้ำประปา",
       },
@@ -41,7 +41,7 @@ const defaultNews = [
       },
       {
         type: "image",
-        imageUrl: "/Q3.webp",
+        imageUrl: `${import.meta.env.BASE_URL}Q3.webp`,
         caption:
           "ตัวแทนหน่วยงานร่วมรับมอบอุปกรณ์สำหรับการดำเนินงานด้านระบบจัดเก็บค่าน้ำประปา",
       },
@@ -52,13 +52,13 @@ const defaultNews = [
       },
       {
         type: "image",
-        imageUrl: "/Q4.webp",
+        imageUrl: `${import.meta.env.BASE_URL}Q4.webp`,
         caption:
           "พื้นที่ระบบประปาขององค์การบริหารส่วนตำบลน้ำดิบ จังหวัดลำพูน",
       },
       {
         type: "image",
-        imageUrl: "/Q5.webp",
+        imageUrl: `${import.meta.env.BASE_URL}Q5.webp`,
         caption:
           "การลงพื้นที่สำรวจระบบประปา เพื่อเตรียมความพร้อมสำหรับการพัฒนาระบบบริหารจัดการ",
       },
@@ -84,26 +84,7 @@ function getStatsFromStorage() {
 }
 
 function getSortedHomeNews() {
-  try {
-    const stored = localStorage.getItem("the8thfloor_news");
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      if (Array.isArray(parsed)) {
-        const storedIds = new Set(parsed.map((item) => String(item.id)));
-        const published = parsed.filter((item) => item.status === "published");
-        const remainingDefaults = defaultNews.filter(
-          (d) => !storedIds.has(String(d.id))
-        );
-        const combined = [...published, ...remainingDefaults].sort(
-          (a, b) => (b.timestampMs || b.id || 0) - (a.timestampMs || a.id || 0)
-        );
-        return combined.slice(0, 3);
-      }
-    }
-  } catch (e) {
-    // ignore error
-  }
-  return defaultNews.slice(0, 3);
+  return [...defaultNews];
 }
 
 // ดึงเนื้อหาบรรทัดแรกของข่าวมาแสดงบนการ์ด แล้วลงท้ายด้วย ... เสมอ
