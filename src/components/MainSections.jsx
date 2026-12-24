@@ -3,52 +3,76 @@ import AbcHomeyVideoModal from "./AbcHomeyVideoModal";
 
 const defaultNews = [
   {
-    id: "default-1",
-    date: "20 เม.ย. 2568",
-    timestampMs: new Date("2025-04-20T10:00:00").getTime(),
-    category: "ข่าวของบริษัท",
-    serviceType: "Corporate",
-    badgeColor: "bg-[#730f1b]",
-    author: "ศิริพร วัฒนากุล",
-    tags: ["IoT", "พลังงาน", "อุตสาหกรรม"],
-    title:
-      "บริษัท ดิเอทฟลอร์ จำกัด ลงนามความร่วมมือวิจัยและพัฒนาอุปกรณ์ IoT เพื่อความยั่งยืน",
-    content:
-      "บริษัท ดิเอทฟลอร์ จำกัด (The 8th Floor Co., Ltd.) เดินหน้าผลักดันโซลูชันด้านการประหยัดพลังงานและการนำเทคโนโลยีอัตโนมัติมาประยุกต์ใช้ในภาคอุตสาหกรรมและสาธารณูปโภค เพื่อเพิ่มประสิทธิภาพการติดตามข้อมูลและลดต้นทุนการดำเนินงานอย่างยั่งยืน",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ",
-  },
-  {
-    id: "default-2",
-    date: "18 เม.ย. 2568",
-    timestampMs: new Date("2025-04-18T10:00:00").getTime(),
+    id: "numdib-abc-homey-2569",
+    date: "15 ธ.ค. 2569",
+    timestampMs: new Date("2026-12-15T10:00:00").getTime(),
     category: "ข่าวของ ABC Homey",
     serviceType: "ABC Homey",
     badgeColor: "bg-[#0ea5e9]",
-    author: "ศิริพร วัฒนากุล",
-    tags: ["ABC Homey", "AI OCR", "ประปาหมู่บ้าน"],
+    author: "องค์การบริหารส่วนตำบลน้ำดิบ",
+    tags: [
+      "ABC Homey",
+      "อบต.น้ำดิบ",
+      "มหาวิทยาลัยเชียงใหม่",
+      "ระบบประปา",
+      "AI OCR",
+    ],
     title:
-      "เปิดตัวระบบ ABC Homey เวอร์ชันล่าสุด เพิ่มความแม่นยำ AI จดมิเตอร์ทะลุ 98%",
+      "อบต.น้ำดิบ ร่วมกับ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ พัฒนาระบบจัดเก็บค่าน้ำประปาด้วย ABC Homey",
     content:
-      "อัปเกรดระบบ AI OCR สแกนตัวเลขมิเตอร์น้ำและป้ายรหัส Label พร้อมประมวลผลอัตโนมัติ ใช้งานได้แม้อยู่ในสภาพหน้าปัดหลากหลาย ช่วยลดระยะเวลาการทำงานและจัดทำฐานข้อมูลสำหรับออกใบแจ้งหนี้ได้อย่างเป็นระบบ",
-    image:
-      "https://lh3.googleusercontent.com/aida/ALJJyrCbnTpg9Fp9vea74GvNzq7iWySA0WIpCWWQf4-HahQCSjJhfDvGr-TIAJdDkWksmxlZqFvQJWq_jTYITXwOBRUHAYyEOVCHoRQGyXbvj8jyYbUT2r-p_4mMsjkHQsCTEuNA6UvkBvSj5ct_aDjRoozw6i0jWWIpcFFB24cjE73Nywv3c2gjNsNrt5SZEGy38N9yf5QnKcPcQtb4WFuqlKKlHP9wvuaeCxz1WupbkAiG",
-  },
-  {
-    id: "default-3",
-    date: "12 มี.ค. 2568",
-    timestampMs: new Date("2025-03-12T10:00:00").getTime(),
-    category: "ข่าวของบริษัท",
-    serviceType: "Corporate",
-    badgeColor: "bg-[#730f1b]",
-    author: "ศิริพร วัฒนากุล",
-    tags: ["Smart City", "รางวัล", "นวัตกรรม"],
-    title:
-      "The 8th Floor ได้รับรางวัลนวัตกรรมดีเด่นด้าน Smart City Solutions ประจำปี",
-    content:
-      "เชิดชูเกียรติผลงานเทคโนโลยีอัจฉริยะที่ช่วยยกระดับการบริหารโครงสร้างพื้นฐานสาธารณะและสิ่งแวดล้อม ครอบคลุมทั้งระบบบริหารจัดการน้ำประปาชุมชน ระบบตรวจวัดและควบคุมระยะไกล และโซลูชันเพื่อความยั่งยืน",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuANOTgpMjImVuhAhdASDkhvTPqdTcrq3Rpm0r2tNJlu1WgvzFr6LXILuo6uT4uYxwFkTyaGHjEDwzCwUdPeVdb3gZFC17eMk52QDcQ-sdanm0l0VUPe3aeE5FS9V71Tday6veWj6VQUrdwngo7gFtB_B_L_4zM0_wXj1UpWw5irknUbHaKKPN7Clb5kbyi83e-w-w1GLpb-RjQ0u7yGYe25Jh-qpzTnI-SscOeGbgI",
+      "อบต.น้ำดิบ ร่วมกับ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ จัดประชุมซักซ้อมความเข้าใจในการจัดทำบันทึกข้อตกลงความร่วมมือทางวิชาการ เพื่อพัฒนาการบริหารจัดการระบบจัดเก็บค่าน้ำประปาของหมู่บ้านในตำบลน้ำดิบ โดยนำแอปพลิเคชัน ABC Homey มาใช้เพื่อเพิ่มความทันสมัย สะดวก และรวดเร็วในการบริหารจัดการ",
+    image: "/Q2.webp",
+    blocks: [
+      {
+        type: "paragraph",
+        text:
+          "วันที่ 15 ธันวาคม พ.ศ. 2569 องค์การบริหารส่วนตำบลน้ำดิบ ร่วมกับ คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ จัดประชุมซักซ้อมความเข้าใจในการจัดทำบันทึกข้อตกลงความร่วมมือทางวิชาการ เพื่อพัฒนาการบริหารจัดการระบบจัดเก็บค่าน้ำประปาของหมู่บ้านในตำบลน้ำดิบ",
+      },
+      {
+        type: "image",
+        imageUrl: "/Q2.webp",
+        caption:
+          "การประชุมสภาองค์การบริหารส่วนตำบลน้ำดิบ เพื่อหารือแนวทางความร่วมมือในการพัฒนาระบบบริหารจัดการน้ำประปา",
+      },
+      {
+        type: "paragraph",
+        text:
+          "ความร่วมมือดังกล่าวมีเป้าหมายในการนำแอปพลิเคชัน ABC Homey โดย บริษัท ดิเอทฟลอร์ จำกัด ซึ่งเป็น Spin-off จากคณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่ มาใช้ในการบริหารจัดการระบบจัดเก็บค่าน้ำประปาของหมู่บ้านในตำบลน้ำดิบ",
+      },
+      {
+        type: "image",
+        imageUrl: "/Q3.webp",
+        caption:
+          "ตัวแทนหน่วยงานร่วมรับมอบอุปกรณ์สำหรับการดำเนินงานด้านระบบจัดเก็บค่าน้ำประปา",
+      },
+      {
+        type: "paragraph",
+        text:
+          "ระบบ ABC Homey จะช่วยยกระดับการทำงานให้มีความทันสมัย สะดวก และรวดเร็วมากขึ้น พร้อมสนับสนุนการบูรณาการข้อมูลร่วมกับการบริหารจัดการระบบประปาขนาดใหญ่ขององค์การบริหารส่วนตำบลน้ำดิบ",
+      },
+      {
+        type: "image",
+        imageUrl: "/Q4.webp",
+        caption:
+          "พื้นที่ระบบประปาขององค์การบริหารส่วนตำบลน้ำดิบ จังหวัดลำพูน",
+      },
+      {
+        type: "image",
+        imageUrl: "/Q5.webp",
+        caption:
+          "การลงพื้นที่สำรวจระบบประปา เพื่อเตรียมความพร้อมสำหรับการพัฒนาระบบบริหารจัดการ",
+      },
+      {
+        type: "paragraph",
+        text:
+          "การประชุมจัดขึ้นในวาระการประชุมสภาองค์การบริหารส่วนตำบลน้ำดิบ สมัยวิสามัญ ที่ 3/2569 ครั้งที่ 2 ณ ห้องประชุมน้ำฮ่อง อบต.น้ำดิบ อำเภอป่าซาง จังหวัดลำพูน",
+      },
+      {
+        type: "paragraph",
+        text:
+          "การประยุกต์ใช้ ABC Homey ในครั้งนี้เป็นอีกหนึ่งแนวทางในการนำเทคโนโลยีดิจิทัลและ AI มาช่วยเพิ่มประสิทธิภาพการบริหารจัดการระบบน้ำประปาชุมชน ตั้งแต่การจดมิเตอร์ การจัดเก็บข้อมูล ไปจนถึงการจัดทำข้อมูลสำหรับการเรียกเก็บค่าน้ำอย่างเป็นระบบ",
+      },
+    ],
   },
 ];
 

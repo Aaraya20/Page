@@ -3,55 +3,76 @@ import PageHero from "./PageHero";
 
 const defaultNewsData = [
   {
-    id: "default-1",
-    date: "20 เม.ย. 2568",
-    timestampMs: new Date("2025-04-20T10:00:00").getTime(),
-    category: "ข่าวของบริษัท",
-    serviceType: "Corporate",
-    author: "ศิริพร วัฒนากุล",
-    tags: ["IoT", "พลังงาน", "อุตสาหกรรม"],
-    title:
-      "บริษัท ดิเอทฟลอร์ จำกัด ลงนามความร่วมมือวิจัยและพัฒนาอุปกรณ์ IoT เพื่อความยั่งยืน",
-    summary:
-      "เดินหน้าผลักดันโซลูชันด้านการประหยัดพลังงานและการนำเทคโนโลยีอัตโนมัติมาประยุกต์ใช้ในอุตสาหกรรมไทย เพื่อยกระดับมาตรฐานการบริหารจัดการพลังงานอย่างยั่งยืน",
-    content:
-      "บริษัท ดิเอทฟลอร์ จำกัด (The 8th Floor Co., Ltd.) เดินหน้าผลักดันโซลูชันด้านการประหยัดพลังงานและการนำเทคโนโลยีอัตโนมัติมาประยุกต์ใช้ในภาคอุตสาหกรรมและสาธารณูปโภค เพื่อเพิ่มประสิทธิภาพการติดตามข้อมูลและลดต้นทุนการดำเนินงานอย่างยั่งยืน\n\nความร่วมมือครั้งนี้มุ่งเน้นการพัฒนาอุปกรณ์ตรวจวัดและระบบประมวลผลอัจฉริยะที่สามารถทำงานร่วมกับระบบโครงสร้างพื้นฐานเดิมได้จริง พร้อมสนับสนุนการตรวจสอบข้อมูลย้อนหลังและการบริหารจัดการทรัพยากรอย่างโปร่งใส",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCys9odccDrQVJkktuPnh5t5YxC8mHfgkWLJs6xpd7MO393D_ypSYzBHH4X8MY20H_8yUdgoGZXMBXJ6nvZsELS4oxI_T2pVK7tr18TcTCPqw-gvSUQplHIHS01z9F-w7oS3YQGPPA3UQXp_6UkCvNbuGvSoKK-n2bXooJS0m0ixYOn6IYX4K9asAQwv0bbgqki57X1XDRzsznEumEV91IYhfAOT0QJZoeZIMM-1kQ",
-  },
-  {
-    id: "default-2",
-    date: "18 เม.ย. 2568",
-    timestampMs: new Date("2025-04-18T10:00:00").getTime(),
-    category: "ข่าวของ ABC Homey",
+    id: "numdib-abc-homey-2569",
+    date: "15 �.�. 2569",
+    timestampMs: new Date("2026-12-15T10:00:00").getTime(),
+    category: "���Ǣͧ ABC Homey",
     serviceType: "ABC Homey",
-    author: "ศิริพร วัฒนากุล",
-    tags: ["ABC Homey", "AI OCR", "ประปาหมู่บ้าน"],
+    badgeColor: "bg-[#0ea5e9]",
+    author: "ͧ���ú�������ǹ�ӺŹ�ӴԺ",
+    tags: [
+      "ABC Homey",
+      "ͺ�.��ӴԺ",
+      "����Է�������§����",
+      "�к���л�",
+      "AI OCR",
+    ],
     title:
-      "เปิดตัวระบบ ABC Homey เวอร์ชันล่าสุด เพิ่มความแม่นยำ AI จดมิเตอร์ทะลุ 98%",
-    summary:
-      "อัปเกรดระบบ AI OCR สแกนตัวเลขมิเตอร์น้ำพร้อมประมวลผลอัตโนมัติ ใช้งานได้แม้อยู่ในที่แสงน้อย ลดภาระงานจดบันทึกและเพิ่มความโปร่งใสในการออกบิล",
+      "ͺ�.��ӴԺ �����Ѻ ������ǡ�����ʵ�� ����Է�������§���� �Ѳ���к��Ѵ�纤�ҹ�ӻ�лҴ��� ABC Homey",
     content:
-      "อัปเกรดระบบ AI OCR สแกนตัวเลขมิเตอร์น้ำและป้ายรหัส Label พร้อมประมวลผลอัตโนมัติ ใช้งานได้แม้อยู่ในสภาพหน้าปัดหลากหลาย ช่วยลดระยะเวลาการทำงานและจัดทำฐานข้อมูลสำหรับออกใบแจ้งหนี้ได้อย่างเป็นระบบ\n\nรองรับการทำงานทั้งบน Mobile Application สำหรับเจ้าหน้าที่ลงพื้นที่ และ Web Application สำหรับคณะกรรมการประปาหรือผู้ดูแลบัญชีในการตรวจสอบประวัติย้อนหลังและออกรายงาน",
-    image:
-      "https://lh3.googleusercontent.com/aida/ALJJyrCbnTpg9Fp9vea74GvNzq7iWySA0WIpCWWQf4-HahQCSjJhfDvGr-TIAJdDkWksmxlZqFvQJWq_jTYITXwOBRUHAYyEOVCHoRQGyXbvj8jyYbUT2r-p_4mMsjkHQsCTEuNA6UvkBvSj5ct_aDjRoozw6i0jWWIpcFFB24cjE73Nywv3c2gjNsNrt5SZEGy38N9yf5QnKcPcQtb4WFuqlKKlHP9wvuaeCxz1WupbkAiG",
-  },
-  {
-    id: "default-3",
-    date: "12 มี.ค. 2568",
-    timestampMs: new Date("2025-03-12T10:00:00").getTime(),
-    category: "ข่าวของบริษัท",
-    serviceType: "Corporate",
-    author: "ศิริพร วัฒนากุล",
-    tags: ["Smart City", "รางวัล", "นวัตกรรม"],
-    title:
-      "The 8th Floor ได้รับรางวัลนวัตกรรมดีเด่นด้าน Smart City Solutions ประจำปี",
-    summary:
-      "เชิดชูเกียรติผลงานเทคโนโลยีอัจฉริยะที่ช่วยยกระดับการบริหารโครงสร้างพื้นฐานสาธารณะและสิ่งแวดล้อม ทั้งระบบประปาชุมชน โรงอบแห้งพลังงานแสงอาทิตย์ และ IoT Telemetry",
-    content:
-      "เชิดชูเกียรติผลงานเทคโนโลยีอัจฉริยะที่ช่วยยกระดับการบริหารโครงสร้างพื้นฐานสาธารณะและสิ่งแวดล้อม ครอบคลุมทั้งระบบบริหารจัดการน้ำประปาชุมชน ระบบตรวจวัดและควบคุมระยะไกล และโซลูชันเพื่อความยั่งยืน\n\nทีมงาน The 8th Floor Co., Ltd. ยังคงมุ่งมั่นพัฒนาเทคโนโลยีที่ใช้งานได้จริงในพื้นที่จริง เพื่อให้ชุมชนและองค์กรเติบโตไปพร้อมกับระบบดิจิทัลที่เชื่อถือได้",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuANOTgpMjImVuhAhdASDkhvTPqdTcrq3Rpm0r2tNJlu1WgvzFr6LXILuo6uT4uYxwFkTyaGHjEDwzCwUdPeVdb3gZFC17eMk52QDcQ-sdanm0l0VUPe3aeE5FS9V71Tday6veWj6VQUrdwngo7gFtB_B_L_4zM0_wXj1UpWw5irknUbHaKKPN7Clb5kbyi83e-w-w1GLpb-RjQ0u7yGYe25Jh-qpzTnI-SscOeGbgI",
+      "ͺ�.��ӴԺ �����Ѻ ������ǡ�����ʵ�� ����Է�������§���� �Ѵ��Ъ���ѡ������������㹡�èѴ�Ӻѹ�֡��͵�ŧ����������ͷҧ�Ԫҡ�� ���;Ѳ�ҡ�ú����èѴ����к��Ѵ�纤�ҹ�ӻ�лҢͧ�����ҹ㹵ӺŹ�ӴԺ �¹��ͻ���पѹ ABC Homey �����������������ѹ���� �дǡ ����Ǵ����㹡�ú����èѴ���",
+    image: `${import.meta.env.BASE_URL}Q2.webp`,
+    blocks: [
+      {
+        type: "paragraph",
+        text:
+          "�ѹ��� 15 �ѹ�Ҥ� �.�. 2569 ͧ���ú�������ǹ�ӺŹ�ӴԺ �����Ѻ ������ǡ�����ʵ�� ����Է�������§���� �Ѵ��Ъ���ѡ������������㹡�èѴ�Ӻѹ�֡��͵�ŧ����������ͷҧ�Ԫҡ�� ���;Ѳ�ҡ�ú����èѴ����к��Ѵ�纤�ҹ�ӻ�лҢͧ�����ҹ㹵ӺŹ�ӴԺ",
+      },
+      {
+        type: "image",
+        imageUrl: `${import.meta.env.BASE_URL}Q2.webp`,
+        caption:
+          "��û�Ъ�����ͧ���ú�������ǹ�ӺŹ�ӴԺ ����������Ƿҧ�����������㹡�þѲ���к������èѴ��ù�ӻ�л�",
+      },
+      {
+        type: "paragraph",
+        text:
+          "����������ʹѧ��������������㹡�ù��ͻ���पѹ ABC Homey �� ����ѷ ���ͷ����� �ӡѴ ����� Spin-off �ҡ������ǡ�����ʵ�� ����Է�������§���� ����㹡�ú����èѴ����к��Ѵ�纤�ҹ�ӻ�лҢͧ�����ҹ㹵ӺŹ�ӴԺ",
+      },
+      {
+        type: "image",
+        imageUrl: `${import.meta.env.BASE_URL}Q3.webp`,
+        caption:
+          "���᷹˹��§ҹ�����Ѻ�ͺ�ػ�ó�����Ѻ��ô��Թ�ҹ��ҹ�к��Ѵ�纤�ҹ�ӻ�л�",
+      },
+      {
+        type: "paragraph",
+        text:
+          "�к� ABC Homey �Ъ���¡�дѺ��÷ӧҹ����դ����ѹ���� �дǡ ����Ǵ�����ҡ��� �����ʹѺʹع��ú�óҡ�â����������Ѻ��ú����èѴ����к���лҢ�Ҵ�˭�ͧͧ���ú�������ǹ�ӺŹ�ӴԺ",
+      },
+      {
+        type: "image",
+        imageUrl: `${import.meta.env.BASE_URL}Q4.webp`,
+        caption:
+          "��鹷���к���лҢͧͧ���ú�������ǹ�ӺŹ�ӴԺ �ѧ��Ѵ�Ӿٹ",
+      },
+      {
+        type: "image",
+        imageUrl: `${import.meta.env.BASE_URL}Q5.webp`,
+        caption:
+          "���ŧ��鹷�����Ǩ�к���л� ����������������������Ѻ��þѲ���к������èѴ���",
+      },
+      {
+        type: "paragraph",
+        text:
+          "��û�Ъ���Ѵ�������С�û�Ъ�����ͧ���ú�������ǹ�ӺŹ�ӴԺ ���������ѭ ��� 3/2569 ���駷�� 2 � ��ͧ��Ъ�������ͧ ͺ�.��ӴԺ ����ͻ�ҫҧ �ѧ��Ѵ�Ӿٹ",
+      },
+      {
+        type: "paragraph",
+        text:
+          "��û���ء���� ABC Homey 㹤��駹�����ա˹���Ƿҧ㹡�ù�෤����մԨԷ����� AI �Ҫ�����������Է���Ҿ��ú����èѴ����к���ӻ�лҪ���� ������è������� ��èѴ�红����� 仨��֧��èѴ�Ӣ���������Ѻ������¡�纤�ҹ�����ҧ���к�",
+      },
+    ],
   },
 ];
 
@@ -61,10 +82,10 @@ function getSortedAllNews() {
     if (stored) {
       const parsed = JSON.parse(stored);
       const published = Array.isArray(parsed)
-        ? parsed.filter((item) => item.status === "published")
+        ? parsed.filter((item) => item.status === "published" && !["default-1", "default-2", "default-3"].includes(String(item.id)))
         : [];
       if (published.length > 0) {
-        return [...published, ...defaultNewsData].sort(
+        return [...published, ...defaultNewsData.filter((d) => !published.some((item) => String(item.id) === String(d.id)))].sort(
           (a, b) => (b.timestampMs || b.id || 0) - (a.timestampMs || a.id || 0)
         );
       }
@@ -77,7 +98,7 @@ function getSortedAllNews() {
   );
 }
 
-// ตัดเนื้อหาข่าวให้ยาวพอดีประมาณ 3 บรรทัด แล้วลงท้ายด้วย ... เสมอ
+// �Ѵ�����Ң��������Ǿʹջ���ҳ 3 ��÷Ѵ ����ŧ���´��� ... ����
 function getNewsSnippet(item, maxChars = 112) {
   let rawText = "";
 
@@ -159,7 +180,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
   const accentColor = isHomey ? "#0ea5e9" : "#730f1b";
   const categoryLabel =
     view.category ||
-    (isHomey ? "ข่าวของ ABC Homey" : "ข่าวของบริษัท");
+    (isHomey ? "���Ǣͧ ABC Homey" : "���Ǣͧ����ѷ");
   const borderHoverClass = isHomey
     ? "hover:border-[#0ea5e9]/60"
     : "hover:border-[#730f1b]/50";
@@ -202,7 +223,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      {/* แสง Spotlight ตามตำแหน่งเมาส์ */}
+      {/* �ʧ Spotlight ������˹������ */}
       <div
         className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
         style={{
@@ -211,13 +232,13 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
         }}
       />
 
-      {/* แถบสีด้านบนเมื่อ Hover */}
+      {/* ᶺ�մ�ҹ������� Hover */}
       <div
         className="absolute top-0 left-0 z-30 h-1 w-0 group-hover:w-full transition-all duration-500 ease-out"
         style={{ backgroundColor: accentColor }}
       />
 
-      {/* ภาพปกด้านบน */}
+      {/* �Ҿ����ҹ�� */}
       <div className="aspect-[16/10] w-full overflow-hidden bg-neutral-100 relative">
         <img
           alt={view.title}
@@ -233,7 +254,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
         />
       </div>
 
-      {/* เนื้อหาในการ์ด */}
+      {/* ������㹡��� */}
       <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between min-w-0">
         <div className="min-w-0">
           <h2
@@ -242,7 +263,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
             {view.title}
           </h2>
 
-          {/* แถวไอคอนปฏิทิน + วันที่ และ ไอคอนโฟลเดอร์ + หมวดหมู่ */}
+          {/* ���ͤ͹��ԷԹ + �ѹ��� ��� �ͤ͹������ + ��Ǵ���� */}
           <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-500 mb-4">
             <span className="inline-flex items-center gap-1.5">
               <span className="material-symbols-outlined text-[17px] text-slate-400">
@@ -259,13 +280,13 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
             </span>
           </div>
 
-          {/* เนื้อหาข่าวเล็กน้อยแล้วต่อท้ายด้วย ... */}
+          {/* �����Ң�����硹������ǵ�ͷ��´��� ... */}
           <p className="text-slate-700 text-sm sm:text-[15px] leading-[1.6] mb-6 break-words [overflow-wrap:anywhere]">
             {snippet}
           </p>
         </div>
 
-        {/* ปุ่ม Read More กรอบสี่เหลี่ยมมุมมนด้านขวาล่าง */}
+        {/* ���� Read More ��ͺ�����������������ҹ�����ҧ */}
         <div className="flex justify-end pt-2">
           <button
             type="button"
@@ -275,7 +296,7 @@ function AnimatedNewsCard({ item, index, onOpenNewsDetail }) {
             }}
             className={`px-5 py-2 rounded-lg border border-neutral-300 bg-white text-neutral-800 text-sm font-medium transition-colors cursor-pointer ${buttonHoverClass}`}
           >
-            อ่านเพิ่มเติม
+            ��ҹ�������
           </button>
         </div>
       </div>
@@ -321,17 +342,17 @@ export default function NewsPage({ onOpenNewsDetail }) {
   const filterOptions = [
     {
       value: "all",
-      label: `ทั้งหมด (${articles.length})`,
+      label: `������ (${articles.length})`,
       dotColor: "#171717",
     },
     {
       value: "homey",
-      label: "ข่าวของ ABC Homey",
+      label: "���Ǣͧ ABC Homey",
       dotColor: "#0ea5e9",
     },
     {
       value: "company",
-      label: "ข่าวของบริษัท",
+      label: "���Ǣͧ����ѷ",
       dotColor: "#730f1b",
     },
   ];
@@ -351,8 +372,8 @@ export default function NewsPage({ onOpenNewsDetail }) {
     <main className="relative overflow-hidden w-full bg-[#FAFAFA] min-h-[calc(100vh-80px)]">
       <PageHero
         badge="NEWS & UPDATES"
-        title="ข่าวสารและบทความ"
-        description="ติดตามข่าวสาร กิจกรรม การลงพื้นที่ และบทความที่เกี่ยวข้องกับ ABC Homey รวมถึงความเคลื่อนไหวด้านการพัฒนาเทคโนโลยีสำหรับการบริหารจัดการระบบประปาหมู่บ้าน"
+        title="���������к�����"
+        description="�Դ���������� �Ԩ���� ���ŧ��鹷�� ��к������������Ǣ�ͧ�Ѻ ABC Homey ����֧��������͹��Ǵ�ҹ��þѲ��෤���������Ѻ��ú����èѴ����к���л������ҹ"
       />
       <style>{`
         @keyframes floatNewsBg {
@@ -364,7 +385,7 @@ export default function NewsPage({ onOpenNewsDetail }) {
         }
       `}</style>
 
-      {/* แสงเรืองพื้นหลังแบบนุ่มนวล */}
+      {/* �ʧ���ͧ�����ѧẺ������� */}
       <div className="pointer-events-none absolute top-24 -right-24 w-96 h-96 rounded-full bg-rose-100/50 blur-3xl animate-float-news-bg" />
       <div className="pointer-events-none absolute top-80 -left-24 w-80 h-80 rounded-full bg-sky-100/50 blur-3xl animate-float-news-bg" />
 
@@ -378,11 +399,11 @@ export default function NewsPage({ onOpenNewsDetail }) {
         >
           <div>
             <h1 className="text-2xl sm:text-4xl font-bold text-neutral-900 tracking-tight">
-              ข่าวสาร
+              �������
             </h1>
           </div>
 
-          {/* ตัวกรองหมวดหมู่แบบ Dropdown */}
+          {/* ��ǡ�ͧ��Ǵ����Ẻ Dropdown */}
           <div className="relative inline-block z-30" ref={filterDropdownRef}>
             <button
               type="button"
