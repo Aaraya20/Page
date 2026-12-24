@@ -25,6 +25,19 @@ function TimelineNode({ item, index, isLeft }) {
 
   const accentColor = item.accentColor || "#730f1b";
 
+  const photoBlock = item.image ? (
+    <figure className="w-full mb-6 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
+      <img
+        src={`${import.meta.env.BASE_URL}${item.image}`}
+        alt={`${item.year} - ${item.subtitle}`}
+        className="block w-full h-auto object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  ) : null;
+
+
   const contentBlock = (
     <div
       className={`w-full max-w-[460px] pb-5 ${
@@ -33,6 +46,8 @@ function TimelineNode({ item, index, isLeft }) {
           : "md:mr-auto md:pl-6 lg:pl-10 text-left"
       }`}
     >
+      {photoBlock}
+
       {/* แถวบน: ตัวเลขปี/ช่วงเวลาขนาดใหญ่คู่กับไอคอนลายเส้น */}
       <div className="flex items-end gap-4 mb-3">
         {isLeft ? (
@@ -109,17 +124,6 @@ function TimelineNode({ item, index, isLeft }) {
     </div>
   );
 
-  const photoBlock = item.image ? (
-    <figure className="w-full max-w-[460px] mx-auto mb-5 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
-      <img
-        src={`${import.meta.env.BASE_URL}${item.image}`}
-        alt={`${item.year} - ${item.subtitle}`}
-        className="block w-full h-auto object-contain"
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
-  ) : null;
 
   return (
     <div
@@ -132,7 +136,7 @@ function TimelineNode({ item, index, isLeft }) {
       }`}
     >
       {/* มุมมองเดสก์ท็อป (md ขึ้นไป) */}
-      <div className="hidden md:grid md:grid-cols-2 items-end">
+      <div className="hidden md:grid md:grid-cols-2 items-start">
         {/* คอลัมน์ซ้าย */}
         <div className="relative">
           {isLeft ? (
@@ -144,7 +148,7 @@ function TimelineNode({ item, index, isLeft }) {
               </div>
             </>
           ) : (
-            <div className="md:pr-6 lg:pr-10">{photoBlock}</div>
+            null
           )}
         </div>
 
@@ -159,7 +163,7 @@ function TimelineNode({ item, index, isLeft }) {
               </div>
             </>
           ) : (
-            <div className="md:pl-6 lg:pl-10">{photoBlock}</div>
+            null
           )}
         </div>
       </div>
@@ -167,7 +171,6 @@ function TimelineNode({ item, index, isLeft }) {
       {/* มุมมองมือถือ / แท็บเล็ตเล็ก */}
       <div className="block md:hidden pl-6">
         {contentBlock}
-        {photoBlock}
         <div className="relative w-full flex items-center -ml-6">
           <div className="h-[2px] flex-grow bg-neutral-900" />
           <span className="w-2.5 h-2.5 rounded-full bg-neutral-900 shrink-0" />
